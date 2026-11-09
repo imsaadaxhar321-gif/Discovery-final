@@ -4,21 +4,21 @@
 
 /* Image Frame & Zoom */
 .product-main-frame {
-    aspect-ratio: 4 / 3;
-    border-radius: 12px;
-    background-color: var(--color-surface, #f8f9fa);
-    overflow: hidden;
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 12px !important;
+    background-color: var(--color-surface, #f8f9fa) !important;
+    overflow: hidden !important;
 }
 
 @media (hover: hover) {
     .product-main-frame:hover .product-main-img {
-        transform: scale(1.04);
+        transform: scale(1.04) !important;
     }
 }
 
 .product-main-img {
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    object-fit: contain;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    object-fit: contain !important;
 }
 
 /* Layout Rhythm (8pt grid) */
