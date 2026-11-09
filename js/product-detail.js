@@ -449,29 +449,19 @@
   };
 
   /* -----------------------------------------------------------------------
-   * 11. DELIVERY PROMISE RENDER
+   * 10. INIT
    * ----------------------------------------------------------------------- */
-  function updateDeliveryPromise() {
-    var promiseEl = document.querySelector('.delivery-promise');
-    if (!promiseEl) return;
-
-    if (window.DiscoveryConfig && typeof window.DiscoveryConfig.isPlaceholder === 'function' && window.DiscoveryConfig.isPlaceholder('DELIVERY_RANGE_TEXT')) {
-      promiseEl.classList.add('hidden');
-      return;
-    }
-
-    var text = (window.DiscoveryConfig && window.DiscoveryConfig.DELIVERY_RANGE_TEXT) || 'Express Delivery: 3-5 Days';
-    var span = promiseEl.querySelector('span:last-child');
-    if (span) span.textContent = text;
-  }
-
-  // Modify INIT to include delivery update
-  var originalInit = loadProduct;
-  window.ProductDetail.loadProduct = function() {
-    return originalInit().then(function() {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProduct().then(function() {
+        updateDeliveryPromise();
+      });
+    });
+  } else {
+    loadProduct().then(function() {
       updateDeliveryPromise();
     });
-  };
+  }
 
   /* -----------------------------------------------------------------------
    * UTILITIES
