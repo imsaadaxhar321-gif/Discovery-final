@@ -387,12 +387,23 @@
       var priceEl = document.querySelector('.text-headline-lg.text-primary');
       if (priceEl) priceEl.textContent = 'PKR ' + (product.price || 0).toLocaleString('en-PK');
 
-      var descEl = document.querySelector('.text-body-lg.text-on-surface-variant.mb-10');
+      var descEl = document.querySelector('.text-body-lg.text-on-surface-variant.product-description');
       if (descEl) {
         descEl.innerHTML = (product.description || '')
           .split('\n')
           .map(escapeHtml)
           .join('<br>');
+      }
+
+      // Honesty: Conditional Ratings & Badges
+      var ratingEl = document.getElementById('product-rating');
+      if (ratingEl) {
+        ratingEl.classList.toggle('hidden', !product.rating || product.rating <= 0);
+      }
+      var badgeEl = document.getElementById('product-badge');
+      if (badgeEl) {
+        badgeEl.classList.toggle('hidden', !product.is_limited_edition);
+        if (product.is_limited_edition) badgeEl.textContent = 'Limited Edition';
       }
 
       renderSpecs(product.specs);
