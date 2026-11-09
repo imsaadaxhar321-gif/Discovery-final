@@ -1,1 +1,1 @@
-2026-11-09 | Verification of button redesign | done | none | Test product.html, cart.html, and cart drawer. | Confirmed classes land on buttons; DESIGN.md updated; not a git repo.
+2026-11-09 | Git check and Edit hypothesis test | done | CLAUDE.md | Check CLAUDE.md for the new editing rule. | Leading whitespace hypothesis partially confirmed: Edit failed on DESIGN.md (even without indentation) but succeeded on product.html. Editing rule added.
