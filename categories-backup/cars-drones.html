@@ -1,0 +1,1067 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cars | DISCOVERY Masterpieces in Miniature</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1c1b1b",
+                    "secondary-container": "#fd761a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5c2400",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container": "#f0eded",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ffb690",
+                    "inverse-surface": "#313030",
+                    "secondary": "#9d4300",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-primary": "#d0bcff",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "tertiary": "#855000",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e5e2e1",
+                    "surface-card": "#F2F2F2",
+                    "secondary-fixed": "#ffdbca",
+                    "surface-tint": "#6d3bd7",
+                    "primary": "#6b38d4",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#a76500",
+                    "primary-container": "#8455ef",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed": "#341100",
+                    "text-secondary": "#757575",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdcbb",
+                    "on-primary-fixed-variant": "#5516be",
+                    "outline-variant": "#cbc3d7",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#e9ddff",
+                    "on-primary-fixed": "#23005c",
+                    "surface-container-high": "#eae7e7",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "on-secondary-fixed-variant": "#783200",
+                    "outline": "#7b7486",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#d0bcff",
+                    "bg-secondary": "#F9F8F6",
+                    "on-tertiary-fixed": "#2c1700",
+                    "background": "#fcf9f8",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#494454",
+                    "bg-primary": "#FFFFFF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "max-width": "1440px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcf9f8; color: #1c1b1b; }
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-on-scroll.active { opacity: 1; transform: translateY(0); }
+        
+        .carousel-container { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+        .carousel-container::-webkit-scrollbar { display: none; }
+        
+        .product-card:hover .action-overlay { opacity: 1; transform: translateY(0); }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        
+        .soft-edge-left { mask-image: linear-gradient(to right, transparent, black 15%); }
+        .soft-edge-right { mask-image: linear-gradient(to left, transparent, black 15%); }
+        .soft-edge-both { mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+
+        /* Editorial Header Animations */
+        .editorial-header .bg-text { opacity: 0; transition: opacity 1.2s ease-out; }
+        .editorial-header.active .bg-text { opacity: 0.04; }
+        
+        .editorial-header .cat-icon { opacity: 0; transform: scale(0.8); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: 0.2s; }
+        .editorial-header.active .cat-icon { opacity: 1; transform: scale(1); }
+        
+        .editorial-header .cat-title { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; transition-delay: 0.3s; }
+        .editorial-header.active .cat-title { opacity: 1; transform: translateY(0); }
+        
+        .editorial-header .cat-tagline { opacity: 0; transition: opacity 1s ease-out; transition-delay: 0.5s; }
+        .editorial-header.active .cat-tagline { opacity: 1; }
+        
+        .editorial-header .cat-divider { width: 0; transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: 0.6s; }
+        .editorial-header.active .cat-divider { width: 100%; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- Editorial Hero Section -->
+<header class="relative w-full h-[819px] flex items-center overflow-hidden bg-on-background">
+<!-- Shader Background Integration -->
+<div class="absolute inset-0 z-0 backdrop-blur-md">
+<img alt="Cars Collection" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA0M8yJ-aVBT1n_BbCAfPTWSgL1ODndrUphFVaFzaymArsBgl0_tAf-MbjhBJgpWp5TFHPtUfad1pDE3gK8In7Jjzanwx9udFSWHOpCML2HlRFUqZVh430mvKPqJwrVu-bxlUdNeibSsY1TiVxY1h35gNRRASeEC9bsHMKerDeEk48h4FFs_oa7dz-Yfc2O6vYKiS8q7Z0GH6EMnBNhGSsyWWik74Xoa67FeRRxEPz0ZFTRqtld7u7t3HQkA9i0N3kzyztqkd7vMk" style="filter: contrast(1.1) saturate(1.15);">
+<div class="absolute inset-0 bg-gradient-to-r from-on-background/80 via-on-background/40 to-transparent z-10"></div></div>
+<div class="relative z-10 max-w-max-width mx-auto px-margin-desktop w-full text-white">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg tracking-tighter mb-6">Cars</h1>
+<p class="font-body-lg text-body-lg text-white/80 mb-10 leading-relaxed">
+                Explore high-speed RC racers, collectible die-cast models and exciting vehicle collections for every enthusiast.
+            </p>
+<button class="bg-primary hover:bg-primary-container text-white px-10 py-5 rounded-lg font-label-md text-label-md transition-all duration-300 transform active:scale-95 shadow-lg shadow-primary/20">
+                Explore Cars
+            </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold">Scroll</span>
+<div class="w-[1px] h-12 bg-white/30 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1/2 bg-white animate-bounce"></div>
+</div>
+</div>
+</header>
+<main class="space-y-32 py-32 overflow-hidden">
+<!-- RC Cars Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop active">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12 active">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">RACING</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🏎</div>
+<h2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">RC Cars</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Remote-Control Speed Machines</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Engineered for performance. From brushless desert racers to precision drifting machines, our RC collection delivers professional-grade speed and handling.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('rc-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('rc-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="rc-carousel">
+<!-- RC Card 1 -->
+<div class="min-w-[320px] md:min-w-[400px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-2xl hover:shadow-primary/5">
+<div class="aspect-square bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnHETXyR8rchnUK6l9g5FQT1vJbWXqJjotmt96qX5PaJezJYvBh5VT9gajxIEeDoil6FnlRzjDhTsI53BrlXNJ8sRarK4m4pccDEPwmePE33JsZII-S2hHsxCRpdEzbBR4I5mMO_8JXFxaZNBfcOP7gJgUiWpRIACqZxxxXWfEbx_GOc554JJDmbzQVm1FTnTjGRB1_5RoJCTp2WxhRZaFJx9ECHAP7kfTbJZT6rQSS0sy5zxTFaQcLutXGKWAMXVCaJkDYsCTARM">
+<div class="action-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 gap-3 translate-y-4">
+<button class="bg-white text-on-surface w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Quick View
+                                </button>
+<button class="bg-primary text-white w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Hyper-Velocity X1</h3>
+<p class="font-label-md text-label-md text-primary">PKR 45,999</p>
+</div>
+</div>
+</div>
+<!-- RC Card 2 -->
+<div class="min-w-[320px] md:min-w-[400px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-square bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATq0Sw9N2Huy1N9oE53AgW040LJUudg51PKUTa8jr1KumeRiG0O0qjHRnf0BYe9Rhvd9lTmfYgeHp6tn5fsOQZjDHCFPdPpZ08sRMbidU7bfXHN8RPeNYzybkm9l0bs3_BU5qlXsACaY8yFnyXDKWdWHip_xk-Jw9SHw34EdQfnkysMIth7QDwagDQIePcnnJYJINQlBL1JDCc6zcVrTsXJBaCCkkSll4FTuMIEB_7GhDaE_HTW_iSTCKEiBImMVrJDXjx0dVrw1g">
+<div class="action-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 gap-3 translate-y-4">
+<button class="bg-white text-on-surface w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Quick View
+                                </button>
+<button class="bg-primary text-white w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Dune Striker 4WD</h3>
+<p class="font-label-md text-label-md text-primary">PKR 32,500</p>
+</div>
+</div>
+</div>
+<!-- RC Card 3 -->
+<div class="min-w-[320px] md:min-w-[400px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-square bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWD5NybTI4fmr-qvF0KUKqlg_M13oyxAWuGL2VIhoD8Sp6MKXqkJPMQPaWNEaNDE8YyLYSJdCG74td4Qz-7jaSNgBsrqeU50nCgDSxBNOH11p1n9wE8Qfi2DGGETwhG1DVbOwhoKO3Akh4Q2OvCFLvOE-OgOdxzfT3ASZ-bH6MgyZURk_yft3KnGEw9Lp3FzERatWVx5Ip-UcuuR9DV4WnlvMq2GrGRYQcbSJB38vIKMz9QzLj6bBk14vu-OL3lRiXh__T3GiFOeo">
+<div class="action-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 gap-3 translate-y-4">
+<button class="bg-white text-on-surface w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Quick View
+                                </button>
+<button class="bg-primary text-white w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Night Drift Pro</h3>
+<p class="font-label-md text-label-md text-primary">PKR 28,999</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="rc-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Model Cars Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop active">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12 active">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">COLLECT</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🚗</div>
+<h2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">Model Cars</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Timeless Miniatures &amp; Display Models</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Precision-engineered model kits for the dedicated builder. Recreate automotive legends with unprecedented detail and museum-quality finishes.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('model-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('model-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="model-carousel">
+<div class="min-w-[320px] md:min-w-[400px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-square bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv-yqREguiITJE9Yr5EllFaORKWkDC7RK566kkJ2nngodey4P-bGerAXDUDDK5H388XQwNOnzUyObzVIezQ029iKwzXS6oD8pKkmzJ1dqhUnATzX9O9wDachPFDAC7aHltHd2Same2UnMpPJohh_i04lehAbJ6sj8Cj_Qw5P9l9OvDNYhNoVD5T3XJzGa9v6o8B05jiw8mXOrLuDFrFu5lPlfrNzg7iyA1lG0SfQOwNUtkJB1dmrFrNr248rPrQBbVxX_SCS97MPA">
+<div class="action-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 gap-3 translate-y-4">
+<button class="bg-white text-on-surface w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Quick View
+                                </button>
+<button class="bg-primary text-white w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">GT Master Kit</h3>
+<p class="font-label-md text-label-md text-primary">PKR 18,900</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="model-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Die-Cast Cars Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop active">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12 active">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">LEGENDS</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🏁</div>
+<h2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">Die-Cast Cars</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Precision Crafted. Collector Approved.</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Timeless collectibles in heavy-gauge metal. Our die-cast range features iconic silhouettes and authentic liveries from the world's most prestigious marques.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('diecast-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('diecast-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="diecast-carousel">
+<div class="min-w-[320px] md:min-w-[400px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-square bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwbkR4d-ILnn6sAn7P4Te1iK7wsQpCR7A3OowRzIc4PsWWJov1R_vUodnIAb-TwhoQ1pGweebIXfEJWynznl3B3KGMJlLLOANDcyVAAqXXTj_GfjieOaoDlg3oPlnwHvkrD0oLoYMIg7DrwhVa1T_TSdYC4HLHp72TC-lmRYpE_gE2EyAU_-HtblcLZY2FUm1D92ggWZ7z9-K6Lz5BP8u5FVmJ70OnrHsnwQvwXld0OoZhmTStLg0eoGf7aK51tpg907FkwFC5lYk">
+<div class="action-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 gap-3 translate-y-4">
+<button class="bg-white text-on-surface w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Quick View
+                                </button>
+<button class="bg-primary text-white w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Prestige Series Set</h3>
+<p class="font-label-md text-label-md text-primary">PKR 12,500</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="diecast-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Construction Vehicles Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop active">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12 active">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">BUILD</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🚜</div>
+<h2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">Construction Vehicles</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Heavy Machines. Endless Adventures.</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Heavy-duty machinery for the miniature job site. Fully functional hydraulics and robust builds define our premium construction fleet.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('const-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('const-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="const-carousel">
+<div class="min-w-[320px] md:min-w-[400px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-square bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdFK8FID6nu-CbrFWEQ_oboF4V8ukW9IfNO8pnkNzJgYNDxYu6oNs5U6t9d6n-aRC5QIFJj8WeiBC2dJmbqpLo35zW-o4RE_2W4bL8B8eqylx63F3CHlRoFNbKXXpCf6GYeE8xJ-pteS61xiWmwb_V0CjV0GnIgXy1Dlv6HHR6Sj7RUoHd-QpkVc2xGZO6P2Fwe3ZddZ8__Rye01qSrYCGmEh6EDm8YxGVDyXIvSlR3J7QrQsjgNsp6NkI0yiUqhhkHeQv4AWNWak">
+<div class="action-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 gap-3 translate-y-4">
+<button class="bg-white text-on-surface w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Quick View
+                                </button>
+<button class="bg-primary text-white w-full py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Add to Cart
+                                </button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Iron Giant Excavator</h3>
+<p class="font-label-md text-label-md text-primary">PKR 54,999</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="const-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA -->
+<section class="reveal-on-scroll py-20 bg-primary text-white text-center active">
+<div class="max-w-max-width mx-auto px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg mb-8">Ready for Your Next Ride?</h2>
+<button class="bg-white text-primary hover:bg-surface-container px-12 py-5 rounded-lg font-label-md text-label-md transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl">
+                Explore All Cars
+            </button>
+</div>
+</section>
+</main>
+<script>
+    // Shader Background Implementation
+    (function() {
+      const canvas = document.getElementById('shader-canvas-ANIMATION_46');
+      if (!canvas) return;
+
+      function syncSize() {
+        const w = canvas.clientWidth || 1280;
+        const h = canvas.clientHeight || 720;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncSize).observe(canvas);
+      }
+      syncSize();
+
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return;
+      const vs = `attribute vec2 a_position;
+    varying vec2 v_texCoord;
+    void main() {
+      v_texCoord = a_position * 0.5 + 0.5;
+      gl_Position = vec4(a_position, 0.0, 1.0);
+    }`;
+      const fs = `precision highp float;
+    uniform float u_time;
+    uniform vec2 u_resolution;
+
+    void main() {
+        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+        float lines = sin(uv.y * 400.0 + u_time * 2.0) * 0.5 + 0.5;
+        lines *= pow(uv.x, 3.0);
+        vec3 color = vec3(0.11, 0.106, 0.106); // Dark surface for hero background
+        vec3 accent = vec3(0.42, 0.22, 0.83); // Primary brand color
+        float mask = smoothstep(0.4, 0.9, lines);
+        vec3 finalColor = mix(color, accent, mask * 0.1); 
+        gl_FragColor = vec4(finalColor, 1.0);
+    }`;
+      function cs(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const pos = gl.getAttribLocation(prog, 'a_position');
+      gl.enableVertexAttribArray(pos);
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uRes = gl.getUniformLocation(prog, 'u_resolution');
+
+      function render(t) {
+        if (typeof ResizeObserver === 'undefined') syncSize();
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        if (uTime) gl.uniform1f(uTime, t * 0.001);
+        if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      }
+      render(0);
+    })();
+
+    // Scroll Animation Logic
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll, .editorial-header').forEach(el => observer.observe(el));
+
+    // Carousel Scroll Functionality
+    function scrollCarousel(id, direction) {
+        const container = document.getElementById(id);
+        const scrollAmount = container.clientWidth * 0.8;
+        container.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+
+    // Progress Indicator Logic
+    const carousels = ['rc-carousel', 'model-carousel', 'diecast-carousel', 'const-carousel'];
+    carousels.forEach(id => {
+        const container = document.getElementById(id);
+        const progress = document.getElementById(id.replace('carousel', 'progress'));
+        
+        if (container && progress) {
+            container.addEventListener('scroll', () => {
+                const scrollPercentage = (container.scrollLeft / (container.scrollWidth - container.clientWidth)) * 100;
+                progress.style.width = Math.max(10, scrollPercentage) + '%';
+            });
+        }
+    });
+
+    // Soft Edge Fading Logic based on scroll position
+    carousels.forEach(id => {
+        const container = document.getElementById(id);
+        if (!container) return;
+        const updateEdges = () => {
+            const sl = container.scrollLeft;
+            const sw = container.scrollWidth - container.clientWidth;
+            
+            if (sl <= 0) {
+                container.classList.remove('soft-edge-left', 'soft-edge-both');
+                container.classList.add('soft-edge-right');
+            } else if (sl >= sw - 1) {
+                container.classList.remove('soft-edge-right', 'soft-edge-both');
+                container.classList.add('soft-edge-left');
+            } else {
+                container.classList.remove('soft-edge-left', 'soft-edge-right');
+                container.classList.add('soft-edge-both');
+            }
+        };
+        container.addEventListener('scroll', updateEdges);
+        window.addEventListener('resize', updateEdges);
+        updateEdges(); 
+    });
+</script>
+
+
+
+
+
+
+</body></html>(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_66');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `
+precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create a very subtle, premium atmospheric gradient
+    // Inspired by a soft dawn/dusk sky with cinematic haze
+    vec3 color1 = vec3(0.96, 0.96, 0.98); // Soft off-white
+    vec3 color2 = vec3(0.92, 0.93, 0.96); // Soft cool grey-blue
+    vec3 color3 = vec3(0.88, 0.89, 0.94); // Deeper atmospheric haze
+    
+    float noise = sin(uv.x * 2.0 + u_time * 0.2) * 0.5 + 0.5;
+    noise *= cos(uv.y * 1.5 - u_time * 0.15) * 0.5 + 0.5;
+    
+    vec3 finalColor = mix(color1, color2, uv.y + noise * 0.05);
+    finalColor = mix(finalColor, color3, (1.0 - uv.y) * 0.3);
+    
+    // Add a very subtle vignette for depth
+    float vignette = distance(uv, vec2(0.5));
+    finalColor *= 1.0 - vignette * 0.15;
+
+    gl_FragColor = vec4(finalColor, 1.0);
+}
+`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_66 -->
+<!-- 3D Scene Layer -->
+<div class="absolute inset-0 z-10 hero-gradient">
+<!-- STITCH_THREEJS_START:ANIMATION_67 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_67" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_67');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+directionalLight.position.set(5, 10, 7);
+scene.add(directionalLight);
+
+// Helper to create a stylized "Drone" silhouette
+function createDrone(color) {
+    const group = new THREE.Group();
+    
+    // Body
+    const bodyGeo = new THREE.BoxGeometry(1, 0.2, 1);
+    const material = new THREE.MeshPhongMaterial({ color: color, flatShading: true });
+    const body = new THREE.Mesh(bodyGeo, material);
+    group.add(body);
+    
+    // Arms
+    const armGeo = new THREE.BoxGeometry(2.4, 0.05, 0.05);
+    const arm1 = new THREE.Mesh(armGeo, material);
+    arm1.rotation.y = Math.PI / 4;
+    group.add(arm1);
+    
+    const arm2 = new THREE.Mesh(armGeo, material);
+    arm2.rotation.y = -Math.PI / 4;
+    group.add(arm2);
+    
+    // Rotors (Stylized discs with motion blur effect)
+    const rotorGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.02, 32);
+    const rotorMat = new THREE.MeshPhongMaterial({ 
+        color: 0x333333, 
+        transparent: true, 
+        opacity: 0.3 
+    });
+    
+    const positions = [
+        [1.2, 0.1, 1.2], [-1.2, 0.1, 1.2], 
+        [1.2, 0.1, -1.2], [-1.2, 0.1, -1.2]
+    ];
+    
+    positions.forEach(pos => {
+        const rotor = new THREE.Mesh(rotorGeo, rotorMat);
+        rotor.position.set(pos[0]/1.4, pos[1], pos[2]/1.4);
+        group.add(rotor);
+    });
+    
+    return group;
+}
+
+// Create drone types
+const consumerDrone = createDrone(0x8b5cf6); // Brand Primary
+const rcHelicopter = createDrone(0x64748b); // Slate
+const miniDrone = createDrone(0x10b981); // Emerald
+const fpvDrone = createDrone(0x0ea5e9); // Sky
+
+// Initial positions and scales
+const drones = [
+    { mesh: consumerDrone, speed: 0.001, offset: 0, floating: 0.5, pos: [2, 1, 0], scale: 1.2 },
+    { mesh: rcHelicopter, speed: 0.0012, offset: Math.PI / 2, floating: 0.3, pos: [-3, -1, -2], scale: 1.0 },
+    { mesh: miniDrone, speed: 0.0008, offset: Math.PI, floating: 0.4, pos: [4, -2, -4], scale: 0.7 },
+    { mesh: fpvDrone, speed: 0.0015, offset: Math.PI * 1.5, floating: 0.6, pos: [-1, 2, -1], scale: 0.9 }
+];
+
+drones.forEach(d => {
+    d.mesh.position.set(...d.pos);
+    d.mesh.scale.set(d.scale, d.scale, d.scale);
+    scene.add(d.mesh);
+});
+
+camera.position.z = 8;
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    const time = Date.now();
+    
+    drones.forEach((d, i) => {
+        // Floating motion
+        d.mesh.position.y = d.pos[1] + Math.sin(time * d.speed + d.offset) * d.floating;
+        d.mesh.position.x = d.pos[0] + Math.cos(time * d.speed * 0.8 + d.offset) * (d.floating * 0.5);
+        
+        // Subtle rotations
+        d.mesh.rotation.y += 0.005;
+        d.mesh.rotation.x = Math.sin(time * d.speed) * 0.1;
+        d.mesh.rotation.z = Math.cos(time * d.speed * 1.2) * 0.05;
+    });
+    
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_67 -->
+</div>
+<!-- Atmospheric Haze -->
+<div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-background/80 z-20"></div>
+<!-- Content Canvas -->
+<div class="relative z-30 max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop text-center flex flex-col items-center">
+<span class="font-label-md text-label-md text-primary tracking-[0.2em] mb-4 uppercase">Aviation Excellence</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 tracking-tighter leading-tight max-w-4xl">
+                Drones &amp; Flight
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12 opacity-80">
+                Explore intelligent flying machines built for adventure, creativity and discovery. From cinematic consumer drones to high-speed FPV rigs.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-10 py-5 rounded-xl font-label-md text-label-md transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-primary/20">
+                    Explore Flight
+                </button>
+<button class="border-2 border-outline-variant text-on-surface px-10 py-5 rounded-xl font-label-md text-label-md hover:bg-surface-variant transition-all duration-300">
+                    Watch Showcase
+                </button>
+</div>
+</div>
+</section>
+<!-- Editorial Sections Loop -->
+<main class="relative z-40 bg-background">
+<!-- Section 1: Consumer Drones -->
+<section class="py-24 md:py-40">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="relative mb-20">
+<span class="absolute -top-16 left-0 text-[120px] md:text-[240px] font-bold text-surface-container-high/40 select-none pointer-events-none leading-none tracking-tighter">FLY</span>
+<div class="relative z-10 pt-12 border-l-4 border-primary pl-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Consumer Drones</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant opacity-70">Capture Every Adventure From Above</p>
+</div>
+</div>
+<!-- Carousel -->
+<div class="relative group">
+<div class="flex overflow-x-auto gap-8 pb-12 no-scrollbar snap-x snap-mandatory">
+<!-- Product Card 1 -->
+<div class="flex-none w-[300px] md:w-[380px] snap-start group/card">
+<div class="relative aspect-square bg-surface-card rounded-xl overflow-hidden mb-6 transition-transform duration-500 group-hover/card:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A sleek white foldable consumer drone with a high-resolution camera gimbal, floating in a clean studio setting with soft grey shadows. The aesthetic is high-end minimalism, matching the Apple and LEGO precision design style. The lighting is bright and professional, highlighting the carbon fiber details on the propellers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcoJnPQOI2dgQB_frH_U6llifgHZVXrwWiR2EbTeGcQk-AaoJslI650Jk31OTmxqiQ_18Fh0Pfv_hBqKNr3sOGCeOdSINWz0_h4lU8fPFgLk1czfBQDOY30xUjzW6iSlfZR3eRSQYURMm0CbLgO3eGI1jIQYiaJu3lx4S9aMGXn8ujkDeRxHg2G_Im2IyHAKBfED3XY4vHQEYJ5U6-vMFt2nP8errFIMkdSXBCwPbREXHcnrsG2tC36tSZHEhHXErAmJ1F2oppp-s">
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Horizon X4 Pro</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">4K HDR Cinema Grade</p>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$1,299</span>
+</div>
+<button class="mt-6 w-full py-3 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">Quick Add</button>
+</div>
+<!-- Product Card 2 -->
+<div class="flex-none w-[300px] md:w-[380px] snap-start group/card">
+<div class="relative aspect-square bg-surface-card rounded-xl overflow-hidden mb-6 transition-transform duration-500 group-hover/card:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A compact metallic grey consumer drone with omnidirectional sensors, showcased in a minimalist gallery style. High-key studio lighting creates subtle highlights on the aerospace-grade aluminum chassis. The product is perfectly centered against a neutral light grey background, emphasizing its geometric precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwv5KnZFn990I0RuMd2sjLPVP7ajWkUpYa16nG5Eu1ms27hGHi90b2_XGufhJ1TzjK2Y4p7kUOWzgkWtk_znkjY2vVWxH6rQ-J-0DiFyzbXd0ww-ramoSuwJltasUAYhey0rLmMDjAHQSQ7zVsHRzKDfe5LMkbqm2tcF1VnirSaCFJRBp9xrnYZO2CcCv35Z3mKwOgdjZdlOBUyVIy4e2fIr1wGLx9avu1WIKqKNEZcY50GZ6pA3M_a_7sDNdziZnLNMo4wP7YANw">
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">AirScan 2S</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Compact Travel Series</p>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$849</span>
+</div>
+<button class="mt-6 w-full py-3 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">Quick Add</button>
+</div>
+<!-- Product Card 3 -->
+<div class="flex-none w-[300px] md:w-[380px] snap-start group/card">
+<div class="relative aspect-square bg-surface-card rounded-xl overflow-hidden mb-6 transition-transform duration-500 group-hover/card:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="A premium matte black drone with large multi-blade propellers and a thermal imaging camera. The setting is clean and high-tech, with a focus on the mechanical craftsmanship. Sharp edges and precise engineering are visible, illuminated by soft top-down lighting to minimize harsh reflections while maintaining high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBll0FCFGe2LykVAvMs_HkCKTL7vkLa4Npc1vRhC4zfvBYepWpQCxNSqY5wHtFOgyAEoXzDoglI0_rP4W9mu-b9Buhwajc2Y0m7Ox9l2NJ3Xaf7xy_X_1_T9U-Or16sbZNqXnFZYvQaaiXdXymF-CG7w2SDWoUMAl3Tv7kQa8P-omML5qQAATM3C1bN6l-mBNG-ueXGWIK56eqeJV1hLq_MywoFZVN-NyNG5ck1DJ94Hx4PzCVlnnN_eJpNbkvDMnc5mbG0fmCzK40">
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Stealth Ops X</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Night Vision &amp; Thermal</p>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$2,450</span>
+</div>
+<button class="mt-6 w-full py-3 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">Quick Add</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: RC Helicopters -->
+<section class="py-24 md:py-40 bg-surface-container-low/50">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="relative mb-20 text-right">
+<span class="absolute -top-16 right-0 text-[120px] md:text-[240px] font-bold text-surface-container-high/40 select-none pointer-events-none leading-none tracking-tighter">HOVER</span>
+<div class="relative z-10 pt-12 border-r-4 border-secondary pr-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">RC Helicopters</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant opacity-70">Smooth Flight. Endless Fun.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Featured Product Detail -->
+<div class="bg-white p-12 rounded-2xl flex flex-col justify-center editorial-shadow">
+<span class="text-secondary font-label-md mb-4">MASTER CLASS</span>
+<h3 class="font-display-lg text-[48px] leading-tight mb-6">Blade Elite 500</h3>
+<p class="font-body-md mb-8 text-on-surface-variant">Experience the pinnacle of scaled flight. The Blade Elite features a 6-axis gyro system for unrivaled stability and responsive precision control for advanced aerobatics.</p>
+<div class="flex gap-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-xl font-label-md">Purchase Now — $599</button>
+</div>
+</div>
+<div class="aspect-square bg-surface-card rounded-2xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional-grade RC helicopter with a carbon fiber tail boom and vibrant orange canopy, suspended in mid-air against a pure white background. The motion of the blades is slightly blurred to suggest flight, while the main body remains in sharp focus. Studio lighting creates a premium, luxury catalog appearance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIyoeFhYahAlypXzBcL4XwQ0QycRwJRYsLuIpG8zHAh-tNxOVjnjXXoeZ876CRpHiFrp2uep9jDfKcWfZjNgrRkseLY8GtKTFDqVsgROAKza04egtSZYm9rbgcujWqMTn8b6KscduuttPvyORlfnbHK00dGN2zZzUNeNR_DOmxOL9VPZlUtF3JEUHK_xRv14qsJ-6WtuOMCWbWWdpVB51W4xvNoxbzYci_FWIdKmx4pxxGRGvKHyOX7hATz0RiqGBKCgBgUzMyutA">
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Beginner Drones -->
+<section class="py-24 md:py-40">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="relative mb-20">
+<span class="absolute -top-16 left-0 text-[120px] md:text-[240px] font-bold text-surface-container-high/40 select-none pointer-events-none leading-none tracking-tighter">LEARN</span>
+<div class="relative z-10 pt-12 border-l-4 border-tertiary pl-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Beginner Drones</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant opacity-70">Easy To Fly. Fun To Master.</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-8">
+<!-- Mini Cards -->
+<div class="flex-1 min-w-[280px] bg-white rounded-2xl p-8 border border-outline-variant hover:shadow-xl transition-shadow group">
+<div class="h-48 mb-6 overflow-hidden rounded-lg">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A small, colorful mini-drone with protective propeller guards, designed for indoor flight. The colors are vibrant and playful, set against a clean white and grey background. The lighting is soft and ambient, making the product look friendly and accessible for beginners." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDflTtMo1c8M_kM7MqGBQC3NKZhJR_ywz0oQJxTCwVeKreBPwWvaw8uWIi_rTc9-efCvU85RjXB6V4jBGECqiIGRLZMoFTg-EmhgfUbTQyuwibI_UquPeKF5XOkIoyrN8YfaYJkZueEWvU85NflPIUU2-xjCYYlGxDJ7kjsOiFDLgSbcyfPvjMzbtQbm1Jk4kj9wfeMOH-kCP2fkZHpKhyLOtt8sbr0BgI_bH2rZd-gVayRIM2aluDtHTiZHpflYKelsYhGg0POlg">
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Tello Nano</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Safe for indoor use, perfect for young explorers.</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-primary">$99</span>
+<button class="bg-surface-container-high p-3 rounded-full hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="flex-1 min-w-[280px] bg-white rounded-2xl p-8 border border-outline-variant hover:shadow-xl transition-shadow group">
+<div class="h-48 mb-6 overflow-hidden rounded-lg">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A medium-sized beginner drone with a simple one-button take-off controller next to it. The drone has a friendly, rounded aesthetic in a matte blue finish. The lighting is bright and cheerful, suggesting a product meant for outdoor family fun and hobbyist learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoV43227r8eqehC9fniGWiCeLCniqQqvT0bKbc8DSX6I67b7Mx3VY8QXtEA5Ys0xgNNWrB9PmSpVC9AWGzfb6gmwhmKoHSZOlAJhrEOK-xQKFK8x-WxGoyTaOeR50FXOFw22Fuy7uO1GiPYbkxijcoCh7YqviE2KE913y0wBAudHnM7auDw2KZgPVZekc4ItuR4X_iPuKz6cS6m_oRVjQjKs3CJ0xP1v_lVm6vAeWbyZ0XOSVtJoEQlziaTYpzuoo5lz-jhJPaUqQ">
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">SkyLeap v2</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Auto-hover technology for stress-free learning.</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-primary">$189</span>
+<button class="bg-surface-container-high p-3 rounded-full hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="flex-1 min-w-[280px] bg-white rounded-2xl p-8 border border-outline-variant hover:shadow-xl transition-shadow group">
+<div class="h-48 mb-6 overflow-hidden rounded-lg">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A sturdy beginner drone with an orange and black high-visibility paint job. It features a simple HD camera and foldable arms. The background is a crisp neutral white, highlighting the build quality and ruggedness of the design for first-time pilots." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1g3wV02LgAV7J4o_xScG2O6rIAnWsZEUYZke4PQT931EbC0QcZD7WYheJ0gdouMQS5q4b0O95vTPUiHwv1zfZYO4yVMEjM1Ns2l99HenzlLKYIvE6Wc-ZIVTcqF89CGZF0U_ZL4IehMotNJNZycc2hjP3Dh6SoiTozdeiV7HX60S5RESja5QG6JX7iOh3brH15T9kTbEeARMDfvLxqFqPo3LU3FGlkKQYW_LKoJHtlr8tXhw2tRYPMK4DX1faIvt4nTN4qujCeR8">
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">PathFinder Lite</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Durable frame with integrated 1080p camera.</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-primary">$249</span>
+<button class="bg-surface-container-high p-3 rounded-full hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Advanced Flight -->
+<section class="py-24 md:py-40 bg-inverse-surface text-inverse-on-surface overflow-hidden">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop relative">
+<span class="absolute -top-16 right-0 text-[120px] md:text-[240px] font-bold text-white/5 select-none pointer-events-none leading-none tracking-tighter">EXPLORE</span>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center relative z-10">
+<div class="lg:col-span-5 mb-12 lg:mb-0">
+<div class="pt-12 border-l-4 border-primary pl-8 mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-2">Advanced Flight</h2>
+<p class="font-body-lg text-body-lg opacity-70">Built For Skilled Pilots.</p>
+</div>
+<div class="space-y-12">
+<div>
+<h4 class="font-headline-md text-headline-md mb-4 text-primary">FPV Racing</h4>
+<p class="opacity-70 font-body-md">Low-latency video transmission and high-thrust-to-weight ratios for professional competitive racing.</p>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-4 text-primary">Precision Survey</h4>
+<p class="opacity-70 font-body-md">RTK-enabled modules for sub-centimeter accuracy in mapping and inspection workflows.</p>
+</div>
+<button class="px-10 py-5 bg-primary text-white rounded-xl font-label-md transition-all hover:bg-primary-container">Contact Enterprise Sales</button>
+</div>
+</div>
+<div class="lg:col-span-7 relative">
+<div class="aspect-video bg-white/10 rounded-3xl overflow-hidden backdrop-blur-md border border-white/10 p-8 flex items-center justify-center">
+<img class="w-full h-full object-contain scale-110 drop-shadow-2xl" data-alt="A custom-built FPV racing drone with exposed carbon fiber, colorful wiring, and high-performance motors. The drone is angled aggressively, showing off its aerodynamic profile. The lighting is cinematic, with neon purple and blue highlights reflecting off the metallic parts, creating a high-energy, technical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmO7NfJvCeXTVg7A2VxoTeHJEX3xJ41LedCAWXFmCS-Rx2CJGXJKtXDUbrRAxI2qIKdBnHf4br3i7zsVoqMmlgmhlMHG89wn3B-HgmjRlFMjcIhQu0y9AubyK2zQ4iMriKBgIuMkf3kzi698Mt3M4KOFldx2wexiNTzDEyn9WObFsYhqoM2AntxL6JJigEFKwsaicfj0yca81HK_UDKXVr25UncKBe_O7OwEg1gcugYmJ4l1iVBMLMPw1__ZKRrCVPPrO6FQOHPDk">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-40 bg-surface text-center">
+<div class="max-w-4xl mx-auto px-margin-mobile">
+<div class="mb-16">
+<span class="material-symbols-outlined text-primary text-6xl mb-6" data-icon="flight_takeoff" data-weight="fill">flight_takeoff</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-8 tracking-tighter">Ready For Takeoff?</h2>
+<p class="font-body-lg text-on-surface-variant opacity-80 mb-12 max-w-2xl mx-auto">Join the DISCOVERY flight community. From hobbyist beginnings to professional cinematic production, we have the gear to elevate your vision.</p>
+</div>
+<button class="bg-primary text-on-primary px-16 py-6 rounded-2xl font-headline-md transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-primary/30">
+                    Explore All Flight Products
+                </button>
+<div class="mt-24 flex flex-wrap justify-center gap-12 opacity-40 grayscale contrast-125">
+<span class="font-headline-md">DJI</span>
+<span class="font-headline-md">AUTEL</span>
+<span class="font-headline-md">PARROT</span>
+<span class="font-headline-md">BETAFPV</span>
+<span class="font-headline-md">SKYDIO</span>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Optional smooth fade-in interaction for product cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.group\\/card, .bg-white').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
+

@@ -1,0 +1,400 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    /* Custom Cinematic Easing */
+    .cubic-bezier-smooth {
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    
+    /* Accordion Animation Logic */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .accordion-item.active .arrow-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Magnetic Hover Effect Simulation */
+    .magnetic-button {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .magnetic-button:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Staggered Entrance Animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f9f9ff",
+            "secondary-fixed-dim": "#c8c6c5",
+            "inverse-surface": "#121212",
+            "on-primary-container": "#fffbff",
+            "glass-bg": "rgba(255, 255, 255, 0.8)",
+            "secondary-fixed": "#e5e2e1",
+            "primary-container": "#8455ef",
+            "surface-container-low": "#f0f3ff",
+            "surface-variant": "#dce2f3",
+            "outline-variant": "#cbc3d7",
+            "on-tertiary-container": "#fffcfb",
+            "on-error": "#ffffff",
+            "surface-container": "#e7eefe",
+            "surface-tint": "#6d3bd7",
+            "on-primary": "#ffffff",
+            "secondary": "#5f5e5e",
+            "surface": "#FFFFFF",
+            "on-tertiary-fixed": "#1b1c1b",
+            "tertiary-fixed-dim": "#c8c6c5",
+            "tertiary-container": "#757474",
+            "outline": "#7b7486",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f9f9ff",
+            "on-secondary-fixed-variant": "#474646",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#d3daea",
+            "primary-fixed-dim": "#d0bcff",
+            "surface-container-high": "#e2e8f8",
+            "tertiary-fixed": "#e4e2e1",
+            "secondary-container": "#e5e2e1",
+            "primary": "#6b38d4",
+            "inverse-on-surface": "#ebf1ff",
+            "on-secondary-container": "#656464",
+            "on-surface": "#151c27",
+            "on-primary-fixed": "#23005c",
+            "primary-fixed": "#e9ddff",
+            "on-background": "#151c27",
+            "on-tertiary-fixed-variant": "#474746",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#494454",
+            "accent-purple-light": "#C4B5FD",
+            "tertiary": "#5c5c5b",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#d0bcff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#5516be",
+            "surface-container-highest": "#dce2f3",
+            "on-secondary-fixed": "#1c1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "4px",
+            "lg": "4px",
+            "xl": "8px",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1440px",
+            "section-gap": "120px",
+            "margin-desktop": "64px",
+            "margin-mobile": "20px",
+            "component-gap": "32px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "label-caps": ["Inter"],
+            "display-hero": ["Inter"],
+            "utility-badge": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+            "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+            "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<link href="css/micro-interactions.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Main Canvas Container -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center mb-16 animate-reveal" style="animation-delay: 0.1s">
+<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero text-on-surface mb-4">
+        Frequently Asked Questions
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        Need help? Find answers to the questions our customers ask most often. 
+        Our support system is designed to get you back to your collection as quickly as possible.
+      </p>
+</section>
+<!-- Search Section -->
+<section class="max-w-3xl mx-auto mb-16 animate-reveal" style="animation-delay: 0.2s">
+<div class="relative group">
+<div class="absolute inset-y-0 left-6 flex items-center pointer-events-none text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="w-full bg-surface border-none rounded-xl py-6 pl-16 pr-16 shadow-sm ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary focus:shadow-lg transition-all cubic-bezier-smooth font-body-lg outline-none" placeholder="Search for answers..." type="text">
+<button class="absolute inset-y-0 right-6 flex items-center text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+</div>
+</section>
+<!-- Topics / Category Chips -->
+<section class="flex flex-wrap justify-center gap-4 mb-section-gap animate-reveal" style="animation-delay: 0.3s">
+<button class="category-chip px-8 py-3 rounded-full font-label-caps text-label-caps border border-outline-variant/30 bg-primary text-on-primary shadow-lg transition-all cubic-bezier-smooth hover:scale-105" data-category="all">
+        All Questions
+      </button>
+<button class="category-chip px-8 py-3 rounded-full font-label-caps text-label-caps border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary transition-all cubic-bezier-smooth" data-category="orders">
+        📦 Orders
+      </button>
+<button class="category-chip px-8 py-3 rounded-full font-label-caps text-label-caps border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary transition-all cubic-bezier-smooth" data-category="shipping">
+        🚚 Shipping
+      </button>
+<button class="category-chip px-8 py-3 rounded-full font-label-caps text-label-caps border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary transition-all cubic-bezier-smooth" data-category="payments">
+        💳 Payments
+      </button>
+<button class="category-chip px-8 py-3 rounded-full font-label-caps text-label-caps border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary transition-all cubic-bezier-smooth" data-category="returns">
+        ↩ Returns
+      </button>
+<button class="category-chip px-8 py-3 rounded-full font-label-caps text-label-caps border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary transition-all cubic-bezier-smooth" data-category="products">
+        🧸 Products
+      </button>
+</section>
+<!-- FAQ Accordion Grid -->
+<div class="max-w-4xl mx-auto space-y-12 animate-reveal" style="animation-delay: 0.4s">
+<!-- Orders Category -->
+<div class="faq-group" id="category-orders">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">shopping_basket</span>
+</span>
+          Orders
+        </h2>
+<div class="space-y-4">
+<div class="accordion-item bg-surface rounded-xl ring-1 ring-outline-variant/20 shadow-sm overflow-hidden transition-all duration-300">
+<button class="w-full text-left px-8 py-6 flex justify-between items-center group" onclick="toggleAccordion(this)">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors">How do I place an order?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-8 pb-8 font-body-md text-on-surface-variant">
+                Simply browse our collection, add items to your cart, and proceed to checkout. You will need to provide shipping details and choose a payment method. A confirmation email will be sent once the order is placed.
+              </div>
+</div>
+</div>
+<div class="accordion-item bg-surface rounded-xl ring-1 ring-outline-variant/20 shadow-sm overflow-hidden transition-all duration-300">
+<button class="w-full text-left px-8 py-6 flex justify-between items-center group" onclick="toggleAccordion(this)">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors">Can I cancel my order?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-8 pb-8 font-body-md text-on-surface-variant">
+                Orders can be cancelled within 2 hours of placement. After this window, the order moves to processing and cannot be modified. Please contact our support team via WhatsApp for immediate assistance.
+              </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Shipping Category -->
+<div class="faq-group" id="category-shipping">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+</span>
+          Shipping
+        </h2>
+<div class="space-y-4">
+<div class="accordion-item bg-surface rounded-xl ring-1 ring-outline-variant/20 shadow-sm overflow-hidden transition-all duration-300">
+<button class="w-full text-left px-8 py-6 flex justify-between items-center group" onclick="toggleAccordion(this)">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors">What are the delivery times?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-8 pb-8 font-body-md text-on-surface-variant">
+                We offer nationwide coverage in Pakistan. Typical delivery times range from 2-5 business days depending on your city. Major hubs like Karachi, Lahore, and Islamabad often receive orders within 48 hours.
+              </div>
+</div>
+</div>
+<div class="accordion-item bg-surface rounded-xl ring-1 ring-outline-variant/20 shadow-sm overflow-hidden transition-all duration-300">
+<button class="w-full text-left px-8 py-6 flex justify-between items-center group" onclick="toggleAccordion(this)">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors">Do you offer free shipping?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-8 pb-8 font-body-md text-on-surface-variant">
+                Yes! We offer free standard shipping on all orders above PKR 5,000. For orders below this amount, a flat rate of PKR 250 applies nationwide.
+              </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Payments Category -->
+<div class="faq-group" id="category-payments">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">payments</span>
+</span>
+          Payments
+        </h2>
+<div class="space-y-4">
+<div class="accordion-item bg-surface rounded-xl ring-1 ring-outline-variant/20 shadow-sm overflow-hidden transition-all duration-300">
+<button class="w-full text-left px-8 py-6 flex justify-between items-center group" onclick="toggleAccordion(this)">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors">Which payment methods do you accept?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-8 pb-8 font-body-md text-on-surface-variant">
+                We accept a variety of payment methods including Cash on Delivery (COD), JazzCash, EasyPaisa, and Direct Bank Transfers. All digital transactions are secured using industry-standard encryption.
+              </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Returns Category -->
+<div class="faq-group" id="category-returns">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+<span class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">assignment_return</span>
+</span>
+          Returns
+        </h2>
+<div class="space-y-4">
+<div class="accordion-item bg-surface rounded-xl ring-1 ring-outline-variant/20 shadow-sm overflow-hidden transition-all duration-300">
+<button class="w-full text-left px-8 py-6 flex justify-between items-center group" onclick="toggleAccordion(this)">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors">What is your return policy?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="px-8 pb-8 font-body-md text-on-surface-variant">
+                We offer a strict 3-day return policy for unused items in their original packaging. The items must be in the same condition as received with all tags and protective films intact. Return shipping is the responsibility of the customer unless the product is defective.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Still Need Help Section -->
+<section class="mt-section-gap mb-20 animate-reveal" style="animation-delay: 0.5s">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Still Need Help?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Didn't find your answer? Our team is happy to help.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-5xl mx-auto">
+<!-- WhatsApp -->
+<div class="magnetic-button bg-surface p-8 rounded-xl ring-1 ring-outline-variant/20 shadow-sm flex flex-col items-center text-center group hover:shadow-xl transition-all cubic-bezier-smooth">
+<div class="w-16 h-16 rounded-full bg-green-50 text-green-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">WhatsApp</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Fast and personal support for your orders.</p>
+<a class="inline-block px-6 py-3 bg-on-surface text-surface rounded font-label-caps text-label-caps hover:bg-primary transition-colors" href="#">Chat Now</a>
+</div>
+<!-- Phone -->
+<div class="magnetic-button bg-surface p-8 rounded-xl ring-1 ring-outline-variant/20 shadow-sm flex flex-col items-center text-center group hover:shadow-xl transition-all cubic-bezier-smooth">
+<div class="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Phone</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Available Mon-Fri, 9am to 6pm PST.</p>
+<a class="inline-block px-6 py-3 bg-on-surface text-surface rounded font-label-caps text-label-caps hover:bg-primary transition-colors" href="#">Call Now</a>
+</div>
+<!-- Email -->
+<div class="magnetic-button bg-surface p-8 rounded-xl ring-1 ring-outline-variant/20 shadow-sm flex flex-col items-center text-center group hover:shadow-xl transition-all cubic-bezier-smooth">
+<div class="w-16 h-16 rounded-full bg-purple-50 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Email</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Response within 24 business hours.</p>
+<a class="inline-block px-6 py-3 bg-on-surface text-surface rounded font-label-caps text-label-caps hover:bg-primary transition-colors" href="#">Send Email</a>
+</div>
+</div>
+</section>
+</main>
+<script>
+    function toggleAccordion(element) {
+      const parent = element.parentElement;
+      const isActive = parent.classList.contains('active');
+      
+      // Close all other accordions in the same group
+      const groupItems = parent.parentElement.querySelectorAll('.accordion-item');
+      groupItems.forEach(item => {
+        item.classList.remove('active');
+      });
+
+      if (!isActive) {
+        parent.classList.add('active');
+      }
+    }
+
+    // Category Chip Logic
+    const chips = document.querySelectorAll('.category-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Reset chips
+        chips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-lg');
+          c.classList.add('bg-surface', 'text-on-surface-variant');
+        });
+        
+        // Activate current
+        chip.classList.add('bg-primary', 'text-on-primary', 'shadow-lg');
+        chip.classList.remove('bg-surface', 'text-on-surface-variant');
+        
+        const category = chip.getAttribute('data-category');
+        const groups = document.querySelectorAll('.faq-group');
+        
+        groups.forEach(group => {
+          if (category === 'all' || group.id === `category-${category}`) {
+            group.style.display = 'block';
+            group.classList.add('animate-reveal');
+          } else {
+            group.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Magnetic Button Effect Implementation
+    document.querySelectorAll('.magnetic-button').forEach(button => {
+      button.addEventListener('mousemove', e => {
+        const rect = button.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        button.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.02)`;
+      });
+      
+      button.addEventListener('mouseleave', () => {
+        button.style.transform = `translate(0px, 0px) scale(1)`;
+      });
+    });
+  </script>
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

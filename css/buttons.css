@@ -1,0 +1,70 @@
+/* Buttons */
+.discovery-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 160px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    font-weight: 700;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.discovery-btn-primary {
+    background-color: #6b38d4;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(107, 56, 212, 0.3);
+}
+
+@media (hover: hover) {
+    .discovery-btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(107, 56, 212, 0.4);
+    }
+}
+
+.discovery-btn-primary:active {
+    transform: scale(0.97);
+}
+
+.discovery-btn-secondary {
+    background-color: transparent;
+    border: 1.5px solid #6b38d4;
+    color: #6b38d4;
+}
+
+@media (hover: hover) {
+    .discovery-btn-secondary:hover {
+        transform: translateY(-1px);
+        background-color: rgba(107, 56, 212, 0.05);
+    }
+}
+
+.discovery-btn-secondary:active {
+    transform: scale(0.97);
+}
+
+.discovery-btn:focus-visible {
+    outline: 2px solid #6b38d4;
+    outline-offset: 2px;
+}
+
+.discovery-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.discovery-btn-sm {
+    padding: 0 16px;
+    min-height: 36px;
+    border-radius: 9999px;
+}

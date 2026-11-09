@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Discovery | Nebula Strider 01</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="js/config.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/wishlist-utils.js" defer></script>
+<script src="js/product-detail.js" defer></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "secondary-container": "#e2e2e2",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed-dim": "#d2bbff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed": "#301400",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary": "#7d3d00",
+                        "outline": "#7b7487",
+                        "on-secondary-fixed-variant": "#474747",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#a15100",
+                        "primary-container": "#7c3aed",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-surface-variant": "#4a4455",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#d2bbff",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed": "#25005a",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#5e5e5e",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-background": "#191c1d",
+                        "on-primary-container": "#ede0ff",
+                        "outline-variant": "#ccc3d8",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary": "#630ed4",
+                        "surface-tint": "#732ee4",
+                        "on-secondary-container": "#646464",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#eaddff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "24px",
+                        "container-max": "1440px",
+                        "hero-split-primary": "60%",
+                        "gutter": "32px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "hero-split-secondary": "40%"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-easing { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        .hero-gallery-thumbs::-webkit-scrollbar { display: none; }
+        .reveal-up { animation: revealUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0; }
+        @keyframes revealUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<link href="css/micro-interactions.css" rel="stylesheet">
+<link href="css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary selection:text-white overflow-x-hidden">
+
+<main class="max-w-container-max mx-auto px-margin-desktop py-12 md:py-20">
+<div class="flex flex-col md:flex-row gap-16">
+<!-- Hero Gallery -->
+<div class="w-full md:w-[60%] flex flex-col md:flex-row-reverse gap-6 reveal-up" style="animation-delay: 0.1s;">
+<!-- Main Image -->
+<div class="relative w-full aspect-[4/3] group cursor-zoom-in overflow-hidden rounded-xl bg-surface shadow-[0_20px_60px_-15px_rgba(107,56,212,0.18),0_8px_30px_-12px_rgba(28,27,27,0.12)] transition-shadow duration-500 hover:shadow-[0_30px_80px_-20px_rgba(107,56,212,0.28),0_12px_40px_-15px_rgba(28,27,27,0.16)]" onclick="openLightbox(0)">
+<img alt="Product main view" class="w-full h-full object-contain custom-easing transition-transform duration-700 group-hover:scale-105" id="main-product-image" src=""/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+</div>
+<!-- Thumbnails -->
+<div class="hero-gallery-thumbs flex md:flex-col gap-4 overflow-x-auto md:w-32 flex-shrink-0">
+<button class="thumb-btn aspect-[4/3] w-24 md:w-full overflow-hidden transition-all duration-400" onclick="window.ProductDetail.updateMainImage(0)">
+<img class="w-full h-full object-cover" src=""/>
+</button>
+<button class="thumb-btn aspect-[4/3] w-24 md:w-full overflow-hidden transition-all duration-400" onclick="window.ProductDetail.updateMainImage(1)">
+<img class="w-full h-full object-cover" src=""/>
+</button>
+<button class="thumb-btn aspect-[4/3] w-24 md:w-full overflow-hidden transition-all duration-400" onclick="window.ProductDetail.updateMainImage(2)">
+<img class="w-full h-full object-cover" src=""/>
+</button>
+</div>
+</div>
+<!-- Product Info -->
+<div class="w-full md:w-[40%] flex flex-col reveal-up" style="animation-delay: 0.3s;">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest">Aurum Mechanica</span>
+<div class="flex gap-1 text-primary-container text-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<h1 class="font-display-lg text-headline-xl mb-4 leading-tight">Nebula Strider 01</h1>
+<div class="flex items-center gap-4 mb-8">
+<span class="text-headline-lg font-headline-lg text-primary">PKR 245,000</span>
+<span class="px-3 py-1 bg-surface-container text-secondary text-[10px] font-label-caps tracking-widest uppercase">Limited Edition</span>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-10 leading-relaxed">
+                    A definitive statement in automotive sculpture. Milled from a single block of aerospace-grade aluminum, the Nebula Strider represents the pinnacle of Discovery's signature engineering.
+                </p>
+                <div id="specs-section" class="mt-12 hidden">
+                  <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-4">Specifications</h3>
+                  <ul class="space-y-2">
+                    <!-- specs rendered here -->
+                  </ul>
+                </div>
+<div class="space-y-6 mb-12">
+<div class="flex items-center gap-6">
+<span class="font-label-caps text-label-caps uppercase text-secondary">Quantity</span>
+<div class="flex items-center border border-outline-variant">
+<button class="px-4 py-2 hover:bg-surface-container-low transition-colors duration-400" onclick="updateQty(-1)">-</button>
+<span class="px-6 py-2 border-x border-outline-variant font-bold" id="qty-count">1</span>
+<button class="px-4 py-2 hover:bg-surface-container-low transition-colors duration-400" onclick="updateQty(1)">+</button>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+	<button class="discovery-btn discovery-btn-primary w-full font-label-caps py-5 tracking-[0.2em] uppercase transition-all duration-400 active:scale-95" onclick="window.ProductDetail.addToCart(event)">Add to Cart</button>
+	<button class="discovery-btn discovery-btn-secondary w-full font-label-caps py-5 tracking-[0.2em] uppercase transition-all duration-400 active:scale-95">Buy Now</button>
+</div>
+<div id="product-trust-strip" class="mt-4"></div>
+</div>
+<div class="pt-8 border-t border-outline-variant space-y-4">
+<div id="wishlist-icon-container" class="flex items-center gap-4 text-on-surface-variant hover:text-primary cursor-pointer transition-colors duration-400" onclick="window.ProductDetail.toggleWishlist()">
+<span id="wishlist-icon" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Add to Wishlist</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Express Delivery: 3-5 Days</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Products Section -->
+<section class="mt-32 reveal-up" style="animation-delay: 0.5s;">
+<h2 class="font-headline-xl text-headline-xl mb-12 border-b border-outline-variant/30 pb-6">Curated Companions</h2>
+<div id="related-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Related products will be dynamically loaded here -->
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/50 dark:border-outline/30 mt-32">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-xl text-headline-xl font-bold text-on-surface dark:text-inverse-on-surface mb-6">Discovery</div>
+<p class="font-body-md text-body-md text-secondary">Redefining the boundary between engineering and art. Designed for the relentless explorer.</p>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface mb-2">Service</span>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Support</a>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Shipping &amp; Returns</a>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface mb-2">Social</span>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Instagram</a>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Twitter</a>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Journal</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface mb-2">Legal</span>
+<a class="text-secondary hover:text-primary hover:translate-x-1 transition-all duration-400" href="#">Terms of Service</a>
+<div class="mt-8">
+<p class="font-label-caps text-label-caps text-secondary/60">© 2024 Discovery Collectibles. All Rights Reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- Fullscreen Lightbox -->
+<div class="fixed inset-0 bg-black/95 backdrop-blur-2xl z-[100] opacity-0 pointer-events-none transition-opacity duration-500 flex items-center justify-center p-8" id="lightbox">
+<button class="absolute top-8 right-8 text-white hover:text-primary transition-colors" onclick="closeLightbox()">
+<span class="material-symbols-outlined text-4xl">close</span>
+</button>
+<div class="w-full h-full flex items-center justify-center">
+<img class="max-w-full max-h-full object-contain shadow-2xl" id="lightbox-img" src=""/>
+</div>
+</div>    <script>
+        // Lightbox controls
+        function openLightbox(index) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const mainImg = document.getElementById('main-product-image');
+            if (mainImg && mainImg.src) {
+                lightboxImg.src = mainImg.src;
+            }
+            lightbox.classList.remove('pointer-events-none', 'opacity-0');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('pointer-events-none', 'opacity-0');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateQty(delta) {
+            const qtyElem = document.getElementById('qty-count');
+            let val = parseInt(qtyElem.innerText);
+            val = Math.max(1, val + delta);
+            qtyElem.innerText = val;
+        }
+
+        // Close on Esc
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') closeLightbox();
+        });
+    </script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

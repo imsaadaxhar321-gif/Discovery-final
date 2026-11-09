@@ -1,0 +1,466 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Your Shopping Cart | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-on-surface": "#ebf1ff",
+                "secondary-fixed": "#e5e2e1",
+                "on-surface-variant": "#494454",
+                "surface-container": "#e7eefe",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f0f3ff",
+                "on-primary-container": "#fffbff",
+                "on-secondary-container": "#656464",
+                "inverse-primary": "#d0bcff",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f9f9ff",
+                "secondary": "#5f5e5e",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "inverse-surface": "#121212",
+                "tertiary-container": "#757474",
+                "tertiary": "#5c5c5b",
+                "primary-container": "#8455ef",
+                "on-secondary-fixed": "#1c1b1b",
+                "glass-bg": "rgba(255, 255, 255, 0.8)",
+                "on-tertiary-container": "#fffcfb",
+                "background": "#f9f9ff",
+                "surface-dim": "#d3daea",
+                "on-tertiary-fixed-variant": "#474746",
+                "surface-variant": "#dce2f3",
+                "on-primary-fixed-variant": "#5516be",
+                "on-primary-fixed": "#23005c",
+                "tertiary-fixed": "#e4e2e1",
+                "surface-tint": "#6d3bd7",
+                "surface-container-high": "#e2e8f8",
+                "primary-fixed-dim": "#d0bcff",
+                "accent-purple-light": "#C4B5FD",
+                "error-container": "#ffdad6",
+                "error": "#ba1a1a",
+                "outline": "#7b7486",
+                "surface-container-highest": "#dce2f3",
+                "on-secondary-fixed-variant": "#474646",
+                "on-error-container": "#93000a",
+                "secondary-fixed-dim": "#c8c6c5",
+                "primary-fixed": "#e9ddff",
+                "on-tertiary": "#ffffff",
+                "primary": "#6b38d4",
+                "on-tertiary-fixed": "#1b1c1b",
+                "on-error": "#ffffff",
+                "on-background": "#151c27",
+                "on-primary": "#ffffff",
+                "secondary-container": "#e5e2e1",
+                "surface": "#FFFFFF",
+                "on-surface": "#151c27",
+                "outline-variant": "#cbc3d7"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "20px",
+                "component-gap": "32px",
+                "section-gap": "120px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1440px"
+            },
+            "fontFamily": {
+                "utility-badge": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "label-caps": ["Inter"],
+                "display-hero": ["Inter"],
+                "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .custom-bezier { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        .magnetic-button { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        .magnetic-button:hover { transform: translateY(-2px) scale(1.02); }
+        .item-row { transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .item-row.removing { opacity: 0; transform: translateX(-20px); height: 0; padding: 0; margin: 0; overflow: hidden; }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes slideUp {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    </style>
+<link href="css/micro-interactions.css" rel="stylesheet">
+<link href="css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body-md antialiased scroll-hide">
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- Cart Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="cart-content">
+<!-- Left Column: Items (70%) -->
+<div class="lg:col-span-8 space-y-12 animate-slide-up">
+<header>
+<h1 class="font-headline-lg text-headline-lg text-on-background tracking-tight mb-2">Shopping Cart</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Review your items before checkout.</p>
+</header>
+<div class="space-y-0" id="cart-items-list">
+<!-- Cart Item 1 -->
+<div class="item-row flex flex-col md:flex-row gap-6 py-10 border-b border-surface-dim group">
+<div class="w-full md:w-40 aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 custom-bezier" data-alt="A studio-lit professional photograph of a premium, matte-finished electronic device in electric purple, showcased on a minimalist white stone pedestal. The lighting is soft and cinematic, highlighting the sleek curves and high-end texture of the collector-grade hardware. The background is a clean, neutral gradient of light gray and white, embodying a luxury tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcUJQmFHWsTIDDQ6AufzsQgR-Cts5tyn-afuLL2CCITI5pxyooRJ23q929aRe3i7sStG_qUt176IRbWjssEVe5Hifs4EmHBA-3lF51OaRQY3zngQVBYtLNtZ1ENvtphVZ5LnFNLa9dEV6tzrj3_nQTHH-R1u9N9ydPkkl7mCj6cavo-DAcpv5zD7ORceyJmt8uzsXjJBrAAJHoHLah0W6cawTkJty4HkH4FJMvURjjo1FSiz0qhrQeOrg3xA2PFuZ8lYaXdmKmSj8">
+</div>
+<div class="flex flex-col flex-grow justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-label-caps text-primary mb-1">EDITION 01</p>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Apex Horizon Console</h3>
+<p class="text-on-surface-variant font-body-md">Matte Obsidian / Chrome Finish</p>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">PKR 3,200</p>
+</div>
+<div class="flex flex-wrap items-center justify-between mt-6 gap-4">
+<div class="flex items-center bg-surface-container-high rounded-full px-2 py-1">
+<button class="w-10 h-10 flex items-center justify-center hover:text-primary transition-colors" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-8 text-center font-bold text-body-md qty-val">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:text-primary transition-colors" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+                                        Save for later
+                                    </button>
+<button class="flex items-center gap-2 text-label-caps font-label-caps text-error hover:opacity-70 transition-opacity uppercase tracking-widest" onclick="removeItem(this)">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                                        Remove
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="item-row flex flex-col md:flex-row gap-6 py-10 border-b border-surface-dim group">
+<div class="w-full md:w-40 aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 custom-bezier" data-alt="A high-fashion editorial close-up of a minimalist leather carrying case for luxury electronics. The leather has a deep, rich texture in charcoal gray with subtle purple stitching. The case is positioned artfully against a high-contrast shadow-play background, creating an atmosphere of exclusivity and premium craftsmanship. Lighting is sharp and dramatic, emphasizing the metallic hardware." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjVipj_YaLjmvgCuyhfC-MJT0UQKTwt9Bm7i0yHXdIsSWkgaqeBGNuhb8WUHcqjCNQCVWcGLbzQOAWmO4g03hissrQyIJwH9MrD5VQe8ATh_Vy5FV6vbPZzqq4u1jzj-_1TpSREtaELiQ9VmK5aIBKO6cBLIapy4remaMUIzaBZv_a0ygg3yuS_8pydDXZ8swkT3MXin_ZO55mJIm8NBnXVB2TKh3ouy0RDKEk77p101ZOKTS9lH3ShXsh64IIZDm40RFVLa3Ow1A">
+</div>
+<div class="flex flex-col flex-grow justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-label-caps text-primary mb-1">ACCESSORIES</p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Horizon Console Sleeve</h3>
+                    <p class="text-on-surface-variant font-body-md">Precision-Cut Nappa / Midnight</p>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">PKR 1,450</p>
+</div>
+<div class="flex flex-wrap items-center justify-between mt-6 gap-4">
+<div class="flex items-center bg-surface-container-high rounded-full px-2 py-1">
+<button class="w-10 h-10 flex items-center justify-center hover:text-primary transition-colors" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-8 text-center font-bold text-body-md qty-val">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:text-primary transition-colors" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+                                        Save for later
+                                    </button>
+<button class="flex items-center gap-2 text-label-caps font-label-caps text-error hover:opacity-70 transition-opacity uppercase tracking-widest" onclick="removeItem(this)">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                                        Remove
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary (30%) -->
+<aside class="lg:col-span-4 sticky top-24 space-y-8 animate-slide-up" style="animation-delay: 0.1s;">
+<div class="bg-surface p-8 rounded-xl border border-surface-dim shadow-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-8">Order Summary</h2>
+<!-- Free Shipping Tracker -->
+<div class="mb-8">
+<div class="flex justify-between text-label-caps font-label-caps mb-3">
+<span class="text-on-surface-variant">FREE SHIPPING GOAL</span>
+<span class="text-primary" id="shipping-left">PKR 350 AWAY</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary custom-bezier w-[93%] transition-all duration-1000 shadow-[0_0_8px_rgba(107,56,212,0.4)]" id="shipping-progress"></div>
+</div>
+<p class="text-utility-badge font-utility-badge text-on-surface-variant mt-3 opacity-70">Spend PKR 5,000 for complimentary express shipping.</p>
+</div>
+<div class="space-y-4 pt-4 border-t border-surface-dim">
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-on-surface" id="subtotal">PKR 4,650</span>
+</div>
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Shipping</span>
+<span class="text-on-surface">PKR 250</span>
+</div>
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Estimated Tax</span>
+<span class="text-on-surface">PKR 0.00</span>
+</div>
+<div class="pt-6 border-t border-surface-dim flex justify-between items-baseline">
+<span class="font-headline-md text-headline-md text-on-surface">Total</span>
+<span class="font-display-hero text-[32px] text-on-surface tracking-tight" id="total-price">PKR 4,900</span>
+</div>
+</div>
+<div id="cart-trust-strip" class="my-4"></div>
+<div class="mt-6 space-y-3">
+<button class="discovery-btn discovery-btn-primary w-full py-5 font-label-caps text-label-caps tracking-widest uppercase magnetic-button shadow-lg shadow-primary/20">
+                            Proceed to Checkout
+                        </button>
+<button class="discovery-btn discovery-btn-secondary w-full py-5 font-label-caps text-label-caps tracking-widest uppercase hover:bg-surface-container-low transition-colors">
+                            Continue Shopping
+                        </button>
+</div>
+<!-- Trust Signals -->
+<div class="mt-12 grid grid-cols-2 gap-6 pt-8 border-t border-surface-dim">
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">verified_user</span>
+<p class="font-utility-badge text-utility-badge text-on-surface-variant uppercase">Secure<br>Checkout</p>
+</div>
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">local_shipping</span>
+<p class="font-utility-badge text-utility-badge text-on-surface-variant uppercase">Fast<br>Delivery</p>
+</div>
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">assignment_return</span>
+<p class="font-utility-badge text-utility-badge text-on-surface-variant uppercase">3-Day<br>Returns</p>
+</div>
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">payments</span>
+<p class="font-utility-badge text-utility-badge text-on-surface-variant uppercase">Payment<br>Options</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center text-center py-32 animate-slide-up" id="empty-state">
+<div class="w-32 h-32 bg-surface-container rounded-full flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-[64px] text-surface-dim">shopping_cart_off</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-2">Your Cart is Empty</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">Discover something you'll love from our latest exclusive drops and limited editions.</p>
+<button class="discovery-btn discovery-btn-primary px-10 py-5 font-label-caps text-label-caps tracking-widest uppercase magnetic-button">
+                Start Exploring
+            </button>
+</div>
+<!-- Recommendation Section -->
+<section class="mt-section-gap pt-section-gap border-t border-surface-dim">
+<div class="relative overflow-hidden mb-16">
+<span class="absolute -top-12 left-0 font-display-hero text-[120px] md:text-[180px] text-surface-container-highest opacity-30 select-none pointer-events-none">DISCOVER</span>
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-primary tracking-[0.2em] mb-4">COMPLETE YOUR ORDER</p>
+<h2 class="font-headline-lg text-headline-lg text-on-background">You May Also Like</h2>
+</div>
+</div>
+<!-- Carousel Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Rec Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 custom-bezier" data-alt="A clean, minimalist product shot of a high-tech carbon fiber keyboard for professional collectors. The keyboard features subtle RGB lighting under the keys in a soft electric violet. The background is a sleek dark gray studio setting with elegant light reflections. The composition is modern and high-end, focusing on the premium materials and tactile design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5-loTY8AMm4B2epdu4v5k3_4NbUqsieVkOztSWL-XJYcYICul7Pg6vX1OPpo2qGq4nia4B-chW8Mo2-5zz7mH6Qex4poGnKAPA0x6bseODJQweXHEh7gOfiwykNJbz1QFuFm1c7jO4itfOedfAflwiVDqGiVThkKsAssaaxDoeHMjc57tzJ9IfMwdxEraVkzEE6gr6EinawtwDtNJpriiSAyQ5O1Fff3RIAeJLG1EZObaADGSptsNHrs3nE1O3jF4-ZmWtmueQXE">
+<div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 flex gap-2">
+<button class="flex-1 py-3 bg-on-surface text-white rounded font-label-caps text-[10px] uppercase tracking-widest shadow-xl">Add to Cart</button>
+<button class="w-11 h-11 bg-white/90 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all" aria-label="Add to Wishlist"><span class="material-symbols-outlined">favorite</span></button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg font-semibold mb-1">Carbon Pro Keyboard</h4>
+<p class="text-on-surface-variant font-body-md mb-2">Mechanical / Wireless</p>
+<p class="font-headline-md text-body-lg">PKR 8,900</p>
+</div>
+<!-- Rec Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 custom-bezier" data-alt="An editorial photography piece showcasing a premium titanium watch band with a brushed metallic finish. The band is displayed on a piece of dark volcanic rock, creating a raw yet sophisticated contrast. The lighting is focused and dramatic, capturing the subtle grain of the metal and the precision of the links. The color palette is composed of deep charcoals and sharp silvers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr-REZO4IAsdZIgSGfOA8ptgrDisNzdYPxVqHqy2X8rIh4wFWFs5Cwwf2S69Z_McragxpA1HOplwY-Ul8BJBR3pwGslW36HgozHUqkdyITbaavud-pTcGvM1ppQaWFHhAwjtBFVuByyvqlXy6MbfbZ3B2TrUev32Wvs2KfXke3PTE4ZGHatlO_N2HeUZJtI1ITnIeMFXKlDTEtyy7QM0ZZoBbWdluS1tZ78LIqUO6M8sT3K0CPKQDmQNaILn5nBXUlZE5bqrkP7f8">
+<div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 flex gap-2">
+<button class="flex-1 py-3 bg-on-surface text-white rounded font-label-caps text-[10px] uppercase tracking-widest shadow-xl">Add to Cart</button>
+<button class="w-11 h-11 bg-white/90 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all" aria-label="Add to Wishlist"><span class="material-symbols-outlined">favorite</span></button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg font-semibold mb-1">Titanium Link Band</h4>
+<p class="text-on-surface-variant font-body-md mb-2">Brushed Space Gray</p>
+<p class="font-headline-md text-body-lg">PKR 2,100</p>
+</div>
+<!-- Rec Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 custom-bezier" data-alt="A professional product photography of high-fidelity wireless noise-canceling headphones in a soft bone white finish. The headphones are levitating slightly in a bright, airy studio environment with soft shadows. The lighting is diffused and warm, evoking a sense of comfort and superior acoustic quality. The design is fluid and seamless, highlighting the premium leather ear pads." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByvxVVUxIQf2HwtYISRu5pKwRfCqCrUnFug4xTPV_2ApC-Jcd8ielMk48SUAphWQe-lHRNHqrFU0ONa69lRuxefCTgMkd3XxbXusbpAiVvCVVbOqq81ajzo9np2TT9I5eGztVPr6Hb1tTlLwHhh7phDNviZeGTr6qTDwGcDsaob776fKv1VjhDKBjolJiaiLeHLcQXDtKm9P0OooRZoSkS7cbTrI7AqaR9ki1Ktrh20yCxy4PILm2Emu3uoB3xS31vvI4WQTprvLo">
+<div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 flex gap-2">
+<button class="flex-1 py-3 bg-on-surface text-white rounded font-label-caps text-[10px] uppercase tracking-widest shadow-xl">Add to Cart</button>
+<button class="w-11 h-11 bg-white/90 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all" aria-label="Add to Wishlist"><span class="material-symbols-outlined">favorite</span></button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg font-semibold mb-1">Sonic Drift Gen 3</h4>
+<p class="text-on-surface-variant font-body-md mb-2">Acoustic Bone White</p>
+<p class="font-headline-md text-body-lg">PKR 12,500</p>
+</div>
+<!-- Rec Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 custom-bezier" data-alt="A macro studio shot of a minimalist geometric glass desk sculpture that acts as a wireless charger. The glass is tinted with a faint lavender hue and refracts light in sharp, geometric patterns. The sculpture is placed on a matte black desk surface, reflecting the high-key overhead lighting. The mood is sophisticated, artistic, and futuristic, emphasizing the fusion of art and technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOr2T44AEzQH0cEnLTkNo2ymTVl-g_xCeoBYTgSIJ6UA351so_-uJhPx8prLQRSrP0pDbi4YOPfwZTggy3BuWmi1eetz6cqlQyar9LjB8Ywdp_mc6R-Ch7avGGKbMiE6dlfBvxdan-GyfPgjCu4j5uzw0_wEure6RPh2K-5UmLgzTmBymRLE71-UyY7DO2glqouErLpVx3IxykF6kexFbrRmeFtpqi6OkySUaM2Ee8xv_kdmP8rU6JmHGYO7LwAvDN_0DRgeDMQ3o">
+<div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 flex gap-2">
+<button class="flex-1 py-3 bg-on-surface text-white rounded font-label-caps text-[10px] uppercase tracking-widest shadow-xl">Add to Cart</button>
+<button class="w-11 h-11 bg-white/90 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-all" aria-label="Add to Wishlist"><span class="material-symbols-outlined">favorite</span></button>
+</div>
+</div>
+<h4 class="font-headline-md text-body-lg font-semibold mb-1">Prism Power Dock</h4>
+<p class="text-on-surface-variant font-body-md mb-2">Fused Glass / Lavender</p>
+<p class="font-headline-md text-body-lg">PKR 4,800</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+        function updateQty(btn, delta) {
+            const row = btn.closest('.flex.items-center');
+            const qtySpan = row.querySelector('.qty-val');
+            let current = parseInt(qtySpan.innerText);
+            current = Math.max(1, current + delta);
+            
+            // Animation for numerical transition
+            qtySpan.style.transform = delta > 0 ? 'translateY(-5px)' : 'translateY(5px)';
+            qtySpan.style.opacity = '0';
+            
+            setTimeout(() => {
+                qtySpan.innerText = current;
+                qtySpan.style.transform = 'translateY(0)';
+                qtySpan.style.opacity = '1';
+                updateTotals();
+            }, 150);
+        }
+
+        function removeItem(btn) {
+            const row = btn.closest('.item-row');
+            row.classList.add('removing');
+            setTimeout(() => {
+                row.remove();
+                checkEmptyState();
+                updateTotals();
+            }, 500);
+        }
+
+        function checkEmptyState() {
+            const items = document.querySelectorAll('.item-row');
+            if (items.length === 0) {
+                document.getElementById('cart-content').classList.add('hidden');
+                document.getElementById('empty-state').classList.remove('hidden');
+                document.getElementById('empty-state').classList.add('flex');
+            }
+        }
+
+        function updateTotals() {
+            // Simplified logic for simulation
+            const rows = document.querySelectorAll('.item-row');
+            let subtotal = 0;
+            rows.forEach(row => {
+                const priceText = row.querySelector('.font-headline-md.text-headline-md.text-on-surface').innerText;
+                const price = parseInt(priceText.replace('PKR ', '').replace(',', ''));
+                const qty = parseInt(row.querySelector('.qty-val').innerText);
+                subtotal += price * qty;
+            });
+
+            const shipping = subtotal >= 5000 ? 0 : 250;
+            const total = subtotal + shipping;
+
+            // Animate values
+            animateNumber('subtotal', subtotal, 'PKR ');
+            animateNumber('total-price', total, 'PKR ');
+
+            // Update Progress Bar
+            const threshold = 5000;
+            const progress = Math.min(100, (subtotal / threshold) * 100);
+            const progressBar = document.getElementById('shipping-progress');
+            progressBar.style.width = progress + '%';
+            
+            const shippingLeft = document.getElementById('shipping-left');
+            if (subtotal >= threshold) {
+                shippingLeft.innerText = "FREE SHIPPING UNLOCKED";
+                shippingLeft.classList.replace('text-primary', 'text-green-600');
+            } else {
+                shippingLeft.innerText = `PKR ${threshold - subtotal} AWAY`;
+                shippingLeft.classList.replace('text-green-600', 'text-primary');
+            }
+        }
+
+        function animateNumber(id, endValue, prefix = '') {
+            const element = document.getElementById(id);
+            const startValue = parseInt(element.innerText.replace(prefix, '').replace(',', '')) || 0;
+            const duration = 800;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const current = Math.floor(progress * (endValue - startValue) + startValue);
+                element.innerText = prefix + current.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            }
+            window.requestAnimationFrame(step);
+        }
+
+        // Handle magnetic button micro-interaction
+        document.querySelectorAll('.magnetic-button').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.1}px) scale(1.02)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0, 0) scale(1)`;
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.DiscoveryTrust && typeof window.DiscoveryTrust.renderStrip === 'function') {
+                window.DiscoveryTrust.renderStrip('#cart-trust-strip');
+            }
+        });
+    </script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

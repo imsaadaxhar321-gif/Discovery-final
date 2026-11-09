@@ -1,0 +1,489 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pretend Play | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0eded",
+                    "on-background": "#1c1b1b",
+                    "bg-primary": "#FFFFFF",
+                    "inverse-surface": "#313030",
+                    "bg-secondary": "#F9F8F6",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "primary": "#6b38d4",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed": "#341100",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9d9",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed-variant": "#783200",
+                    "text-secondary": "#757575",
+                    "primary-container": "#8455ef",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fcf9f8",
+                    "primary-fixed": "#e9ddff",
+                    "on-primary-fixed": "#23005c",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary-container": "#a76500",
+                    "surface-card": "#F2F2F2",
+                    "surface-container-highest": "#e5e2e1",
+                    "tertiary": "#855000",
+                    "on-error": "#ffffff",
+                    "secondary": "#9d4300",
+                    "surface-container-high": "#eae7e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-tint": "#6d3bd7",
+                    "surface-bright": "#fcf9f8",
+                    "on-primary-container": "#fffbff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "primary-fixed-dim": "#d0bcff",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#cbc3d7",
+                    "outline": "#7b7486",
+                    "secondary-fixed-dim": "#ffb690",
+                    "tertiary-fixed": "#ffdcbb",
+                    "on-tertiary-fixed": "#2c1700",
+                    "inverse-primary": "#d0bcff",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "secondary-container": "#fd761a",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e5e2e1",
+                    "on-surface-variant": "#494454",
+                    "secondary-fixed": "#ffdbca",
+                    "on-secondary-container": "#5c2400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "max-width": "1440px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .divider-grow {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .divider-grow.visible {
+            width: 100%;
+        }
+        .carousel-hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .product-card-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .product-card:hover .product-card-overlay {
+            opacity: 1;
+        }
+        .parallax-hero {
+            background-attachment: fixed;
+        }
+        @keyframes subtle-zoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        .animate-subtle-zoom {
+            animation: subtle-zoom 20s infinite alternate ease-in-out;
+        }
+    </style>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<link href="/css/micro-interactions.css" rel="stylesheet">
+<link href="/css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed" data-category="pretend-play">
+<main class="max-w-[1440px] mx-auto overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative h-[921px] flex items-center justify-center overflow-hidden bg-on-background is-animated">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center animate-subtle-zoom opacity-70" data-alt="A high-end cinematic lifestyle shot of a minimalist children's playroom at golden hour. Soft natural light streams through a large window, illuminating elegant wooden pretend play toys like a miniature kitchen and a dollhouse. The aesthetic is clean and premium with a palette of soft whites, warm wood tones, and subtle lavender accents, mirroring the DISCOVERY brand identity. The scene feels aspirational, peaceful, and beautifully curated." style="background-image: url(&quot;/Banners-images/Pretend-play.jpg&quot;);"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 tracking-tighter">Pretend Play</h1>
+<p class="font-body-lg text-body-lg text-white/80 mb-10 max-w-2xl mx-auto">Encourage imagination with playsets designed for endless creativity and storytelling.</p>
+<button class="px-10 py-5 bg-primary text-on-primary font-label-md rounded-xl transition-all duration-300 hover:bg-primary-container hover:scale-105 active:scale-95 shadow-xl shadow-primary/20">
+                    Explore Pretend Play
+                </button>
+</div>
+</section>
+<!-- Category Sections Wrapper -->
+<div class="py-20 space-y-32">
+<!-- Section 1: Imagine | Dolls -->
+<section class="section-trigger px-margin-mobile md:px-margin-desktop is-animated">
+<div class="relative mb-16 overflow-hidden">
+<span class="absolute -top-10 -left-4 text-[120px] font-display-lg text-outline-variant/10 pointer-events-none select-none tracking-widest uppercase">IMAGINE</span>
+<div class="flex flex-col gap-4 relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary">child_care</span>
+<h data-subcategory-slug="dolls"2 class="font-headline-lg text-headline-lg reveal-on-scroll visible">Dolls</h2>
+<p class="text-text-secondary font-body-lg reveal-on-scroll delay-100 visible">Every Story Begins Here</p>
+<div class="h-px bg-outline-variant divider-grow mt-4 visible"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-hide-scrollbar flex gap-gutter overflow-x-auto snap-x snap-mandatory pb-8">
+<!-- Product Card 1 -->
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-200 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A premium collectible porcelain doll with intricate lace detailing and soft, high-quality hair, positioned against a minimalist studio background with soft purple backlighting. The style is high-fashion and minimalist, emphasizing the fine craftsmanship of the DISCOVERY series." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBANpip2dQNeS-yFdb1n9x8RBp0ayED_pSSObyW8R87jtzCQiriFjAtcPQ7RByzuRya55xB8q-y2P9O_2_DXPGyfzcB9Qx5zshEXxdGyd8BtqNvhpHrC100xr7ng3z4ucdfov5Cub4n28gcpteQ8WN6JTlqEseHAkH-oSXFMjz0UweTym1kRS2D2267B-pYuROvjbV3c0ckCtf43V2IVufJdJQW8AhwJLYB3Do_TSr853oZih0jbRdVXIT8N_UhbxFpP6vtulgo0rg">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">The Heirloom Doll</h3>
+<span class="font-label-md text-primary">PKR 12,500</span>
+</div>
+</div>
+<!-- More product cards would follow same structure -->
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-300 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A modern minimalist plush companion doll featuring sustainable organic cotton materials and a sophisticated color palette of earth tones. The doll is presented in a high-key studio environment with a sharp focus on texture and seams, reflecting precision engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4jgodH4W1W5XyH8NvAqAErqiZoKt7jPUKvMeAk0U9R3Xs-D4L2Sv2i6e6ib9kZ5a3BNQOqCWN2Q3F4aBDwiRlbVzukkD1r7rZ7orIeeVrbcqSdVqYEnai6u_WMhJ5FSzn0mGeM_7O3WYuacS-5gqd7YcNFNLyMfjrHnEGROMXeTCECBAMWvt2-M9zEieIQPHA5-8IuchmUO4UU5WePYLk4Zm9P-O4uy-70L0kbFOG7JN_hxdslONMEKMcJeY-Zt5k1sotUBXkDhw">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Luna Guardian Plush</h3>
+<span class="font-label-md text-primary">PKR 8,200</span>
+</div>
+</div>
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-400 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A limited edition artist-designed poseable doll with miniature accessories like a leather satchel and glasses. Studio lighting highlights the matte finish of the doll's skin and the vibrant texture of the designer clothing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJdjLUDiRZEPV3vkN_g2lLMhHLt8F97llnRE9-QnZurmXu_H4bV552dSBDREXcB_AxwsBIJuYz3MTbHN92ZKhnfiTlLBb21RWl4pQkZaPbB_bzrNi7OeEQiKnPApt5HqMVbz3IwS6BB5uD3G63S1rjp9CPts5gFYReVMXMD-T7xuoSNs-65DzWAzAZIptCcgNF1_JgfuL30cCD1jREyveQzp-l4yzDtF0jQiB9xKJmLi4Fp9YcR1r5NyYNZxoNBK6F5szE2H91kIg">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Explorer Series: Sol</h3>
+<span class="font-label-md text-primary">PKR 15,900</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Home | Doll Houses -->
+<section class="section-trigger px-margin-mobile md:px-margin-desktop is-animated">
+<div class="relative mb-16 overflow-hidden">
+<span class="absolute -top-10 -left-4 text-[120px] font-display-lg text-outline-variant/10 pointer-events-none select-none tracking-widest uppercase">HOME</span>
+<div class="flex flex-col gap-4 relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary">cottage</span>
+<h data-subcategory-slug="doll-houses"2 class="font-headline-lg text-headline-lg reveal-on-scroll visible">Doll Houses</h2>
+<p class="text-text-secondary font-body-lg reveal-on-scroll delay-100 visible">Create Tiny Worlds Full of Wonder</p>
+<div class="h-px bg-outline-variant divider-grow mt-4 visible"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-hide-scrollbar flex gap-gutter overflow-x-auto snap-x snap-mandatory pb-8">
+<div class="product-card flex-shrink-0 w-[380px] snap-start reveal-on-scroll delay-200 visible">
+<div class="relative aspect-[4/5] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A sleek, modern 3-story dollhouse featuring open-plan architecture and minimalist wooden furniture. The product is shot from a low angle to give it a sense of scale, with soft ambient purple lighting leaking from the tiny windows. It reflects premium craftsmanship and architectural precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB22b1R9h9kyzcCvypdL52VQS2PbgV30KaEUDokncqH0aOZ4CzX9K-w0WRu_4AJgHkKKN0d1beYVZb-CQ0Mfxas2Ch6izEUEAh12e2DQU8H0wskLwLa-1gGamMF4Du3e3HESVMMye3kg_FqtzrDmwXi1wupGgF0sNwxHjDFlMBSvv6KR-SYeiFKUAHAxlUt--OHl1hNuuV4BUupYeiezHtXR4iXi1I6PaS0TowMa-mqRZYR1gbwWkW4K1fY-MYb6Pdy6sXE9X_yv2g">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-8 gap-3">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Modernist Villa</h3>
+<span class="font-label-md text-primary">PKR 45,000</span>
+</div>
+</div>
+<div class="product-card flex-shrink-0 w-[380px] snap-start reveal-on-scroll delay-300 visible">
+<div class="relative aspect-[4/5] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A classic Scandinavian-style wooden cottage dollhouse with a folding roof. The light-colored birch wood is beautifully sanded and finished. The image is clean and airy, focused on the sustainability of the toy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfubO7I3n7-yx4u2TM7ftu78bgQjNPf2n0SMaBEhGfY8Lvc4mys_Y_9zbhuKOIgl0nHj-qVIwfWKQKhqwKYe7IzlPptmPcLtwJ-4nRNNLw93uh7IzblkWZRlS2b89E5R2zsgE1SMogj0kd_0OEdwNDRG3trDphOVp9wQ61ISGEHC7izjNNpB5ud74C-7IBNSSwkk3SgCMgf0lJeBu4Bl6RDqVutOZ8RTJhcRjxy9CLW_Ca2d5usd9kCTFxQScUsFLqTZXTiqiFRN4">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-8 gap-3">
+<button class="w-full py-4 bg-primary text-on-primary font-label-md rounded-lg hover:bg-primary-container transition-colors">Add to Cart</button>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Nordic Cabin</h3>
+<span class="font-label-md text-primary">PKR 28,500</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Cook | Kitchen Sets -->
+<section class="section-trigger px-margin-mobile md:px-margin-desktop is-animated">
+<div class="relative mb-16 overflow-hidden">
+<span class="absolute -top-10 -left-4 text-[120px] font-display-lg text-outline-variant/10 pointer-events-none select-none tracking-widest uppercase">COOK</span>
+<div class="flex flex-col gap-4 relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary">restaurant</span>
+<h data-subcategory-slug="kitchen-sets"2 class="font-headline-lg text-headline-lg reveal-on-scroll visible">Kitchen Sets</h2>
+<p class="text-text-secondary font-body-lg reveal-on-scroll delay-100 visible">Little Chefs, Big Adventures</p>
+<div class="h-px bg-outline-variant divider-grow mt-4 visible"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-hide-scrollbar flex gap-gutter overflow-x-auto snap-x snap-mandatory pb-8">
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-200 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A premium stainless steel miniature cookware set with reflective surfaces, presented on a pure white marble countertop. The lighting is sharp, highlighting the professional-grade materials and engineering. Minimalist and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeuCXnopV4EiccqLJyKrljLzT11MWvVQKWBdU24m--5ZZpB7o5Om0VxtTe1Wg5DQkkPVS6siUOiDP1cdB4tXE4IBWVRtHYPixisnGMD139HNAB0uP3A74kX-sCUH0uD4I_Onq8vXrOKOeEslQqd6Yv6uHsOWuEqvchZ53UBmqNiFdQAk2T1XPkImoDh9d8ZzP2fnzfekGW776iEkgT3P9iwzi87RtGrmgWgtOHwJFko-10F7yte470jX0yJt77w4sLoE3ocuLWg1Q">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Pro-Chef Kit</h3>
+<span class="font-label-md text-primary">PKR 6,400</span>
+</div>
+</div>
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-300 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A stylish wooden play kitchen in a soft sage green finish with brushed brass knobs and a farmhouse sink. The image captures a curated lifestyle feel, as if the kitchen were a piece of modern adult furniture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj_M7oyZi6Zwq6jYmJxWx-qsYwelovoraOqAADrp1C-UkYjV-jaBwEcUzFu0jxdarjJ8ky_kJKiFgnEEpM-tUI-ezL8Zi4QuYKbsYHt0DciKjLnMKzGV4dYoNe6UBjBI3a2XCvE-4hujtFUPVTerksexnfDKGC68i13T3Nhh2hbszgRIo3op5kdvsZGlXCLpLEvdYqf7c2zpf_WJ6DiuJLIQSJ94hJIx8g-z1xajB9ksRQ4NB3Z_RWzoMAU4ZGxVfBE72i3UaYLM4">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Bistro Play Kitchen</h3>
+<span class="font-label-md text-primary">PKR 34,000</span>
+</div>
+</div>
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-400 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A collection of hyper-realistic wooden play food, including a croissant, an avocado, and a bottle of olive oil. Each item is painted with high precision in soft, contemporary colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtf9jU_v3y38ICiCchl0kamYPVNikDCnXtRa1nkxd6oqul_-Vi-iOjshF8i5XcV76OmTD_7YtGQpdZ8Mkk4tUqLHONa5l8-vOBzC2sGEO0tSFri_0OpjI7o7bvxZGpF5i7EVxwIOx2kw5VyEyagcQnOfurpv4hE0v2eEj_uR5EFlSseLs1h5eoLrRH_d5BB3mFrJ4DPwjDPWdEPYR7al-EMNWAzj65Sbd8eW_8ROGTTCB_iQ4ohybX3Q2bY5k_Ki9hutNGz5szSQs">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Pantry Essentials</h3>
+<span class="font-label-md text-primary">PKR 4,800</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Care | Doctor Sets -->
+<section class="section-trigger px-margin-mobile md:px-margin-desktop is-animated">
+<div class="relative mb-16 overflow-hidden">
+<span class="absolute -top-10 -left-4 text-[120px] font-display-lg text-outline-variant/10 pointer-events-none select-none tracking-widest uppercase">CARE</span>
+<div class="flex flex-col gap-4 relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary">medical_services</span>
+<h data-subcategory-slug="doctor-sets"2 class="font-headline-lg text-headline-lg reveal-on-scroll visible">Doctor Sets</h2>
+<p class="text-text-secondary font-body-lg reveal-on-scroll delay-100 visible">Play, Learn and Care</p>
+<div class="h-px bg-outline-variant divider-grow mt-4 visible"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-hide-scrollbar flex gap-gutter overflow-x-auto snap-x snap-mandatory pb-8">
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-200 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A vintage-inspired doctor's bag made of soft vegan leather, containing wooden medical instruments like a stethoscope and thermometer. The setup is clean, professional, and sophisticated, shot against a soft grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAODLbOUC6FwSS6mpOKJU3ZUSRW4JbYZRUjtgb4APRj35OeAg3b38FUqGsKaOfn9Dh4UyouzsIHyIEzVd-HM0FKKCzFGu6Hjb-1fAQ2IIEgBe-LBM0pg7R3_8D1smruDdmz6ieYXO7RY5ErEx6mIBUnrE7Mi-5xIxhHQbx1XCP1e-J1UmMbvKNcOtlc9dU9FIcdLvfHk-0ra_73hUhOSMhbUSK_M2U7zPiOuONmAjjTjOqGxsrriFbK4H5pqyRRJHvP6DwNYTgPUpU">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Junior Clinician Bag</h3>
+<span class="font-label-md text-primary">PKR 9,200</span>
+</div>
+</div>
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-300 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A futuristic medical scanner play toy with glowing soft-blue LED effects and tactile wood buttons. This piece represents the blend of technology and traditional play in the DISCOVERY range." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnE90ILShNfSwMN_pXBluPR1snbKvecwbaok1RUrAzRbx3bqQNVrd2MT3kzLjlzdmeCWTl1XSJLxkBfnwvJzYS6g_gctGA3gqFabeDjkRGju5PVp94QBT8v5LMBBU8gGnSMjuJFNYAYzIXjUPI7L2HfaB7uLauWuVwXkVu1DHDCG-6gEGYdMsSgJxwotYFAYSfqpcC-pXMYgvD43ZBHqRaoj77wOp9YV5YomGfEfaxnYiiB-HeCDQH2aV1Pkp-d85v1DMZUM2fIyQ">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Bio-Scan Station</h3>
+<span class="font-label-md text-primary">PKR 11,500</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Create | Makeup & Beauty Sets -->
+<section class="section-trigger px-margin-mobile md:px-margin-desktop is-animated">
+<div class="relative mb-16 overflow-hidden">
+<span class="absolute -top-10 -left-4 text-[120px] font-display-lg text-outline-variant/10 pointer-events-none select-none tracking-widest uppercase">CREATE</span>
+<div class="flex flex-col gap-4 relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary">brush</span>
+<h2 class="font-headline-lg text-headline-lg reveal-on-scroll visible">Makeup &amp; Beauty Sets</h2>
+<p class="text-text-secondary font-body-lg reveal-on-scroll delay-100 visible">Creative Fun Through Imagination</p>
+<div class="h-px bg-outline-variant divider-grow mt-4 visible"></div>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-hide-scrollbar flex gap-gutter overflow-x-auto snap-x snap-mandatory pb-8">
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-200 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A premium pretend vanity set with a real glass mirror and satin-finished wood. Miniature makeup items like lipstick and powder compacts are displayed as if they are high-end luxury cosmetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEF6AiLtke-qvrxviPS5wsxaVx4aEEEaT_GkyzkDsV8yG_hZV_dIPzn2njjyPUcqFFysGiMzxNurlD2Uf64tMigZDEF_R0YlVVW-YGUdPi8ts5QPqdshfemHfZpblSMW-BV7Nwsl009SQS9BhVzz3CQIJTRbEdMkWevTg2jFryz-I8tC1JW1ioRkVju9qhjsces94yP8Xo1d-XrhxnxFBSkTCiQp1r40N8T6LZT_c_zfPqSqcs09SyfuaTsG_0Zg_JDj7647AYNvc">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">Atelier Vanity</h3>
+<span class="font-label-md text-primary">PKR 18,700</span>
+</div>
+</div>
+<div class="product-card flex-shrink-0 w-[320px] snap-start reveal-on-scroll delay-300 visible">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 group/card cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A travel-sized beauty artist kit with soft-touch textures and high-contrast black and white design. It features miniature brushes with soft synthetic bristles and wooden pretend palettes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3hePtLled0GoZy9Xr-QM8UptfLbGUjN0rF1eAfe8rbalmMz7dxTku_7mF6kNLp0hsqEMkATBX3b31DuMpxNS5xg06HfSWjOSNDAh3XGeC0ozUkosiR30lKGzl-vFASY5BXrMOGNqJc1hL6FjxddtnCfIzq3WrIbstnCIkkxqLStdF21yvCrICBywGWpXjf6pAY_dq3TnGKHv-xk3vcWu4ykYDTIyromGy3hIfZh5WZVClV1JNHKWssdvDopYmWAszNVtKLPl_iGM">
+<div class="product-card-overlay absolute inset-0 bg-on-background/20 flex flex-col justify-end p-6 gap-3">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-body-lg text-on-surface">MUA Artist Travel Kit</h3>
+<span class="font-label-md text-primary">PKR 7,500</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom CTA -->
+<section class="py-32 bg-surface-container-lowest text-center is-animated">
+<div class="max-w-2xl mx-auto px-margin-mobile">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg text-on-surface mb-8 reveal-on-scroll visible">Let Every Adventure Begin</h2>
+<button class="px-12 py-6 bg-primary text-on-primary font-label-md rounded-full shadow-2xl shadow-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-primary/50 active:scale-95 reveal-on-scroll delay-100 visible">
+                    Explore Pretend Play
+                </button>
+</div>
+</section>
+</main>
+<script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Reveal general elements
+                    entry.target.querySelectorAll('.reveal-on-scroll').forEach((el, index) => {
+                        el.classList.add('visible');
+                    });
+                    
+                    // Reveal and grow dividers
+                    entry.target.querySelectorAll('.divider-grow').forEach((el) => {
+                        el.classList.add('visible');
+                    });
+                    
+                    // Specific background word fade-in can be handled via CSS transition on the visible trigger
+                    entry.target.classList.add('is-animated');
+                }
+            });
+        }, observerOptions);
+
+        // Track sections for animation triggers
+        document.querySelectorAll('.section-trigger, section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Initialize carousel progress or other interactive elements
+        document.querySelectorAll('.carousel-hide-scrollbar').forEach(carousel => {
+            carousel.addEventListener('scroll', () => {
+                // Future implementation: handle progress bar indicators if needed
+            });
+        });
+    </script>
+
+
+<script src="../js/category-subcategories.js" defer></script>
+<script src="../js/product-card.js" defer></script>
+<script src="../js/category-products.js" defer></script>
+<script src="../js/wishlist-utils.js" defer></script>
+<script src="../js/site-config.js"></script>
+<script src="../js/trust-strip.js" defer></script>
+<script src="../js/site-shell.js" defer></script>
+</body></html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cars | DISCOVERY Masterpieces in Miniature</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1c1b1b",
+                    "secondary-container": "#fd761a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#5c2400",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container": "#f0eded",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ffb690",
+                    "inverse-surface": "#313030",
+                    "secondary": "#9d4300",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-primary": "#d0bcff",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "tertiary": "#855000",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e5e2e1",
+                    "surface-card": "#F2F2F2",
+                    "secondary-fixed": "#ffdbca",
+                    "surface-tint": "#6d3bd7",
+                    "primary": "#6b38d4",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#a76500",
+                    "primary-container": "#8455ef",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed": "#341100",
+                    "text-secondary": "#757575",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdcbb",
+                    "on-primary-fixed-variant": "#5516be",
+                    "outline-variant": "#cbc3d7",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#e9ddff",
+                    "on-primary-fixed": "#23005c",
+                    "surface-container-high": "#eae7e7",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "on-secondary-fixed-variant": "#783200",
+                    "outline": "#7b7486",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#d0bcff",
+                    "bg-secondary": "#F9F8F6",
+                    "on-tertiary-fixed": "#2c1700",
+                    "background": "#fcf9f8",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#494454",
+                    "bg-primary": "#FFFFFF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "max-width": "1440px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcf9f8; color: #1c1b1b; }
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-on-scroll.active { opacity: 1; transform: translateY(0); }
+        
+        .carousel-container { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+        .carousel-container::-webkit-scrollbar { display: none; }
+        
+        .product-card:hover .action-overlay { opacity: 1; transform: translateY(0); }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        
+        .soft-edge-left { mask-image: linear-gradient(to right, transparent, black 15%); }
+        .soft-edge-right { mask-image: linear-gradient(to left, transparent, black 15%); }
+        .soft-edge-both { mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+
+        /* Editorial Header Animations */
+        .editorial-header .bg-text { opacity: 0; transition: opacity 1.2s ease-out; }
+        .editorial-header.active .bg-text { opacity: 0.04; }
+        
+        .editorial-header .cat-icon { opacity: 0; transform: scale(0.8); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: 0.2s; }
+        .editorial-header.active .cat-icon { opacity: 1; transform: scale(1); }
+        
+        .editorial-header .cat-title { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; transition-delay: 0.3s; }
+        .editorial-header.active .cat-title { opacity: 1; transform: translateY(0); }
+        
+        .editorial-header .cat-tagline { opacity: 0; transition: opacity 1s ease-out; transition-delay: 0.5s; }
+        .editorial-header.active .cat-tagline { opacity: 1; }
+        
+        .editorial-header .cat-divider { width: 0; transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: 0.6s; }
+        .editorial-header.active .cat-divider { width: 100%; }
+    </style>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<link href="/css/micro-interactions.css" rel="stylesheet">
+<link href="/css/buttons.css" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden" data-category="cars">
+<!-- Editorial Hero Section -->
+<header class="relative w-full h-[819px] flex items-center overflow-hidden bg-on-background">
+<!-- Shader Background Integration -->
+<div class="absolute inset-0 z-0 backdrop-blur-md">
+<img alt="Cars Collection" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA0M8yJ-aVBT1n_BbCAfPTWSgL1ODndrUphFVaFzaymArsBgl0_tAf-MbjhBJgpWp5TFHPtUfad1pDE3gK8In7Jjzanwx9udFSWHOpCML2HlRFUqZVh430mvKPqJwrVu-bxlUdNeibSsY1TiVxY1h35gNRRASeEC9bsHMKerDeEk48h4FFs_oa7dz-Yfc2O6vYKiS8q7Z0GH6EMnBNhGSsyWWik74Xoa67FeRRxEPz0ZFTRqtld7u7t3HQkA9i0N3kzyztqkd7vMk" style="filter: contrast(1.1) saturate(1.15);">
+<div class="absolute inset-0 bg-gradient-to-r from-on-background/80 via-on-background/40 to-transparent z-10"></div></div>
+<div class="relative z-10 max-w-max-width mx-auto px-margin-desktop w-full text-white">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg tracking-tighter mb-6">Cars</h1>
+<p class="font-body-lg text-body-lg text-white/80 mb-10 leading-relaxed">
+                Explore high-speed RC racers, collectible die-cast models and exciting vehicle collections for every enthusiast.
+            </p>
+<button class="bg-primary hover:bg-primary-container text-white px-10 py-5 rounded-lg font-label-md text-label-md transition-all duration-300 transform active:scale-95 shadow-lg shadow-primary/20">
+                Explore Cars
+            </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold">Scroll</span>
+<div class="w-[1px] h-12 bg-white/30 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1/2 bg-white animate-bounce"></div>
+</div>
+</div>
+</header>
+<main class="space-y-32 py-32 overflow-hidden">
+<!-- RC Cars Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">RACING</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🏁</div>
+<h data-subcategory-slug="rc-cars"2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">RC Cars</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Remote-Control Speed Machines</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Engineered for performance. From brushless desert racers to precision drifting machines, our RC collection delivers professional-grade speed and handling.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('rc-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('rc-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="rc-carousel">
+<!-- RC Card 1 -->
+<div class="flex-none w-[280px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-2xl hover:shadow-primary/5">
+<div class="aspect-[4/3] bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnHETXyR8rchnUK6l9g5FQT1vJbWXqJjotmt96qX5PaJezJYvBh5VT9gajxIEeDoil6FnlRzjDhTsI53BrlXNJ8sRarK4m4pccDEPwmePE33JsZII-S2hHsxCRpdEzbBR4I5mMO_8JXFxaZNBfcOP7gJgUiWpRIACqZxxxXWfEbx_GOc554JJDmbzQVm1FTnTjGRB1_5RoJCTp2WxhRZaFJx9ECHAP7kfTbJZT6rQSS0sy5zxTFaQcLutXGKWAMXVCaJkDYsCTARM">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Hyper-Velocity X1</h3>
+<p class="font-label-md text-label-md text-primary">PKR 45,999</p>
+</div>
+</div>
+</div>
+<!-- RC Card 2 -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-[4/3] bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATq0Sw9N2Huy1N9oE53AgW040LJUudg51PKUTa8jr1KumeRiG0O0qjHRnf0BYe9Rhvd9lTmfYgeHp6tn5fsOQZjDHCFPdPpZ08sRMbidU7bfXHN8RPeNYzybkm9l0bs3_BU5qlXsACaY8yFnyXDKWdWHip_xk-Jw9SHw34EdQfnkysMIth7QDwagDQIePcnnJYJINQlBL1JDCc6zcVrTsXJBaCCkkSll4FTuMIEB_7GhDaE_HTW_iSTCKEiBImMVrJDXjx0dVrw1g">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Dune Striker 4WD</h3>
+<p class="font-label-md text-label-md text-primary">PKR 32,500</p>
+</div>
+</div>
+</div>
+<!-- RC Card 3 -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-[4/3] bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWD5NybTI4fmr-qvF0KUKqlg_M13oyxAWuGL2VIhoD8Sp6MKXqkJPMQPaWNEaNDE8YyLYSJdCG74td4Qz-7jaSNgBsrqeU50nCgDSxBNOH11p1n9wE8Qfi2DGGETwhG1DVbOwhoKO3Akh4Q2OvCFLvOE-OgOdxzfT3ASZ-bH6MgyZURk_yft3KnGEw9Lp3FzERatWVx5Ip-UcuuR9DV4WnlvMq2GrGRYQcbSJB38vIKMz9QzLj6bBk14vu-OL3lRiXh__T3GiFOeo">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Night Drift Pro</h3>
+<p class="font-label-md text-label-md text-primary">PKR 28,999</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="rc-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Model Cars Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">COLLECT</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🏎️</div>
+<h data-subcategory-slug="model-cars"2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">Model Cars</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Timeless Miniatures &amp; Display Models</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Precision-engineered model kits for the dedicated builder. Recreate automotive legends with unprecedented detail and museum-quality finishes.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('model-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('model-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="model-carousel">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-[4/3] bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv-yqREguiITJE9Yr5EllFaORKWkDC7RK566kkJ2nngodey4P-bGerAXDUDDK5H388XQwNOnzUyObzVIezQ029iKwzXS6oD8pKkmzJ1dqhUnATzX9O9wDachPFDAC7aHltHd2Same2UnMpPJohh_i04lehAbJ6sj8Cj_Qw5P9l9OvDNYhNoVD5T3XJzGa9v6o8B05jiw8mXOrLuDFrFu5lPlfrNzg7iyA1lG0SfQOwNUtkJB1dmrFrNr248rPrQBbVxX_SCS97MPA">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">GT Master Kit</h3>
+<p class="font-label-md text-label-md text-primary">PKR 18,900</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="model-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Die-Cast Cars Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">LEGENDS</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🏆</div>
+<h data-subcategory-slug="die-cast-cars"2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">Die-Cast Cars</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Precision Crafted. Collector Approved.</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Timeless collectibles in heavy-gauge metal. Our die-cast range features iconic silhouettes and authentic liveries from the world's most prestigious marques.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('diecast-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('diecast-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="diecast-carousel">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-[4/3] bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwbkR4d-ILnn6sAn7P4Te1iK7wsQpCR7A3OowRzIc4PsWWJov1R_vUodnIAb-TwhoQ1pGweebIXfEJWynznl3B3KGMJlLLOANDcyVAAqXXTj_GfjieOaoDlg3oPlnwHvkrD0oLoYMIg7DrwhVa1T_TSdYC4HLHp72TC-lmRYpE_gE2EyAU_-HtblcLZY2FUm1D92ggWZ7z9-K6Lz5BP8u5FVmJ70OnrHsnwQvwXld0OoZhmTStLg0eoGf7aK51tpg907FkwFC5lYk">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Prestige Series Set</h3>
+<p class="font-label-md text-label-md text-primary">PKR 12,500</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="diecast-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Construction Vehicles Section -->
+<section class="reveal-on-scroll max-w-max-width mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-12">
+<div class="editorial-header flex-1 relative pt-12">
+<span class="bg-text absolute top-0 left-0 text-[120px] font-black tracking-tighter select-none pointer-events-none uppercase leading-none">BUILD</span>
+<div class="relative z-10">
+<div class="cat-icon text-5xl mb-6">🏗️</div>
+<h data-subcategory-slug="construction-vehicles"2 class="cat-title font-headline-lg text-headline-lg text-on-surface mb-2">Construction Vehicles</h2>
+<p class="cat-tagline font-body-md text-primary tracking-wide uppercase text-sm mb-6">Heavy Machines. Endless Adventures.</p>
+<div class="cat-divider h-[1px] bg-outline-variant max-w-md"></div>
+<p class="font-body-md text-on-surface-variant mt-8 max-w-xl">
+                        Heavy-duty machinery for the miniature job site. Fully functional hydraulics and robust builds define our premium construction fleet.
+                    </p>
+</div>
+</div>
+<div class="flex gap-4 pb-1">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('const-carousel', -1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="scrollCarousel('const-carousel', 1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="carousel-container flex gap-gutter overflow-x-auto pb-8 snap-x snap-mandatory soft-edge-right" id="const-carousel">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="product-card group relative bg-white rounded-lg overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<div class="aspect-[4/3] bg-surface-card relative flex items-center justify-center p-12 overflow-hidden">
+<img class="product-img w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdFK8FID6nu-CbrFWEQ_oboF4V8ukW9IfNO8pnkNzJgYNDxYu6oNs5U6t9d6n-aRC5QIFJj8WeiBC2dJmbqpLo35zW-o4RE_2W4bL8B8eqylx63F3CHlRoFNbKXXpCf6GYeE8xJ-pteS61xiWmwb_V0CjV0GnIgXy1Dlv6HHR6Sj7RUoHd-QpkVc2xGZO6P2Fwe3ZddZ8__Rye01qSrYCGmEh6EDm8YxGVDyXIvSlR3J7QrQsjgNsp6NkI0yiUqhhkHeQv4AWNWak">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2 truncate">Iron Giant Excavator</h3>
+<p class="font-label-md text-label-md text-primary">PKR 54,999</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<div class="w-64 h-[2px] bg-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary transition-all duration-300" id="const-progress" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA -->
+<section class="reveal-on-scroll py-20 bg-primary text-white text-center">
+<div class="max-w-max-width mx-auto px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg mb-8">Ready for Your Next Ride?</h2>
+<button class="bg-white text-primary hover:bg-surface-container px-12 py-5 rounded-lg font-label-md text-label-md transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl">
+                Explore All Cars
+            </button>
+</div>
+</section>
+</main>
+<script>
+    // Shader Background Implementation
+    (function() {
+      const canvas = document.getElementById('shader-canvas-ANIMATION_46');
+      if (!canvas) return;
+
+      function syncSize() {
+        const w = canvas.clientWidth || 1280;
+        const h = canvas.clientHeight || 720;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncSize).observe(canvas);
+      }
+      syncSize();
+
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return;
+      const vs = `attribute vec2 a_position;
+    varying vec2 v_texCoord;
+    void main() {
+      v_texCoord = a_position * 0.5 + 0.5;
+      gl_Position = vec4(a_position, 0.0, 1.0);
+    }`;
+      const fs = `precision highp float;
+    uniform float u_time;
+    uniform vec2 u_resolution;
+
+    void main() {
+        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+        float lines = sin(uv.y * 400.0 + u_time * 2.0) * 0.5 + 0.5;
+        lines *= pow(uv.x, 3.0);
+        vec3 color = vec3(0.11, 0.106, 0.106); // Dark surface for hero background
+        vec3 accent = vec3(0.42, 0.22, 0.83); // Primary brand color
+        float mask = smoothstep(0.4, 0.9, lines);
+        vec3 finalColor = mix(color, accent, mask * 0.1); 
+        gl_FragColor = vec4(finalColor, 1.0);
+    }`;
+      function cs(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const pos = gl.getAttribLocation(prog, 'a_position');
+      gl.enableVertexAttribArray(pos);
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uRes = gl.getUniformLocation(prog, 'u_resolution');
+
+      function render(t) {
+        if (typeof ResizeObserver === 'undefined') syncSize();
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        if (uTime) gl.uniform1f(uTime, t * 0.001);
+        if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      }
+      render(0);
+    })();
+
+    // Scroll Animation Logic
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active', 'opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll, .editorial-header').forEach(el => observer.observe(el));
+
+    // Product Card Fade-in Animation
+    document.querySelectorAll('.group\\/card, .bg-white').forEach(el => {
+        el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        observer.observe(el);
+    });
+
+    // Carousel Scroll Functionality
+    function scrollCarousel(id, direction) {
+        const container = document.getElementById(id);
+        const scrollAmount = container.clientWidth * 0.8;
+        container.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+
+    // Progress Indicator Logic
+    const carousels = ['rc-carousel', 'model-carousel', 'diecast-carousel', 'const-carousel'];
+    carousels.forEach(id => {
+        const container = document.getElementById(id);
+        const progress = document.getElementById(id.replace('carousel', 'progress'));
+        
+        if (container && progress) {
+            container.addEventListener('scroll', () => {
+                const scrollPercentage = (container.scrollLeft / (container.scrollWidth - container.clientWidth)) * 100;
+                progress.style.width = Math.max(10, scrollPercentage) + '%';
+            });
+        }
+    });
+
+    // Soft Edge Fading Logic based on scroll position
+    carousels.forEach(id => {
+        const container = document.getElementById(id);
+        if (!container) return;
+        const updateEdges = () => {
+            const sl = container.scrollLeft;
+            const sw = container.scrollWidth - container.clientWidth;
+            
+            if (sl <= 0) {
+                container.classList.remove('soft-edge-left', 'soft-edge-both');
+                container.classList.add('soft-edge-right');
+            } else if (sl >= sw - 1) {
+                container.classList.remove('soft-edge-right', 'soft-edge-both');
+                container.classList.add('soft-edge-left');
+            } else {
+                container.classList.remove('soft-edge-left', 'soft-edge-right');
+                container.classList.add('soft-edge-both');
+            }
+        };
+        container.addEventListener('scroll', updateEdges);
+        window.addEventListener('resize', updateEdges);
+        updateEdges(); 
+    });
+</script>
+
+
+
+
+
+
+<script src="../js/category-subcategories.js" defer></script>
+<script src="../js/product-card.js" defer></script>
+<script src="../js/category-products.js" defer></script>
+<script src="../js/wishlist-utils.js" defer></script>
+<script src="../js/site-config.js"></script>
+<script src="../js/trust-strip.js" defer></script>
+<script src="../js/site-shell.js" defer></script>
+</body></html>

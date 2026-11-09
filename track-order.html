@@ -1,0 +1,605 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Track Your Order | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#151c27",
+                        "tertiary-container": "#757474",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container-low": "#f0f3ff",
+                        "surface": "#FFFFFF",
+                        "inverse-surface": "#121212",
+                        "primary-container": "#8455ef",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#656464",
+                        "outline": "#7b7486",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "background": "#f9f9ff",
+                        "secondary-container": "#e5e2e1",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-container": "#e7eefe",
+                        "on-surface-variant": "#494454",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#23005c",
+                        "on-error-container": "#93000a",
+                        "accent-purple-light": "#C4B5FD",
+                        "surface-dim": "#F5F2F0",
+                        "inverse-primary": "#d0bcff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "primary": "#6b38d4",
+                        "surface-bright": "#f9f9ff",
+                        "surface-tint": "#6d3bd7",
+                        "primary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#fffcfb",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed-dim": "#d0bcff",
+                        "surface-container-highest": "#dce2f3",
+                        "tertiary": "#5c5c5b",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "on-background": "#151c27",
+                        "outline-variant": "#cbc3d7",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#474646",
+                        "tertiary-fixed-dim": "#c8c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "component-gap": "32px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "utility-badge": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .stagger-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .magnetic-btn:hover { transform: scale(1.02); }
+        .magnetic-btn:active { transform: scale(0.96); }
+
+        .input-focus:focus {
+            outline: none;
+            border-color: #6b38d4;
+            box-shadow: 0 0 0 4px rgba(107, 56, 212, 0.05);
+        }
+        .premium-easing { transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* ── Timeline step dots ─────────────────────────────────────────── */
+        @keyframes stepPop {
+            from { transform: scale(0); }
+            to   { transform: scale(1); }
+        }
+        .step-dot-pop { animation: stepPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform: scale(0); }
+        @keyframes dashDraw {
+            to { stroke-dashoffset: 0; }
+        }
+        .dash-draw { stroke-dasharray: 280; stroke-dashoffset: 280; animation: dashDraw 1.2s ease-in-out forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<link href="css/micro-interactions.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary selection:text-white">
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- ── Hero ─────────────────────────────────────────────────────────── -->
+<section class="stagger-up text-center mb-12 md:mb-16">
+<p class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-4">Order Tracking</p>
+<h1 class="font-display-hero text-display-hero mb-6">Where Is My Order?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">
+                Enter your order number and the phone number you used at checkout to see your order status.
+            </p>
+</section>
+
+<!-- ── Lookup Form ─────────────────────────────────────────────────── -->
+<section id="lookup-section" class="stagger-up delay-1 mx-auto max-w-2xl mb-section-gap">
+<div class="bg-surface rounded-xl p-8 md:p-12 shadow-sm border border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md mb-8">Look Up Your Order</h2>
+
+<div id="track-form-error" class="hidden mb-6 p-5 rounded-xl border border-error/30 bg-error-container/40 text-on-error-container font-body-md text-body-md" role="alert"></div>
+
+<form id="track-form" class="space-y-6" novalidate>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-3" for="track-order-number">Order Number</label>
+<input id="track-order-number" name="order_number" class="input-focus premium-easing w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl text-body-md font-body-md" placeholder="DISC-001000" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-3" for="track-phone">Phone Number</label>
+<input id="track-phone" name="phone" class="input-focus premium-easing w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl text-body-md font-body-md" placeholder="+92 3XX XXXXXXX" type="tel" autocomplete="tel" required>
+</div>
+<div id="track-field-hint" class="text-sm text-on-surface-variant opacity-70 hidden">
+                    Tip: try the format you used at checkout — e.g. 03XXXXXXXXX or +923XXXXXXXXX.
+                </div>
+<button id="track-submit-btn" type="submit" class="magnetic-btn w-full px-12 py-5 bg-primary text-on-primary rounded-xl font-headline-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-all text-center disabled:opacity-60 disabled:cursor-not-allowed">
+                    Track Order
+                </button>
+</form>
+</div>
+</section>
+
+<!-- ── Results (hidden until a match) ─────────────────────────────── -->
+<section id="track-results" class="hidden mx-auto max-w-4xl mb-section-gap">
+<!-- Status banner for cancelled / refunded (NOT a timeline step) -->
+<div id="track-status-banner" class="hidden stagger-up mb-8 p-5 rounded-xl border border-outline-variant/30 bg-surface-container-high text-on-surface font-headline-md text-headline-md"></div>
+
+<!-- Timeline card -->
+<div class="bg-surface rounded-xl p-8 md:p-12 shadow-sm border border-outline-variant/30 mb-8 stagger-up delay-1">
+<div class="flex flex-col items-center mb-10">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">ORDER NUMBER</span>
+<span id="track-order-number-display" class="font-headline-lg text-headline-lg text-primary tracking-tight text-center">DISC-XXXXXX</span>
+</div>
+<div id="track-timeline" class="w-full"></div>
+</div>
+
+<!-- Order details grid: total + placed date + shipping address -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-8 stagger-up delay-2">
+<div class="bg-surface rounded-xl p-8 shadow-sm border border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Order Total</span>
+<span id="track-total" class="font-headline-md text-headline-md">—</span>
+</div>
+<div class="bg-surface rounded-xl p-8 shadow-sm border border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Placed On</span>
+<span id="track-created" class="font-headline-md text-headline-md">—</span>
+</div>
+<div class="md:col-span-2 bg-surface rounded-xl p-8 shadow-sm border border-outline-variant/30">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Shipping Address</span>
+<span id="track-address" class="font-body-lg text-body-lg text-on-surface">—</span>
+</div>
+</div>
+
+<!-- Items list -->
+<div class="bg-surface rounded-xl p-8 md:p-12 shadow-sm border border-outline-variant/30 stagger-up delay-3">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-6">Items In This Order</h3>
+<div id="track-items" class="divide-y divide-outline-variant/30"></div>
+</div>
+</section>
+
+<!-- ── Not found (generic; never reveals which field was wrong) ──── -->
+<section id="track-not-found" class="hidden stagger-up mx-auto max-w-2xl mb-section-gap">
+<div class="bg-surface rounded-xl p-8 md:p-12 shadow-sm border border-error/30">
+<div class="flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-[56px] text-error mb-6">search_off</span>
+<h2 class="font-headline-md text-headline-md mb-4">Order Not Found</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    We couldn't find that order — check your order number and phone number and try again.
+                </p>
+<button id="track-try-again" type="button" class="magnetic-btn mt-8 px-8 py-4 bg-primary text-on-primary rounded-xl font-label-caps text-label-caps tracking-widest uppercase shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">
+                    Try Again
+                </button>
+</div>
+</div>
+</section>
+
+<!-- Footer Note -->
+<footer class="mt-section-gap pt-12 border-t border-outline-variant/30 text-center text-on-surface-variant opacity-50 text-sm">
+            © 2024 DISCOVERY. COLLECTOR GRADE RETAIL. ALL RIGHTS RESERVED.
+        </footer>
+</main>
+
+<script id="track-order-js">
+(function () {
+    "use strict";
+
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $("track-form");
+    var submitBtn = $("track-submit-btn");
+    var fieldHint = $("track-field-hint");
+
+    // ── Phone-format fallback (TRACKING.md §5 — frontend-only) ──────────
+    // Backend matching stays exact-string; we simply try the alternate
+    // Pakistani format once if the raw input doesn't match.
+    function deriveAlternatePhone(raw) {
+        var input = String(raw || "").trim();
+        if (!input) return null;
+        if (input.charAt(0) === "0") {
+            return "+92" + input.slice(1);
+        }
+        if (input.indexOf("+92") === 0) {
+            return "0" + input.slice(3);
+        }
+        if (input.indexOf("92") === 0) {
+            return ["+92" + input.slice(2), "0" + input.slice(2)];
+        }
+        return null;
+    }
+
+    // ── Generic client-side validation ───────────────────────────────────
+    function validate() {
+        var orderVal = ($("track-order-number").value || "").trim();
+        var phoneVal = ($("track-phone").value || "").trim();
+        if (!orderVal) {
+            showError("Please enter your order number (e.g. DISC-001000).");
+            $("track-order-number").focus();
+            return false;
+        }
+        if (!phoneVal) {
+            showError("Please enter the phone number you used at checkout.");
+            $("track-phone").focus();
+            return false;
+        }
+        return true;
+    }
+
+    function showError(msg) {
+        var el = $("track-form-error");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+    }
+    function hideError() {
+        $("track-form-error").classList.add("hidden");
+    }
+
+    function setLoading(loading) {
+        submitBtn.disabled = loading;
+        submitBtn.textContent = loading ? "Looking Up…" : "Track Order";
+    }
+
+    // ── Call the RPC exactly as-is (no table queries, no RPC changes) ──
+    function callRpc(orderNumber, phone) {
+        var supabase = window.discoverySupabase;
+        if (!supabase) {
+            return Promise.reject(new Error("supabase_not_loaded"));
+        }
+        return supabase.rpc("get_order_by_phone", {
+            p_order_number: orderNumber,
+            p_phone: phone
+        });
+    }
+
+    // get_order_by_phone returns {"error": "order not found"} as the payload,
+    // so we detect it on the data object itself.
+    function isNotFoundPayload(data) {
+        return data && typeof data === "object" && data.error === "order not found";
+    }
+
+    // ── Currency + date formatting (matches site conventions) ──────────
+    function formatPkr(n) {
+        return "PKR " + Number(n || 0).toLocaleString("en-PK");
+    }
+
+    // ── Render helpers ──────────────────────────────────────────────────
+    function capitalize(s) {
+        return s ? s.replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : "";
+    }
+
+    function renderTimeline(status) {
+        var container = $("track-timeline");
+        container.innerHTML = "";
+
+        // Terminal states render as a full-width banner, NOT a timeline step.
+        if (status === "cancelled" || status === "refunded") {
+            var banner = $("track-status-banner");
+            banner.classList.remove("hidden");
+            banner.textContent = status === "cancelled"
+                ? "This order was cancelled."
+                : "This order was refunded.";
+            return;
+        }
+        $("track-status-banner").classList.add("hidden");
+
+        // payment_pending_verification displays as a pre-step before "pending".
+        var prepend = null;
+        var linearStatus = status;
+        if (status === "payment_pending_verification") {
+            prepend = { key: "payment_pending_verification", label: "Payment Verification" };
+            linearStatus = "pending";
+        }
+        var LINEAR = ["pending", "payment_confirmed", "processing", "shipped", "delivered"];
+        var cfgIndex = LINEAR.indexOf(linearStatus);
+        if (cfgIndex === -1) {
+            // Future-proof: an enum value we don't have a step for yet.
+            container.innerHTML = "<p class=\"font-body-md text-body-md text-on-surface-variant text-center py-6\">Status: " + capitalize(status) + "</p>";
+            return;
+        }
+
+        var steps = prepend ? [prepend] : [];
+        for (var i = 0; i < LINEAR.length; i++) {
+            steps.push({ key: LINEAR[i], label: capitalize(LINEAR[i]) });
+        }
+        var effectiveIndex = prepend ? cfgIndex + 1 : cfgIndex; // index into steps[]
+        var total = steps.length;
+
+        // Connecting line, drawn left → right (animated stroke).
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 100 100");
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("class", "dash-draw w-full h-2 block text-outline-variant");
+        var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", "0"); line.setAttribute("y1", "1");
+        line.setAttribute("x2", "100"); line.setAttribute("y2", "1");
+        line.setAttribute("stroke", "currentColor");
+        line.setAttribute("stroke-width", "2");
+        line.setAttribute("stroke-linecap", "round");
+        svg.appendChild(line);
+        var wrapper = document.createElement("div");
+        wrapper.className = "w-full flex items-center";
+        wrapper.appendChild(svg);
+        container.appendChild(wrapper);
+
+        var dotsRow = document.createElement("div");
+        dotsRow.className = "w-full flex items-start justify-between mt-4";
+
+        var j, dotWrap, dot, icon, label, sub;
+        for (j = 0; j < total; j++) {
+            var st = steps[j];
+            var isActive = j <= effectiveIndex;
+            var isLast = j === total - 1;
+            dotWrap = document.createElement("div");
+            dotWrap.className = "flex flex-col items-center flex-1 text-center";
+            dot = document.createElement("div");
+            dot.className = "w-12 h-12 rounded-full flex items-center justify-center step-dot-pop border-2 transition-all duration-500 " +
+                (isActive
+                    ? "bg-primary border-primary text-on-primary shadow-lg shadow-primary/30"
+                    : "bg-surface border-outline-variant text-on-surface-variant");
+            dot.style.animationDelay = (0.15 + j * 0.18) + "s";
+            icon = document.createElement("span");
+            icon.className = "material-symbols-outlined text-[22px]";
+            icon.textContent = isActive ? "check" : (isLast ? "local_shipping" : "");
+            dot.appendChild(icon);
+            dotWrap.appendChild(dot);
+            label = document.createElement("p");
+            label.className = "mt-3 font-label-caps text-label-caps " + (isActive ? "text-primary" : "text-on-surface-variant opacity-70");
+            label.textContent = st.label;
+            dotWrap.appendChild(label);
+            if (st.key === "delivered") {
+                sub = document.createElement("p");
+                sub.className = "mt-1 font-body-md text-body-md text-xs opacity-80";
+                sub.textContent = "Arrived";
+                dotWrap.appendChild(sub);
+            }
+            if (st.key === "pending" && prepend) {
+                sub = document.createElement("p");
+                sub.className = "mt-1 font-body-md text-body-md text-xs opacity-80";
+                sub.textContent = isActive ? "Awaiting payment confirmation" : "Awaiting payment";
+                dotWrap.appendChild(sub);
+            }
+            dotsRow.appendChild(dotWrap);
+        }
+
+        container.appendChild(dotsRow);
+    }
+
+    // ── Items ───────────────────────────────────────────────────────────
+    function renderItems(items) {
+        var container = $("track-items");
+        container.innerHTML = "";
+        if (!items || !items.length) {
+            container.innerHTML = "<p class=\"font-body-md text-body-md text-on-surface-variant py-4\">No items on record.</p>";
+            return;
+        }
+        items.forEach(function (item, idx) {
+            var row = document.createElement("div");
+            row.className = "flex items-center justify-between gap-4 py-5";
+            row.style.animation = "fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+            row.style.animationDelay = (0.1 + idx * 0.08) + "s";
+            row.style.opacity = "0";
+
+            var left = document.createElement("div");
+            left.className = "min-w-0";
+            var name = document.createElement("p");
+            name.className = "font-body-md text-body-md text-on-surface truncate";
+            name.textContent = item.name || "Item";
+            var meta = document.createElement("p");
+            meta.className = "font-label-caps text-label-caps text-on-surface-variant mt-1";
+            meta.textContent = (item.sku || "") + " × " + (item.quantity || 0);
+            left.appendChild(name);
+            left.appendChild(meta);
+            row.appendChild(left);
+
+            var price = document.createElement("span");
+            price.className = "font-headline-md text-headline-md text-primary whitespace-nowrap";
+            price.textContent = formatPkr(item.price);
+            row.appendChild(price);
+
+            container.appendChild(row);
+        });
+    }
+
+    function showResults(data) {
+        $("lookup-section").classList.add("hidden");
+        $("track-not-found").classList.add("hidden");
+        $("track-results").classList.remove("hidden");
+
+        $("track-order-number-display").textContent = data.order_number || "—";
+        $("track-total").textContent = formatPkr(data.total_amount);
+        $("track-address").textContent = data.shipping_address || "—";
+
+        var created = data.created_at ? new Date(data.created_at + "Z") : null;
+        $("track-created").textContent = created && !isNaN(created.getTime())
+            ? created.toLocaleDateString("en-PK", { year: "numeric", month: "long", day: "numeric" })
+            : "—";
+
+        renderTimeline(data.status || "");
+        renderItems(data.items || []);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showNotFound() {
+        $("lookup-section").classList.add("hidden");
+        $("track-results").classList.add("hidden");
+        $("track-not-found").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showLookup() {
+        $("track-results").classList.add("hidden");
+        $("track-not-found").classList.add("hidden");
+        $("lookup-section").classList.remove("hidden");
+    }
+
+    // ── Submit flow (TRACKING.md §5) ────────────────────────────────────
+    async function onSubmit(e) {
+        if (e) e.preventDefault();
+        hideError();
+        if (!validate()) return;
+
+        var orderNumber = ($("track-order-number").value || "").trim().toUpperCase();
+        var phoneRaw = ($("track-phone").value || "").trim();
+        var phoneAttempts = [phoneRaw];
+
+        var alt = deriveAlternatePhone(phoneRaw);
+        if (alt) {
+            if (Array.isArray(alt)) phoneAttempts = phoneAttempts.concat(alt);
+            else phoneAttempts.push(alt);
+        }
+        // Never attempt duplicates.
+        phoneAttempts = phoneAttempts.filter(function (p, i) {
+            return p && phoneAttempts.indexOf(p) === i;
+        });
+
+        setLoading(true);
+        fieldHint.classList.add("hidden");
+
+        try {
+            var notFound = false;
+            var rpcError = null;
+            for (var i = 0; i < phoneAttempts.length; i++) {
+                var res = await callRpc(orderNumber, phoneAttempts[i]);
+                if (res && res.data && !res.error) {
+                    if (isNotFoundPayload(res.data)) {
+                        notFound = true;
+                        continue;
+                    }
+                    showResults(res.data);
+                    setLoading(false);
+                    return;
+                }
+                // RPC-level error (network / DB).
+                rpcError = res && res.error ? res.error : null;
+                notFound = false;
+                break;
+            }
+            if (notFound || (rpcError && rpcError.code === "PGRST116")) {
+                showNotFound();
+            } else if (rpcError) {
+                showError("Something went wrong looking up your order. Please try again in a moment.");
+            } else {
+                showNotFound();
+            }
+        } catch (err) {
+            var msg = String((err && err.message) || err);
+            if (/supabase_not_loaded/.test(msg)) {
+                showError("Order tracking is temporarily unavailable. Please try again shortly.");
+            } else {
+                showError("Something went wrong looking up your order. Please try again in a moment.");
+            }
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    form.addEventListener("submit", onSubmit);
+
+    $("track-try-again").addEventListener("click", function () {
+        showLookup();
+        hideError();
+        var phone = $("track-phone");
+        if (phone) phone.focus();
+    });
+
+    // Magnetic button micro-interaction (matches order-confirmation.html).
+    document.querySelectorAll(".magnetic-btn").forEach(function (btn) {
+        btn.addEventListener("mousemove", function (e) {
+            var rect = btn.getBoundingClientRect();
+            var x = e.clientX - rect.left - rect.width / 2;
+            var y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = "translate(" + (x * 0.1) + "px, " + (y * 0.1) + "px) scale(1.02)";
+        });
+        btn.addEventListener("mouseleave", function () {
+            btn.style.transform = "translate(0px, 0px) scale(1)";
+        });
+    });
+
+    // Stagger-up reveal driven by IntersectionObserver (matches confirmation page).
+    (function () {
+        if (!("IntersectionObserver" in window)) {
+            document.querySelectorAll(".stagger-up").forEach(function (el) { el.style.opacity = "1"; el.style.transform = "none"; });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = "running";
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".stagger-up").forEach(function (el) {
+            el.style.animationPlayState = "paused";
+            observer.observe(el);
+        });
+    })();
+})();
+</script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

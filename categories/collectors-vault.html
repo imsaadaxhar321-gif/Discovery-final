@@ -1,0 +1,459 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collector's Vault | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f3f0ef",
+                    "secondary-fixed": "#ffdbca",
+                    "on-surface-variant": "#494454",
+                    "surface-container": "#f0eded",
+                    "on-primary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#5c2400",
+                    "inverse-primary": "#d0bcff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "inverse-surface": "#313030",
+                    "surface-bright": "#fcf9f8",
+                    "secondary": "#9d4300",
+                    "primary-container": "#8455ef",
+                    "tertiary": "#855000",
+                    "tertiary-container": "#a76500",
+                    "on-secondary-fixed": "#341100",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "on-tertiary-container": "#fffbff",
+                    "background": "#fcf9f8",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary-fixed": "#ffdcbb",
+                    "on-primary-fixed": "#23005c",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-container-high": "#eae7e7",
+                    "bg-primary": "#FFFFFF",
+                    "primary-fixed-dim": "#d0bcff",
+                    "surface-tint": "#6d3bd7",
+                    "outline": "#7b7486",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "text-secondary": "#757575",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-fixed-dim": "#ffb690",
+                    "on-secondary-fixed-variant": "#783200",
+                    "on-error-container": "#93000a",
+                    "bg-secondary": "#F9F8F6",
+                    "surface-card": "#F2F2F2",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "primary": "#6b38d4",
+                    "on-tertiary-fixed": "#2c1700",
+                    "surface-dim": "#dcd9d9",
+                    "primary-fixed": "#e9ddff",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fcf9f8",
+                    "outline-variant": "#cbc3d7",
+                    "on-surface": "#1c1b1b",
+                    "secondary-container": "#fd761a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "max-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .custom-easing { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-on-scroll.active { opacity: 1; transform: translateY(0); }
+        
+        .editorial-title-reveal { opacity: 0; transform: translateY(20px); }
+        .editorial-title-reveal.active { opacity: 1; transform: translateY(0); }
+
+        .editorial-word-reveal { opacity: 0; letter-spacing: 0.2em; filter: blur(10px); }
+        .editorial-word-reveal.active { opacity: 0.05; letter-spacing: 0.1em; filter: blur(0px); }
+
+        .divider-grow { width: 0%; height: 1px; background: currentColor; }
+        .divider-grow.active { width: 100%; transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        .floating-item { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .mask-carousel { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+        
+        .product-card-action { transform: translateY(10px); opacity: 0; }
+        .product-card:hover .product-card-action { transform: translateY(0); opacity: 1; }
+
+        .texture-bg {
+            background-image: radial-gradient(#8b5cf6 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.03;
+        }
+    </style>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<link href="/css/micro-interactions.css" rel="stylesheet">
+<link href="/css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary" data-category="collectors-vault">
+<main class="w-full">
+<!-- Hero Banner -->
+<section class="relative h-[921px] min-h-[700px] flex items-center overflow-hidden bg-bg-secondary pt-20 active">
+
+<div class="relative z-10 max-w-max-width mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center space-x-3 px-4 py-2 rounded-full border border-primary/20 bg-primary/5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-primary tracking-widest uppercase">Vault Access Granted</span>
+</div>
+<h1 class="font-display-lg text-display-lg leading-none">
+                        Collector's <br>
+<span class="text-primary italic">Vault</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Discover rare collectibles, fan favorites and timeless treasures curated for every collector.
+                    </p>
+<div class="flex items-center space-x-6 pt-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-[12px] font-label-md text-label-md hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300 custom-easing group flex items-center">
+                            Explore Collectibles
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="border-2 border-primary/20 text-on-surface px-8 py-4 rounded-[12px] font-label-md text-label-md hover:bg-surface-variant transition-all duration-300 custom-easing">
+                            View All Series
+                        </button>
+</div>
+</div>
+<div class="relative hidden lg:block h-[600px]">
+<!-- Floating Collectibles UI -->
+<div class="absolute top-10 left-20 w-64 h-80 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/20 shadow-2xl p-4 floating-item" style="animation-delay: 0s;">
+<div class="w-full h-full rounded-xl bg-surface-card overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-end collectible Pokemon card with holographic finish, featuring Charizard in a dynamic pose. The card is encased in a premium clear acrylic grading slab. The lighting is focused and clean, highlighting the metallic gold edges and vibrant orange hues of the artwork. Studio high-key lighting style on a soft white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCybXT1ypvIcJrTMmNl83WWT1ygMJVaogKV6st_xsvQz1ZqNGWHUmbKHj7YQmmYnjkhCsBum7PEbK_TI42FUcTY3UjyvpcNe7s6i0emhxj2ysFt-Kno4Ktp4-gQq4wrwleRxJ9MVgYZhbWtJrbqP9FBnwxiZEe8De8PuiQ3EJUwBlLrNZG8oOhXVRT2ztBxLzOiHuhiebmS-DvMOiter0JrfYzpq5-Ut-xh8VXhKqJN5fNVSyrTOeYNT99hX9bHc7L2WVUg07RB4Jo">
+</div>
+</div>
+<div class="absolute bottom-20 right-10 w-72 h-48 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/20 shadow-2xl p-4 floating-item" style="animation-delay: 1.5s;">
+<div class="w-full h-full rounded-xl bg-surface-card overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A premium die-cast Hot Wheels car, a limited edition Porsche 911 GT3 RS in vibrant Electric Purple. The car has realistic rubber tires and detailed headlights. It is positioned at a 3/4 angle on a pure white reflective surface. The lighting is sophisticated, with soft gradients and sharp highlights on the metallic body." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4wN_ARfaqWVFywjkzCt8tJmiRuIPjKVpCiw2ZEnxX4h7-3DnwWk4EFRBAbRH-0oqA8Y-DmAcnqjk5chP617oQztQJBtt81DjWdU9Xu-mh4RKtngBwXltvY8WQp1kEJgiokd4nCHsCoBjGi86PfkQUlNbFEAFwI8g-_uaNh3AjIKQWyfLxTK1aqDK1LCwoTA8TGz_TOOpa41eU7pIFoeG-tTA82ODv8pGBCLyW-VjR3azt0mhpFUPB9mrdoHcpKRMKvqvOoTkkHhg">
+</div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border-[1.5px] border-primary/10 animate-spin-slow" style="animation-duration: 20s;"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full border border-primary/5 animate-spin-slow-reverse" style="animation-duration: 30s;"></div>
+</div>
+</div>
+</section>
+<!-- Dynamic Editorial Sections -->
+<!-- SECTION 1: SPEED (Hot Wheels) -->
+<section class="relative py-32 overflow-hidden">
+<div class="texture-bg absolute inset-0 pointer-events-none"></div>
+<div class="max-w-max-width mx-auto px-margin-desktop relative">
+<!-- Background Large Word -->
+<div class="absolute -top-16 left-0 select-none">
+<span class="font-display-lg text-[220px] font-extrabold editorial-word-reveal text-on-surface opacity-5 uppercase tracking-tighter" data-reveal="word">SPEED</span>
+</div>
+<!-- Editorial Header -->
+<div class="relative z-10 flex flex-col items-center text-center mb-20">
+<span class="material-symbols-outlined text-[64px] text-outline-variant mb-6" data-icon="speed" style="font-variation-settings: 'FILL' 0, 'wght' 200;">speed</span>
+<h2 data-subcategory-slug="hot-wheels" class="font-headline-lg text-headline-lg editorial-title-reveal mb-2" data-reveal="title">Hot Wheels</h2>
+<p class="font-body-lg text-body-lg text-secondary tracking-widest uppercase editorial-title-reveal" data-reveal="title" style="transition-delay: 0.1s;">Tiny Legends. Endless Speed.</p>
+<div class="divider-grow mt-8 bg-outline-variant max-w-2xl mx-auto" data-reveal="divider"></div>
+</div>
+<!-- Product Carousel -->
+<div class="relative group">
+<div class="flex overflow-x-auto space-x-gutter pb-12 no-scrollbar mask-carousel snap-x">
+<!-- Product Card 1 -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start product-card group/card bg-white rounded-2xl p-4 transition-all duration-500 custom-easing hover:shadow-2xl reveal-on-scroll active">
+<div class="relative aspect-[4/3] rounded-xl bg-surface-card overflow-hidden mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="A vintage 1968 Hot Wheels Twin Mill in spectraflame red. The product is presented as a hero artifact floating in a soft white studio space. Precision detailing on the dual chrome engines. Minimalist aesthetic with soft contact shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCnnrdE7xWnnt84V5_Q2gS19yVy3SFnoswC7CyucsH0X_yaZ9OiveNl8dPKc9n37kRQZ_Qk8yvSurlRP2H-3Tp4IxFqsFeIbBBQ8WkW6vIBeyT_wSE3tqCNEoD-jlO8iLBr_hvlzoZr-bGqNBwV4zEMPKeIm9GAyDDCSj_txLMpgcq1rmBwCUQW0XR_vjfRBGA1gTa6j4ywt7Oxezh-cvqf5v2odv9G7mVki-1aTP7bKvpntgOUgcvzu1Gv7jyupJQh42NooGS1Q">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Twin Mill 1968</h3>
+<p class="font-body-lg text-body-lg font-bold text-primary">PKR 14,500</p>
+</div>
+<!-- Add 3 more items for visual weight -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start product-card group/card bg-white rounded-2xl p-4 transition-all duration-500 custom-easing hover:shadow-2xl reveal-on-scroll active">
+<div class="relative aspect-[4/3] rounded-xl bg-surface-card overflow-hidden mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="Limited edition Bugatti Chiron Hot Wheels in matte black and electric blue. Studio lighting on a pure white background. Minimalist composition highlighting the aerodynamic curves and sleek finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOG5t5e2dNBO2lQ-lB4r-e76z0F_Cw0iAUepJ5bitcjhuvZF-YDK1xISk0oJ6xUrQ5cbk2BzwQyX8V3JKLg95lmSZE8WukfdOmr9OfN1SzJrgW-fM6WHpPR071hW4PiOwi278_lXRTxyJxO7VdyOqajuiLkwIdU0lFs2U_nQ6j-platjlkuJH8-629zVO9Vp8k9kOlT3ijYvppSHhKv4ycQ5bKzumvM1ppXq4k7aRTmkH3tGj4e6SwnXaOA7RP6SccCgYo-D82BJg">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Bugatti Chiron</h3>
+<p class="font-body-lg text-body-lg font-bold text-primary">PKR 18,900</p>
+</div>
+<div class="flex-none w-[280px] md:w-[320px] snap-start product-card group/card bg-white rounded-2xl p-4 transition-all duration-500 custom-easing hover:shadow-2xl reveal-on-scroll active">
+<div class="relative aspect-[4/3] rounded-xl bg-surface-card overflow-hidden mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110" data-alt="Custom Nissan Skyline GT-R R34 Hot Wheels in Bayside Blue. Detailed decals and performance wheels. Floating in a clean white space with soft cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmsW1EzQJcc5L72eVujr8IlwRbDiJ2Wd-7EymS-vXsOAFy-1QaKRyuQ2NNgIopkGXCFZ2ZK2Dtf4YE9CSqrDhSBm76MBvhaKY5HYijGTKd1D-rGphRPRP9vVM-9KzIiqdqoxkat8GFjx7nW2aHAn0z0ECOmK_i6gq1iQynCEwM4kC8dBu4OTucBxtIo0nZKJvwHEDOMTzaMcFT-7KmW7bM">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Skyline GT-R R34</h3>
+<p class="font-body-lg text-body-lg font-bold text-primary">PKR 12,200</p>
+</div>
+</div>
+<!-- Hover Arrows -->
+<button class="absolute left-4 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/80 backdrop-blur shadow-xl text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center border border-primary/10">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/80 backdrop-blur shadow-xl text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center border border-primary/10">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Progress -->
+<div class="flex justify-center mt-8 space-x-2">
+<div class="h-1 w-12 bg-primary rounded-full"></div>
+<div class="h-1 w-6 bg-outline-variant/30 rounded-full"></div>
+<div class="h-1 w-6 bg-outline-variant/30 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: COLLECT (Pokemon) -->
+<section class="relative py-32 bg-surface-container-low overflow-hidden">
+<div class="max-w-max-width mx-auto px-margin-desktop relative">
+<div class="absolute -top-16 right-0 select-none">
+<span class="font-display-lg text-[220px] font-extrabold editorial-word-reveal text-on-surface opacity-5 uppercase tracking-tighter" data-reveal="word">COLLECT</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center mb-20">
+<span class="material-symbols-outlined text-[64px] text-outline-variant mb-6" data-icon="playing_cards" style="font-variation-settings: 'FILL' 0, 'wght' 200;">playing_cards</span>
+<h2 data-subcategory-slug="pokemon-cards" class="font-headline-lg text-headline-lg editorial-title-reveal mb-2" data-reveal="title">Pokémon Cards</h2>
+<p class="font-body-lg text-body-lg text-secondary tracking-widest uppercase editorial-title-reveal" data-reveal="title">Every Card Tells a Story.</p>
+<div class="divider-grow mt-8 bg-outline-variant max-w-2xl mx-auto" data-reveal="divider"></div>
+</div>
+<!-- Bento-ish layout for Pokemon -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="reveal-on-scroll bg-white rounded-[24px] p-8 border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full group">
+<div class="aspect-[3/4] bg-surface-card rounded-xl overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Rare holographic Mewtwo Pokémon card from the Base Set. The card glows with prismatic colors. Centered composition on a clean white surface with minimal shadows. Luxury collector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDheXVgp62yyH8_P64QMp-81VheXN4nJdUnk3oWHRTiQO4212hRRiLMWed7eS63euW7D8iGa89Rw4ubJVw7f5JSMuxyofHpG9TqW_AX-jBVnKxx_pz269MMUW5T7K7bX_rSKWdaylA8Q3n5ZUOEXJnJ9JWHIzTxOyaMCl7k70KTYo4Ui0wsAukXciHCRuaZQmlBgASVNPYMDk5-Tb60zfpDYW-piJdgNsH2iRuvZtsTpfU5myLxdhRnUenrj__bi6hN9ulFDC0P2Y0">
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Base Set Mewtwo Holo</h4>
+<p class="font-body-md text-on-surface-variant flex-1">Original 1999 Shadowless Holo. Mint condition grading.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-body-lg font-bold text-primary">PKR 85,000</span>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary/5 rounded-full transition-colors">shopping_bag</button>
+</div>
+</div>
+<div class="reveal-on-scroll bg-white rounded-[24px] p-8 border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full group lg:scale-105 z-10" style="transition-delay: 0.1s;">
+<div class="aspect-[3/4] bg-surface-card rounded-xl overflow-hidden mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="PSA 10 Graded Charizard VMAX Special Art Rare. The card features intricate illustration and textured surfaces. Bright, cinematic studio lighting on white marble backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVJ0Vs3n-auKR3iMGyAyiDPh1hxzEY4z1hKItY_-6oO_vu7BxAL9nquJAaxiGFKWBXFoeAA7Git_a3Rnb--wGiGn203FD-5vWzZ1nGHijMDDpV87JICYo-KMNE3QyKqYvN7x4Ll3z5e5TbbSP7sKSxi1kxDhFHUecn5DYzLgyIBy48l05VU7QsVo3o_eRr7DyCdr2JD9fU5FL3FiRPcvpsc2zs99mGV_fH59bcnoNc7285IjNSj7rJTx66G9RKd8yZ_XneX4EiRik">
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Charizard VMAX Alt Art</h4>
+<p class="font-body-md text-on-surface-variant flex-1">Brilliant Stars Alternate Art Special Secret Rare. The ultimate chase card.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-body-lg font-bold text-primary">PKR 125,000</span>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary/5 rounded-full transition-colors">shopping_bag</button>
+</div>
+</div>
+<div class="reveal-on-scroll bg-white rounded-[24px] p-8 border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full group" style="transition-delay: 0.2s;">
+<div class="aspect-[3/4] bg-surface-card rounded-xl overflow-hidden mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Holographic Umbreon Gold Star Pokémon card. Deep dark colors and golden star accents. High-end product photography on a neutral studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkn-VpTHN0y57t-W9Jko2HO2jgXX7Ig3SuPfSzD3NR8KSEVHmxFpgtWHC619MTS_DHQbmZl5YLSScP27CG2420o1HPiCYEwTpA1UvXB-ZxMZaANNkhgHrZrgbhm34vPOZZ3T4sxGJ7THAK6r8c4bT0Y2jdc1j0aXq4VsycLY4srE95SOcF-S1O6AT71uPOXND0pR3yK8tvDyWJfANl8dakRjWCIOpHOz48pLK_xx4spg6jCcotBtmAtkYNX9SFs4NJlK7PYQj-Do0">
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Umbreon Gold Star</h4>
+<p class="font-body-md text-on-surface-variant flex-1">Celebrations Classic Collection. A masterpiece of dark aesthetic.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-body-lg font-bold text-primary">PKR 42,000</span>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary/5 rounded-full transition-colors">shopping_bag</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: LEGACY (Football) -->
+<section class="relative py-32 overflow-hidden">
+<div class="texture-bg absolute inset-0 pointer-events-none"></div>
+<div class="max-w-max-width mx-auto px-margin-desktop relative">
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 select-none text-center w-full">
+<span class="font-display-lg text-[220px] font-extrabold editorial-word-reveal text-on-surface opacity-5 uppercase tracking-tighter" data-reveal="word">LEGACY</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center mb-20">
+<span class="material-symbols-outlined text-[64px] text-outline-variant mb-6" data-icon="sports_soccer" style="font-variation-settings: 'FILL' 0, 'wght' 200;">sports_soccer</span>
+<h2 data-subcategory-slug="football-cards" class="font-headline-lg text-headline-lg editorial-title-reveal mb-2" data-reveal="title">Football Cards</h2>
+<p class="font-body-lg text-body-lg text-secondary tracking-widest uppercase editorial-title-reveal" data-reveal="title">Collect Football History.</p>
+<div class="divider-grow mt-8 bg-outline-variant max-w-2xl mx-auto" data-reveal="divider"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Standard card style repeated -->
+<div class="reveal-on-scroll product-card group/card">
+<div class="aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 relative shadow-sm border border-outline-variant/20">
+<img class="w-full h-full object-cover transition-all duration-700 group-hover/card:scale-110" data-alt="Panini Prizm Football Card featuring Lionel Messi in a celebratory pose. High-gloss finish with chrome texture. Studio product shot on white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEqbPAHlC5zKTJOr9bTPJEULIxrG0dPXc2Fe2006QNpJ7eIY7xBc7cslcUqX0JUmBxQw016eBhgxruKMwWofVLAVtCvvquLYva38EXrAThT5ZUXZMy4RFXKq6Iabxmb-GpbhSyoN8ckruHYi1uPR4GgBT0D7VRSv6PUhJ_GMoZDqkGV-v2hk_w3FY13WhMWC-jj-mrSB8_xfDPey6MFM6-bfDgzWz9Kqemp3s6xguDyb6ZCL6nigkBOKulvJ1qtcB7ZlMcr8ZnEXA">
+</div>
+<h5 class="font-label-md text-label-md mb-1 uppercase tracking-wider opacity-60">Panini Prizm</h5>
+<p class="font-headline-md text-[18px] leading-tight mb-2">Lionel Messi Silver Prizm</p>
+<p class="font-body-lg font-bold text-primary">PKR 54,000</p>
+</div>
+<div class="reveal-on-scroll product-card group/card" style="transition-delay: 0.1s;">
+<div class="aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 relative shadow-sm border border-outline-variant/20">
+<img class="w-full h-full object-cover transition-all duration-700 group-hover/card:scale-110" data-alt="Topps Chrome Football Card of Cristiano Ronaldo. Refractor finish that shimmers under light. Precise product photography on pure white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjOiWWd4K0Yoqra_mBXBqnQTuQZu_rN-8dGuza_N-ti9k0z_3xg9UJ1jAulK47mAaW_j7xVR_yP1y3HSKIvnBLgRw7js_btHOrxqvk6e6dWV5VhxyM4_7RgiTDf4i546fuNzmKceidnjQ_qrEvOQzsZSKNl2TyjEqE6JPFbjuZSfbFzYCWcLYKtqapO-qSgSyGj9WPL6tOaOm8nebhMg-1SEqpU1UplZtO7bEazhwSLNzxm24Se9V-ODRXQQUyan8sUp_8Wq9WBC0">
+</div>
+<h5 class="font-label-md text-label-md mb-1 uppercase tracking-wider opacity-60">Topps Chrome</h5>
+<p class="font-headline-md text-[18px] leading-tight mb-2">Cristiano Ronaldo Refractor</p>
+<p class="font-body-lg font-bold text-primary">PKR 48,000</p>
+</div>
+<div class="reveal-on-scroll product-card group/card" style="transition-delay: 0.2s;">
+<div class="aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 relative shadow-sm border border-outline-variant/20">
+<img class="w-full h-full object-cover transition-all duration-700 group-hover/card:scale-110" data-alt="Upper Deck Football Card featuring Kylian Mbappé. High-action shot with premium branding. Minimalist presentation on a soft gray studio floor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpbGjf4LgwKw3x48qUQWHd0YTBVrHJsz7f9sRDSR8Oxw-cuRBjgfWlYwspSUDiFZ61SAQpRSULAH8FfM242DYuzPhqefws6Y26kSItgHBIo9EAfJu1yYfxSOI6Q6CECaxcXUBzq45jEPCuyDdeLtjG9tqM9uTIlL9hFhbm8u9pWMUjNmYqfbW5poMxZCc10jH2abuzvT5lqLvlUCJ_PbzQBRNlLKlJZsFveuhBkUK1cP4UkPtwXzu24yH_DSQv1YOA82Vx0Juv2N0">
+</div>
+<h5 class="font-label-md text-label-md mb-1 uppercase tracking-wider opacity-60">Upper Deck</h5>
+<p class="font-headline-md text-[18px] leading-tight mb-2">Kylian Mbappé Rookie</p>
+<p class="font-body-lg font-bold text-primary">PKR 92,000</p>
+</div>
+<div class="reveal-on-scroll product-card group/card" style="transition-delay: 0.3s;">
+<div class="aspect-[4/3] bg-surface-card rounded-xl overflow-hidden mb-4 relative shadow-sm border border-outline-variant/20">
+<img class="w-full h-full object-cover transition-all duration-700 group-hover/card:scale-110" data-alt="Panini Donruss Football Card showing Erling Haaland. Classic card design with vibrant printing. Clean studio photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjhoPILSjXsqpifVRetxdOhC3Ynl1s-yv2hZ62aM-e0EYTnEeDqn2d9orulZHluuJjrVjK68Xk2jcfQbZgHXdWyJMj5csOi13CPFARh4UhvbdhcWnuC3FXqo3NXwnklw5mf3a2HJZV5nCwKnpeGaHbLMxhCLW_Sz4Tl9vzHf-nrrTv5sBODk4zdZAyCgVFAhFJSmSssC8Ykd94zflfLwpiCL1M0WCHELdctRl2YgurU97-YniUoXqx-7LCxemAFVGybP3IffraSaw">
+</div>
+<h5 class="font-label-md text-label-md mb-1 uppercase tracking-wider opacity-60">Donruss Optic</h5>
+<p class="font-headline-md text-[18px] leading-tight mb-2">Erling Haaland Holo</p>
+<p class="font-body-lg font-bold text-primary">PKR 31,500</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: RARE (Limited) -->
+<section class="relative py-40 bg-inverse-surface text-inverse-on-surface overflow-hidden">
+<!-- Animated Shader for rare section -->
+
+<div class="max-w-max-width mx-auto px-margin-desktop relative z-10">
+<div class="absolute -top-16 right-0 select-none">
+<span class="font-display-lg text-[220px] font-extrabold editorial-word-reveal text-white opacity-5 uppercase tracking-tighter" data-reveal="word">RARE</span>
+</div>
+<div class="flex flex-col md:flex-row items-end justify-between mb-20">
+<div class="max-w-xl">
+<span class="material-symbols-outlined text-[64px] text-primary mb-6" data-icon="star" style="font-variation-settings: 'FILL' 1, 'wght' 200;">star</span>
+<h2 class="font-display-lg text-[48px] leading-tight editorial-title-reveal mb-4" data-reveal="title">Limited Collectibles</h2>
+<p class="font-body-lg text-inverse-on-surface/60 editorial-title-reveal" data-reveal="title">The Pieces Everyone Wants. Curated exclusivity for the elite collector.</p>
+</div>
+<button class="mt-8 md:mt-0 text-primary border-b-2 border-primary pb-2 font-label-md text-label-md hover:text-white hover:border-white transition-all duration-300">View The Grails</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div class="reveal-on-scroll relative h-[500px] rounded-[32px] overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110" data-alt="Ultra-rare Bearbrick 1000% collectible figure in a translucent chrome finish with internal gold mechanisms. The figure is showcased in a dark, luxury boutique setting with single-point dramatic lighting. Modern art piece aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCwzlETfy0sC3_n1nFtXZ8jX1K0PcIvP0c_fXtf7qQ1lGD3uUNMuuZla3HiXGjtfvtkaAk2gNTDd5wKk_6S9IdbvgX4Q-058-YUB608WOVfV33XkOpBbaqL9dSQU6eN84Gje72Qh56PWSexOVYv4Lu58nJmKY62ZFDt5MUuzJeWzV7Xpek4qL_z3miYyhaH8ktw19R2QKrzUBU-HfTrYykrVOqqxnGPK2_2cjYiUg2ho9gmkxS2T7nVbOTKt1zfAcHZ6lJHN8hec0">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
+<h4 class="font-headline-lg text-headline-lg text-white mb-2">Goku Ultra Instinct</h4>
+<p class="text-white/70 mb-6">Edition 1 of 50. Master-crafted luxury art.</p>
+<div class="flex items-center space-x-4">
+<span class="bg-primary px-4 py-2 rounded-full text-label-sm font-label-md">ENQUIRE FOR PRICE</span>
+</div>
+</div>
+</div>
+<div class="reveal-on-scroll relative h-[500px] rounded-[32px] overflow-hidden group" style="transition-delay: 0.2s;">
+<img class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110" data-alt="Limited Edition LEGO Technic concept supercar in a custom metallic gold and carbon fiber colorway. Intricate mechanical detailing visible. Studio lighting that accentuates the luxury build. Dark high-contrast background." src="https://lh3.googlecontent.com/aida-public/AB6AXuBkJSruqBs8jk5pM_XnyPBDed3-yape33l--avxEg3gjREN2njXdvoaUMpnW69YKuxA713djY_z3FhknFxmTK4VG8FI0HnAIlKEcRkw66tMGHZugPi_n5_ABUWCSgbY0B0XBnooxGn9CfzEKRzfx14MZNZ5KbgOp8YJZ65S1vnybJMBQ2NNgqCYqGZLZieOMh7EW2R9N0kmm2DvUF1tyrKqoe5TgTVnvleuFvj1j4kvBdroCHHTjWnMy9XOZabdM0qXvWDALIE6kXs">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
+<h4 class="font-headline-lg text-headline-lg text-white mb-2">Deadpool Mercenary Edition</h4>
+<p class="text-white/70 mb-6">3,500+ Piece Engineering Marvel.</p>
+<div class="flex items-center space-x-4">
+<span class="bg-primary px-4 py-2 rounded-full text-label-sm font-label-md">PKR 245,000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Find and trigger children animations
+                        const words = entry.target.querySelectorAll('[data-reveal="word"]');
+                        words.forEach(w => w.classList.add('active'));
+
+                        const titles = entry.target.querySelectorAll('[data-reveal="title"]');
+                        titles.forEach(t => t.classList.add('active'));
+
+                        const dividers = entry.target.querySelectorAll('[data-reveal="divider"]');
+                        dividers.forEach(d => d.classList.add('active'));
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections and cards
+            document.querySelectorAll('section, .reveal-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth Horizontal Scroll Logic
+            const carousels = document.querySelectorAll('.mask-carousel');
+            carousels.forEach(carousel => {
+                const leftBtn = carousel.parentElement.querySelector('button:first-of-type');
+                const rightBtn = carousel.parentElement.querySelector('button:last-of-type');
+                
+                if (leftBtn && rightBtn) {
+                    leftBtn.addEventListener('click', () => {
+                        carousel.scrollBy({ left: -400, behavior: 'smooth' });
+                    });
+                    rightBtn.addEventListener('click', () => {
+                        carousel.scrollBy({ left: 400, behavior: 'smooth' });
+                    });
+                }
+            });
+
+            // Call bindCardEvents() so wishlist heart clicks on static product cards work.
+            if (window.DiscoveryProductCard && typeof window.DiscoveryProductCard.bindCardEvents === 'function') {
+                window.DiscoveryProductCard.bindCardEvents();
+            }
+        });
+    </script>
+
+
+<script src="../js/category-subcategories.js" defer></script>
+<script src="../js/product-card.js" defer></script>
+<script src="../js/category-products.js" defer></script>
+<script src="../js/wishlist-utils.js" defer></script>
+<script src="../js/site-config.js"></script>
+<script src="../js/trust-strip.js" defer></script>
+<script src="../js/site-shell.js" defer></script>
+</body></html>

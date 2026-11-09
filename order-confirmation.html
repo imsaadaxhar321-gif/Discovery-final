@@ -1,0 +1,296 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Order Confirmation | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#151c27",
+                        "tertiary-container": "#757474",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container-low": "#f0f3ff",
+                        "surface": "#FFFFFF",
+                        "inverse-surface": "#121212",
+                        "primary-container": "#8455ef",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#656464",
+                        "outline": "#7b7486",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "background": "#f9f9ff",
+                        "secondary-container": "#e5e2e1",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-container": "#e7eefe",
+                        "on-surface-variant": "#494454",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#23005c",
+                        "on-error-container": "#93000a",
+                        "accent-purple-light": "#C4B5FD",
+                        "surface-dim": "#F5F2F0",
+                        "inverse-primary": "#d0bcff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "primary": "#6b38d4",
+                        "surface-bright": "#f9f9ff",
+                        "surface-tint": "#6d3bd7",
+                        "primary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#fffcfb",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed-dim": "#d0bcff",
+                        "surface-container-highest": "#dce2f3",
+                        "tertiary": "#5c5c5b",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "on-background": "#151c27",
+                        "outline-variant": "#cbc3d7",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#474646",
+                        "tertiary-fixed-dim": "#c8c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "component-gap": "32px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "utility-badge": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .stagger-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .magnetic-btn:hover { transform: scale(1.02); }
+        .magnetic-btn:active { transform: scale(0.96); }
+
+        .success-check-animation {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: dash 1s ease-in-out forwards;
+            animation-delay: 0.5s;
+        }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+    </style>
+<link href="css/micro-interactions.css" rel="stylesheet">
+<link href="css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary selection:text-white">
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- Section 1: Success Hero -->
+<section class="stagger-up flex flex-col items-center text-center mb-section-gap">
+<div class="relative w-24 h-24 mb-8">
+<svg class="w-full h-full text-primary" viewBox="0 0 100 100">
+<circle class="opacity-10" cx="50" cy="50" fill="none" r="48" stroke="currentColor" stroke-width="2"></circle>
+<path class="success-check-animation" d="M30 50L45 65L70 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-xl scale-125 -z-10"></div>
+</div>
+<h1 class="font-display-hero text-display-hero mb-6">Thank You!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Your Order Has Been Placed Successfully. We've received your order and will begin preparing it shortly.
+            </p>
+<!-- Order number (from URL param) -->
+<p class="mt-8">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">ORDER NUMBER</span>
+<span id="conf-order-number" class="font-display-hero text-[40px] md:text-[56px] text-primary tracking-tight">DISC-XXXXXX</span>
+</p>
+<!-- WhatsApp Confirm Button -->
+<div id="conf-whatsapp-wrapper" class="mt-6 hidden">
+<a id="conf-whatsapp-btn" class="magnetic-btn w-full sm:w-auto px-8 py-4 bg-emerald-600 text-white rounded-xl font-headline-md shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 text-center" target="_blank" rel="noopener noreferrer">
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.149 4.197 4.292-1.126z"/></svg>
+Confirm on WhatsApp
+</a>
+</div>
+</section>
+<!-- Section 2: Order Info Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-section-gap">
+<section class="lg:col-span-12 stagger-up delay-1">
+<div class="bg-surface rounded-xl p-8 md:p-12 shadow-sm border border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Payment Method</span>
+<span id="conf-payment-method" class="font-headline-md text-headline-md">—</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Order Status</span>
+<span id="conf-order-status" class="font-headline-md text-headline-md">—</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Payment Reference</span>
+<span id="conf-payment-reference" class="font-headline-md text-headline-md">—</span>
+</div>
+</div>
+<!-- Payment-specific message (Section 11) -->
+<div id="conf-payment-message" class="mt-8 p-5 rounded-xl border border-outline-variant/30 bg-surface-container-low font-body-md text-body-md text-on-surface-variant hidden">
+</div>
+</div>
+</section>
+</div>
+<!-- Section 3: Primary Actions -->
+<section class="stagger-up delay-2 flex flex-col sm:flex-row items-center justify-center gap-6 mb-section-gap">
+<a href="track-order.html" class="magnetic-btn w-full sm:w-auto px-12 py-5 bg-primary text-on-primary rounded-xl font-headline-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-all text-center">
+                Track My Order
+            </a>
+<a href="new-arrivals.html" class="magnetic-btn w-full sm:w-auto px-12 py-5 border-2 border-outline-variant text-on-surface rounded-xl font-headline-md hover:bg-surface-container-low transition-all text-center">
+                Continue Shopping
+            </a>
+</section>
+<!-- Footer Note -->
+<footer class="mt-section-gap pt-12 border-t border-outline-variant/30 text-center text-on-surface-variant opacity-50 text-sm">
+            © 2024 DISCOVERY. COLLECTOR GRADE RETAIL. ALL RIGHTS RESERVED.
+        </footer>
+</main>
+<script>
+        // Magnetic button micro-interaction
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.02)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0px, 0px) scale(1)`;
+            });
+        });
+
+        // Smooth scroll reveal
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.stagger-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // §11 — Read order_number from URL and populate dynamic fields.
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const orderNumber = params.get('order') || '';
+            document.getElementById('conf-order-number').textContent = orderNumber || 'DISC-XXXXXX';
+
+            // Optional: carry payment method through sessionStorage for richer messaging.
+            let method = '';
+            let orderTotal = 0;
+            try {
+                method = sessionStorage.getItem('discovery_last_payment_method') || '';
+                orderTotal = parseInt(sessionStorage.getItem('discovery_last_order_total') || '0', 10);
+            } catch (e) { /* ignore */ }
+
+            const methodEl = document.getElementById('conf-payment-method');
+            const statusEl = document.getElementById('conf-order-status');
+            const refEl = document.getElementById('conf-payment-reference');
+            const msgEl = document.getElementById('conf-payment-message');
+
+            if (method) {
+                methodEl.textContent = method;
+                // §10/§11 messaging:
+                if (method === 'COD') {
+                    statusEl.textContent = 'Pending';
+                    refEl.textContent = 'N/A';
+                    msgEl.classList.remove('hidden');
+                    msgEl.textContent = 'Your order is confirmed. Pay on delivery when your package arrives.';
+                } else {
+                    statusEl.textContent = 'Pending Payment Verification';
+                    refEl.textContent = sessionStorage.getItem('discovery_last_payment_reference') || 'Recorded';
+                    msgEl.classList.remove('hidden');
+                    msgEl.textContent = 'Your payment is being verified. You will receive confirmation within 24 hours.';
+                }
+            } else {
+                methodEl.textContent = 'COD';
+                statusEl.textContent = 'Pending';
+                refEl.textContent = 'N/A';
+                msgEl.classList.remove('hidden');
+                msgEl.textContent = 'Your order is confirmed. Pay on delivery when your package arrives.';
+            }
+
+            // WhatsApp confirmation button
+            const waWrapper = document.getElementById('conf-whatsapp-wrapper');
+            const waBtn = document.getElementById('conf-whatsapp-btn');
+            const config = window.DiscoveryConfig || {};
+            if (waWrapper && waBtn && config.isWhatsAppValid && config.isWhatsAppValid() && orderNumber) {
+              let msgText;
+              if (orderTotal && orderTotal > 0) {
+                msgText = 'Hi Discovery, my order ' + orderNumber + ' (total Rs. ' + orderTotal.toLocaleString('en-PK') + '). Please confirm.';
+              } else {
+                msgText = 'Hi Discovery, my order ' + orderNumber + '. Please confirm.';
+              }
+              const waUrl = 'https://wa.me/' + encodeURIComponent(config.WHATSAPP_NUMBER) + '?text=' + encodeURIComponent(msgText);
+              waBtn.href = waUrl;
+              waWrapper.classList.remove('hidden');
+            }
+
+            // Clean up session data (avoid stale data on refresh/back).
+            try {
+                sessionStorage.removeItem('discovery_last_payment_method');
+                sessionStorage.removeItem('discovery_last_payment_reference');
+                sessionStorage.removeItem('discovery_last_order_total');
+            } catch (e) { /* ignore */ }
+        })();
+    </script>
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

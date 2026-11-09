@@ -1,0 +1,367 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>404 - Discovery Not Found</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "primary": "#6b38d4",
+                        "tertiary": "#5c5c5b",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface": "#FFFFFF",
+                        "inverse-surface": "#121212",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "accent-purple-light": "#C4B5FD",
+                        "inverse-primary": "#d0bcff",
+                        "on-primary-fixed": "#23005c",
+                        "on-background": "#151c27",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e2e8f8",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#e5e2e1",
+                        "surface-container-low": "#f0f3ff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#dce2f3",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-fixed-dim": "#d0bcff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#757474",
+                        "on-secondary-fixed-variant": "#474646",
+                        "outline-variant": "#cbc3d7",
+                        "outline": "#7b7486",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d3daea",
+                        "on-secondary-container": "#656464",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-container": "#8455ef",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#494454",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container": "#e7eefe",
+                        "on-surface": "#151c27",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "secondary": "#5f5e5e",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-primary-container": "#fffbff",
+                        "surface-tint": "#6d3bd7",
+                        "on-tertiary-container": "#fffcfb",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed": "#e9ddff",
+                        "background": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "section-gap": "120px",
+                        "component-gap": "32px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "utility-badge": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-hero": ["Inter"]
+                    },
+                    "fontSize": {
+                        "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-float {
+            animation: float 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        .magnetic-button {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .magnetic-button:hover {
+            transform: scale(1.02);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(107, 56, 212, 0.1);
+        }
+
+        .product-card-hover:hover .quick-add {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background overflow-x-hidden">
+<!-- Main Content Canvas -->
+<main class="min-h-screen flex flex-col items-center">
+<!-- Hero Section -->
+<section class="w-full flex flex-col items-center justify-center pt-section-gap px-margin-mobile md:px-margin-desktop text-center max-w-container-max mx-auto">
+<div class="relative w-64 h-64 md:w-[450px] md:h-[450px] mb-8 animate-float">
+<img alt="Discovery 404 Hero" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2tCf2CKoAyGQoA4b6jk6pgojHCJsuGjvvrT9Vh0-TuUUgxNNczlO19YwqB1cDmu09znudRt32tXKIa5fAVjCdgUeHl3z4mCWWtoax0-koA9BIu9FIlqr6RQktrmeesyQYC-n6IK5qwML-VV6TM0FdcFOKNC8jD2WJs7NItBuKgiMkh3-_stKx6imN7r3wfwMSQsIq8BkQ6YT4xAMxRW2-7cSIYn30IGjSteeqBR-VGzdfFklbVC7VQOPfT8WBmNHhO-zcuZQ-alU">
+</div>
+<div class="fade-in-up stagger-1">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4 max-w-2xl mx-auto">
+                    Looks Like This Adventure Took a Wrong Turn.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-xl mx-auto">
+                    We couldn't find the page you're looking for. Let's help you discover something even better.
+                </p>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter fade-in-up stagger-2">
+<a class="magnetic-button bg-primary text-on-primary font-label-caps text-label-caps px-10 py-5 rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all flex items-center justify-center" href="#">
+                    CONTINUE SHOPPING
+                </a>
+<a class="magnetic-button border-2 border-outline text-on-surface-variant font-label-caps text-label-caps px-10 py-5 rounded-xl hover:bg-surface-container transition-all flex items-center justify-center" href="#">
+                    BACK TO HOMEPAGE
+                </a>
+</div>
+</section>
+<!-- Popular Categories Section -->
+<section class="w-full mt-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto fade-in-up stagger-3">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-8 text-center uppercase tracking-widest">Popular Categories</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+<!-- Category Cards -->
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">precision_manufacturing</span>
+<span class="font-body-md text-body-md text-center">Build It</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">lock</span>
+<span class="font-body-md text-body-md text-center">Collector's Vault</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">sports_basketball</span>
+<span class="font-body-md text-body-md text-center">Sports</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">casino</span>
+<span class="font-body-md text-body-md text-center">Game Night</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">palette</span>
+<span class="font-body-md text-body-md text-center">Creative Corner</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">hiking</span>
+<span class="font-body-md text-body-md text-center">Action &amp; Outdoor</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-xl border border-outline-variant/30 hover:border-primary/40 hover:bg-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-3xl mb-3 group-hover:scale-110 transition-transform">school</span>
+<span class="font-body-md text-body-md text-center">School Essentials</span>
+</a>
+</div>
+</section>
+<!-- Featured Products Section -->
+<section class="w-full relative mt-section-gap py-section-gap overflow-hidden fade-in-up stagger-4">
+<!-- Background Text -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none z-0">
+<span class="font-display-hero text-[240px] md:text-[400px] text-surface-container-high/40 leading-none tracking-tighter">DISCOVER</span>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">You Might Like These</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Our customers love these products.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="product-card-hover relative group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<div class="aspect-[4/5] bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A high-end collectible action figure displayed against a clean studio background with soft purple rim lighting. The figure is detailed with metallic armor and intricate textures, reflecting a modern premium aesthetic. Soft diffused shadows anchor the product, creating a 3D tactile feel that emphasizes its quality and exclusivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNCZOXuOe239bR3EEHZ8FmnjkenPqsc2FSycjwq8ICxglyMe5QOeo1BvIqEqORSgBYAiwCF8OKE5AmyjJmpvIHlac6JiCFwe_e_t8zq8EhT7ZsIoC_mwg3IU7H4PIGAB3a_lDhYzaKk6MCVRKh6gC9TjVWkvOe3zV32pTtYjxYv01oqi0FQYxyuRsMrE_idXgJgZaMqeJnFGxd2z1v0tZMZ-MwKJdjfgSzso-2MOPdJ-y7l9RwOxxZHz9UFyXbFEzeO1RZ82ZJWJg">
+<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 translate-y-4 transition-all duration-300">
+<button class="w-full bg-white/90 backdrop-blur-md text-on-surface font-label-caps text-label-caps py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-colors">QUICK ADD</button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-[18px] text-on-surface mb-1">Astra Voyager Unit-01</h3>
+<p class="font-body-md text-body-md text-primary font-bold">Rs. 18,500</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="product-card-hover relative group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<div class="aspect-[4/5] bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A luxury designer modular building kit featuring transparent neon blocks and sleek grey structural elements. The product is shot in a high-key architectural photography style, highlighting the clean geometric lines and the premium materials of the set. The lighting is sophisticated, with a touch of electric purple glow reflecting off the glossy surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-bqJZdwau1JmQudY8JeNdEI-9F8TbpPqSd9QLGSJ9x0EcIDIuX85SydAKDy5zjXG5F8Ct5TofQV8IPXgxUWj8cGvkeJChzB4fg4FhrWH0JpLy7_-4GY0gDmEQuFeoJBT59_y148pVyR5dA8m4ri06h38b9-sBZnzekb3jT8PstHWc5ZU0I6S-C7pMJk9EKGi556QedleUj1P76Yk9JBVgjjlVbCusulOYtIB0pH7w53iWho8PZEiiAY0_IUyeKLwU3FChS5V-kX0">
+<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 translate-y-4 transition-all duration-300">
+<button class="w-full bg-white/90 backdrop-blur-md text-on-surface font-label-caps text-label-caps py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-colors">QUICK ADD</button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-[18px] text-on-surface mb-1">Neon Nexus Citadel</h3>
+<p class="font-body-md text-body-md text-primary font-bold">Rs. 24,900</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="product-card-hover relative group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<div class="aspect-[4/5] bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An artist's master-grade creative tablet and stylus resting on a minimalist white desk. The scene is illuminated by soft, natural morning light coming from a side window, casting long, gentle shadows. The color palette is monochromatic whites and silvers, punctuated by a small purple indicator light on the device, conveying a professional and high-tech feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz1LBa50fQsNnkgxoWj0f7yrf6dABfiOUqHPmhTPx2UU8bQJ5CrK14GbeJwBS_qI_Pwr_n0SDyfSld4xV-7HZspl_7NKz2ROWgrZuNf8Tfe6YHGPmdgRihuVF2j4WuKYJ5Ri4snY4wutNXT8QTm66zYjgNmQymKnXEGbXQivrKnKeBbKDgZ1Kf9udfvHrjgofoH-lJ6AxT03CyrvowHdRcA16RjdkJcSXdcwEg3axNAleGIJBiLR8-z1pWWnc8TQoNjq-tLgFOTzs">
+<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 translate-y-4 transition-all duration-300">
+<button class="w-full bg-white/90 backdrop-blur-md text-on-surface font-label-caps text-label-caps py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-colors">QUICK ADD</button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-[18px] text-on-surface mb-1">Canvas Pro Elite Pad</h3>
+<p class="font-body-md text-body-md text-primary font-bold">Rs. 42,000</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="product-card-hover relative group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500">
+<div class="aspect-[4/5] bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A set of premium weighted tabletop gaming dice made of polished obsidian and gold-engraved runes. The dice are captured in a close-up macro shot on a velvet surface, with cinematic lighting that catches the sparkle of the gold against the deep black stone. The mood is mysterious and exclusive, appealing to high-end collectors and gaming enthusiasts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjws7ioO8TrS1oyW0ejy9xtmRmwxRXanS1dOxoqNjv0oYQK1XiL8_DYCpHAO0-DrmDYxbFzmI99voPwmzq3shnaszEFr1HbskklmFSJmixabnU9DQWzYcIyZUee0tAO72vpCnZ_Oka1Dr-Odd8kxYzOH5VZ2i3HAuXKTS3xuyk1oAEJS0rOu6x1dOmxnUKVATdBlP-V1DQ5l1XAPNv0K4j7aLVXadLuRF7V9v4_ItrK2Z8SXUfua7xtX5DDSZUWtb9I6rqTMT3UpE">
+<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 translate-y-4 transition-all duration-300">
+<button class="w-full bg-white/90 backdrop-blur-md text-on-surface font-label-caps text-label-caps py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-colors">QUICK ADD</button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-[18px] text-on-surface mb-1">Obsidian Rune Dice Set</h3>
+<p class="font-body-md text-body-md text-primary font-bold">Rs. 12,500</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Help Section -->
+<section class="w-full bg-surface-container-lowest border-t border-outline-variant/20 py-16 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<a id="404-whatsapp-btn" class="flex items-start gap-6 p-8 rounded-2xl border border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-primary text-4xl">chat</span>
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2">WhatsApp Support</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Instant response for your queries and orders.</p>
+</div>
+</a>
+<a class="flex items-start gap-6 p-8 rounded-2xl border border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-300" href="tel:+123456789">
+<span class="material-symbols-outlined text-primary text-4xl">call</span>
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2">Call Us</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Available Mon-Fri, 9am to 6pm for support.</p>
+</div>
+</a>
+<a class="flex items-start gap-6 p-8 rounded-2xl border border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-300" href="mailto:support@discovery.com">
+<span class="material-symbols-outlined text-primary text-4xl">mail</span>
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2">Email Support</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We typically respond within 24 business hours.</p>
+</div>
+</a>
+</div>
+<div class="mt-20 text-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant/60 uppercase tracking-widest">© 2024 DISCOVERY. Curated for Collectors.</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Simple micro-interaction for magnetic buttons
+        document.querySelectorAll('.magnetic-button').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                button.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.02)`;
+            });
+
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = `translate(0px, 0px) scale(1)`;
+            });
+        });
+
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+    <script>
+      // Set WhatsApp link from config
+      (function () {
+        var config = window.DiscoveryConfig || {};
+        if (config.isWhatsAppValid && config.isWhatsAppValid()) {
+          var btn = document.getElementById('404-whatsapp-btn');
+          if (btn) {
+            btn.href = 'https://wa.me/' + encodeURIComponent(config.WHATSAPP_NUMBER);
+          }
+        }
+      })();
+    </script>
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

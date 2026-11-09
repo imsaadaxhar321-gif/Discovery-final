@@ -1,0 +1,463 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Checkout | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#7b7486",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-error": "#ffffff",
+                        "on-surface": "#151c27",
+                        "primary": "#6b38d4",
+                        "inverse-surface": "#121212",
+                        "on-primary-container": "#fffbff",
+                        "outline-variant": "#cbc3d7",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#23005c",
+                        "secondary": "#5f5e5e",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#e9ddff",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9ff",
+                        "tertiary": "#5c5c5b",
+                        "surface-container": "#e7eefe",
+                        "accent-purple-light": "#C4B5FD",
+                        "on-surface-variant": "#494454",
+                        "tertiary-container": "#757474",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "on-tertiary-container": "#fffcfb",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface": "#FFFFFF",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-dim": "#d3daea",
+                        "surface-tint": "#6d3bd7",
+                        "primary-container": "#8455ef",
+                        "on-secondary-container": "#656464",
+                        "on-background": "#151c27",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "surface-container-highest": "#dce2f3",
+                        "inverse-primary": "#d0bcff",
+                        "primary-fixed-dim": "#d0bcff",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#e5e2e1",
+                        "surface-bright": "#f9f9ff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#474646",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-container-high": "#e2e8f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "component-gap": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "body-md": ["Inter"],
+                        "utility-badge": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .premium-easing { transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .input-focus:focus { outline: none; border-color: #6b38d4; box-shadow: 0 0 0 4px rgba(107, 56, 212, 0.05); }
+        .magnetic-button:active { transform: scale(0.98); }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(24px); border: 1px solid rgba(203, 195, 215, 0.5); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbc3d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<!-- Page Header -->
+<header class="mb-12 text-center md:text-left">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Checkout</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">You're only one step away from completing your order.</p>
+<!-- Progress Indicator -->
+<div class="flex items-center justify-center md:justify-start mt-8 gap-4">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center text-xs font-bold">1</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">CART</span>
+</div>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold shadow-lg shadow-primary/20">2</span>
+<span class="text-primary font-label-caps text-label-caps font-bold">CHECKOUT</span>
+</div>
+<div class="h-[1px] w-8 bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center text-xs font-bold">3</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">CONFIRMATION</span>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-16">
+<!-- Left Side: Forms (65%) -->
+<div class="lg:col-span-7 space-y-12">
+<!-- 1. Customer Information -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary">person</span>
+<h2 class="font-headline-md text-headline-md">Customer Information</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">FIRST NAME</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="Enter first name" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">LAST NAME</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="Enter last name" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">PHONE</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="+92 XXX XXXXXXX" type="tel">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">EMAIL ADDRESS</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="example@discovery.com" type="email">
+</div>
+</div>
+</section>
+<!-- 2. Delivery Address -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<h2 class="font-headline-md text-headline-md">Delivery Address</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+<div class="md:col-span-6 flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">STREET ADDRESS</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="Street address or P.O. Box" type="text">
+</div>
+<div class="md:col-span-3 flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">APARTMENT / SUITE</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="Apartment, suite, unit, etc. (optional)" type="text">
+</div>
+<div class="md:col-span-3 flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">CITY</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="e.g. Lahore, Karachi, Islamabad" type="text">
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">AREA</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="District/Area" type="text">
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">POSTAL CODE</label>
+<input class="input-focus w-full h-14 px-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md" placeholder="Postal Code" type="text">
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">COUNTRY</label>
+<div class="w-full h-14 px-4 bg-surface-container-low border border-outline-variant rounded-xl flex items-center text-on-surface font-body-md opacity-70">
+                                Pakistan
+                            </div>
+</div>
+</div>
+</section>
+<!-- 3. Delivery Method -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h2 class="font-headline-md text-headline-md">Delivery Method</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="relative group cursor-pointer">
+<input checked="" class="hidden peer" name="delivery" type="radio">
+<div class="p-6 bg-surface border border-outline-variant rounded-xl premium-easing peer-checked:border-primary peer-checked:bg-primary-fixed/20 hover:border-primary/50 group-active:scale-95">
+<div class="flex justify-between items-center mb-2">
+<span class="font-headline-md text-headline-md text-on-surface">Standard</span>
+<span class="font-headline-md text-headline-md text-primary">PKR 250</span>
+</div>
+<p class="text-on-surface-variant text-body-md">3-5 Business Days</p>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input class="hidden peer" name="delivery" type="radio">
+<div class="p-6 bg-surface border border-outline-variant rounded-xl premium-easing peer-checked:border-primary peer-checked:bg-primary-fixed/20 hover:border-primary/50 group-active:scale-95">
+<div class="flex justify-between items-center mb-2">
+<span class="font-headline-md text-headline-md text-on-surface">Express</span>
+<span class="font-headline-md text-headline-md text-primary">PKR 600</span>
+</div>
+<p class="text-on-surface-variant text-body-md">Next Business Day Delivery</p>
+</div>
+</label>
+</div>
+</section>
+<!-- 4. Payment Method -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<h2 class="font-headline-md text-headline-md">Payment Method</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- COD -->
+<label class="relative group cursor-pointer">
+<input checked="" class="hidden peer" name="payment" type="radio">
+<div class="p-6 h-full flex flex-col justify-between bg-surface border border-outline-variant rounded-xl premium-easing peer-checked:border-primary peer-checked:shadow-xl peer-checked:shadow-primary/5 hover:border-primary/50 group-active:scale-[0.98]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-peer-checked:text-primary">payments</span>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary transition-all flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">Cash on Delivery</h3>
+<p class="text-on-surface-variant text-xs mt-1">Pay when your package arrives.</p>
+</div>
+</div>
+</label>
+<!-- JazzCash -->
+<label class="relative group cursor-pointer">
+<input class="hidden peer" name="payment" type="radio">
+<div class="p-6 h-full flex flex-col justify-between bg-surface border border-outline-variant rounded-xl premium-easing peer-checked:border-primary peer-checked:shadow-xl peer-checked:shadow-primary/5 hover:border-primary/50 group-active:scale-[0.98]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant">account_balance</span>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary transition-all"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">JazzCash</h3>
+<p class="text-on-surface-variant text-xs mt-1">Secure mobile wallet payment.</p>
+</div>
+</div>
+</label>
+<!-- EasyPaisa -->
+<label class="relative group cursor-pointer">
+<input class="hidden peer" name="payment" type="radio">
+<div class="p-6 h-full flex flex-col justify-between bg-surface border border-outline-variant rounded-xl premium-easing peer-checked:border-primary peer-checked:shadow-xl peer-checked:shadow-primary/5 hover:border-primary/50 group-active:scale-[0.98]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant">smartphone</span>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary transition-all"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">EasyPaisa</h3>
+<p class="text-on-surface-variant text-xs mt-1">Instant digital payment service.</p>
+</div>
+</div>
+</label>
+<!-- Bank Transfer -->
+<label class="relative group cursor-pointer">
+<input class="hidden peer" name="payment" type="radio">
+<div class="p-6 h-full flex flex-col justify-between bg-surface border border-outline-variant rounded-xl premium-easing peer-checked:border-primary peer-checked:shadow-xl peer-checked:shadow-primary/5 hover:border-primary/50 group-active:scale-[0.98]">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant">account_balance_wallet</span>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary transition-all"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface text-lg">Bank Transfer</h3>
+<p class="text-on-surface-variant text-xs mt-1">Direct wire transfer to our account.</p>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- 5. Order Notes -->
+<section>
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-primary">sticky_note_2</span>
+<h2 class="font-headline-md text-headline-md">Order Notes (Optional)</h2>
+</div>
+<textarea class="input-focus w-full p-4 bg-surface border border-outline-variant rounded-xl premium-easing text-body-md font-body-md resize-none" placeholder="Special instructions for delivery, e.g. 'Leave with security guard' or 'Gate code 1234'..." rows="4"></textarea>
+</section>
+<!-- Success Preview Card -->
+<section class="mt-8 border-t border-outline-variant pt-12">
+<div class="bg-surface-container-low p-8 rounded-2xl flex flex-col md:flex-row items-center gap-8 border border-surface-dim">
+<div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">task_alt</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h3 class="font-headline-md text-on-surface mb-2">Next Step: Order Confirmation</h3>
+<p class="text-on-surface-variant text-body-md max-w-md">Once you place your order, you'll receive an instant confirmation email and a summary of your premium collector items.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Side: Sticky Order Summary (35%) -->
+<aside class="lg:col-span-5">
+<div class="lg:sticky lg:top-8 space-y-gutter">
+<!-- Main Summary Card -->
+<div class="glass-panel rounded-3xl p-8 shadow-2xl shadow-on-surface/5">
+<h2 class="font-headline-md text-headline-md mb-8">Order Summary</h2>
+<!-- Free Shipping Tracker -->
+<div class="mb-8 p-6 bg-surface-container-highest/30 rounded-2xl border border-surface-dim">
+<div class="flex justify-between items-center mb-3">
+<span class="font-label-caps text-label-caps text-primary">FREE SHIPPING TRACKER</span>
+<span class="font-body-md text-on-surface font-bold">85%</span>
+</div>
+<div class="w-full h-2 bg-surface-dim rounded-full overflow-hidden mb-3">
+<div class="w-[85%] h-full bg-primary shadow-[0_0_8px_rgba(107,56,212,0.4)]"></div>
+</div>
+<p class="text-on-surface-variant text-sm">You're only <span class="text-primary font-bold">PKR 750</span> away from FREE Shipping.</p>
+</div>
+<!-- Product List -->
+<div class="space-y-6 mb-8 max-h-[320px] overflow-y-auto custom-scrollbar pr-2">
+<!-- Product Item 1 -->
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A high-end collector's action figure displayed in a premium matte black packaging with glossy spot UV accents. The lighting is cinematic, highlighting the intricate sculptural details of the product. The overall aesthetic is ultra-modern and exclusive, fitting for a boutique retail brand like DISCOVERY." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_2QzK2Cm03BBr-Z9nCsgmySAhFKpAZdBvLGwkPqqYwllBhYrosrdBKC4XRmzDBICf8llxeZfNgmAKCnhROKe8eI66XoN0QKrvmyiA_w9C2oAUwcOsAXrUbBYqiNxXxvbVn6TnOX_JBrQnG8uLMo7rSmpfCmgix77tvUrwVsW4pvnV_02JMq_A9Nb0hbwvBmNu7Wk0nu_eMOG9IYhP9s9t4IE8JmunzJRPIxe5b6Iq962jOe2EAdLHI7sUcx_IglMolFcTS4DInlw">
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-base text-on-surface">Vanguard Series: Sentinel</h4>
+<p class="text-on-surface-variant text-xs">Limited Edition / Matte Finish</p>
+<p class="text-on-surface-variant text-sm mt-1">Qty: 1</p>
+</div>
+<span class="font-headline-md text-base text-on-surface">PKR 2,450</span>
+</div>
+<!-- Product Item 2 -->
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="An artistic high-fidelity resin sculpture of an abstract geometric form, finished in a deep electric purple chrome. The product is shot in a high-key studio environment with soft shadows and sharp highlights, emphasizing its luxury status and professional craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHkP4EKVcf37qWsm9Kyy-bS8mFa0D9I3NnSIOrJra3UlDULDFy1AkA3vj9uutCdu_MxrmzO9YYURAI08v3QpFMVg6XU2WEWxjIkLYYXpek8QoWtjXzoT-RxZ9tzLoHtmVzXF2T8pDTNCNKdE4cF-s-ImllmobM-RgzTc6n-dquWvKGtV0raSksB6ma8O4xioK_x1N95O6sG9vyOx69niEB_QAtU6-io52hLu9QNHnf9oRdR73uz0NsN2iv8LcoCvwfaURUy0nUGHw">
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-base text-on-surface">Prism Core - Vol. 3</h4>
+<p class="text-on-surface-variant text-xs">Artist Proof / Hand Numbered</p>
+<p class="text-on-surface-variant text-sm mt-1">Qty: 1</p>
+</div>
+<span class="font-headline-md text-base text-on-surface">PKR 1,800</span>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="flex gap-3 mb-8">
+<input class="input-focus flex-1 h-12 px-4 bg-surface-container-lowest border border-outline-variant rounded-xl text-sm" placeholder="Promo Code" type="text">
+<button class="h-12 px-6 bg-on-surface text-surface rounded-xl font-label-caps text-label-caps hover:bg-on-surface/90 transition-all active:scale-95">APPLY</button>
+</div>
+<!-- Totals -->
+<div class="space-y-4 pt-6 border-t border-outline-variant">
+<div class="flex justify-between items-center text-on-surface-variant font-body-md">
+<span>Subtotal</span>
+<span>PKR 4,250</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-body-md">
+<span>Shipping (Standard)</span>
+<span>PKR 250</span>
+</div>
+<div class="flex justify-between items-center text-primary font-body-md">
+<span>Discount</span>
+<span>- PKR 0</span>
+</div>
+<div class="flex justify-between items-center pt-4 text-on-surface">
+<span class="font-headline-md text-headline-md">Total</span>
+<span class="font-headline-md text-headline-md">PKR 4,500</span>
+</div>
+</div>
+<!-- Main CTA -->
+<button class="magnetic-button w-full mt-10 h-16 bg-primary text-white rounded-2xl font-headline-md text-headline-md flex items-center justify-center gap-3 shadow-xl shadow-primary/25 hover:translate-y-[-2px] transition-all hover:shadow-primary/30">
+                            Place Order
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Trust Cards -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/30 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">lock</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">SECURE CHECKOUT</span>
+</div>
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/30 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">verified_user</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">ENCRYPTED</span>
+</div>
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/30 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">restart_alt</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">3-DAY RETURNS</span>
+</div>
+<div class="p-4 bg-surface rounded-2xl border border-outline-variant/30 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">bolt</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">FAST NATIONWIDE</span>
+</div>
+<div class="col-span-2 p-4 bg-surface rounded-2xl border border-outline-variant/30 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary">workspace_premium</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">AUTHENTIC COLLECTOR GRADE PRODUCTS</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 text-center">
+<p class="font-label-caps text-label-caps text-outline">© 2024 DISCOVERY. COLLECTOR GRADE RETAIL.</p>
+</footer>
+<script>
+        // Micro-interactions and subtle magnetic effect for the main button
+        const placeOrderBtn = document.querySelector('.magnetic-button');
+        if (placeOrderBtn) {
+            placeOrderBtn.addEventListener('mousemove', (e) => {
+                const rect = placeOrderBtn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const deltaX = (x - centerX) / 8;
+                const deltaY = (y - centerY) / 8;
+                
+                placeOrderBtn.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+            });
+            
+            placeOrderBtn.addEventListener('mouseleave', () => {
+                placeOrderBtn.style.transform = `translate(0px, 0px)`;
+            });
+        }
+
+        // Form field focus effects handled by Tailwind 'input-focus' class
+        // Add smooth appearance for all sections
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            section.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

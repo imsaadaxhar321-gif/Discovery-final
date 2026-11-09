@@ -1,0 +1,450 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DISCOVERY | Sports Category</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e9ddff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "text-secondary": "#757575",
+                        "secondary-container": "#fd761a",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb690",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "surface-card": "#F2F2F2",
+                        "outline": "#7b7486",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container-high": "#eae7e7",
+                        "bg-secondary": "#F9F8F6",
+                        "secondary-fixed": "#ffdbca",
+                        "background": "#fcf9f8",
+                        "primary": "#6b38d4",
+                        "on-secondary-fixed": "#341100",
+                        "primary-fixed-dim": "#d0bcff",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "inverse-primary": "#d0bcff",
+                        "surface-tint": "#6d3bd7",
+                        "on-primary-container": "#fffbff",
+                        "tertiary-fixed": "#ffdcbb",
+                        "tertiary-container": "#a76500",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-background": "#1c1b1b",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container": "#f0eded",
+                        "on-primary-fixed": "#23005c",
+                        "on-secondary-container": "#5c2400",
+                        "bg-primary": "#FFFFFF",
+                        "surface-container-low": "#f6f3f2",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-fixed": "#2c1700",
+                        "error": "#ba1a1a",
+                        "tertiary": "#855000",
+                        "on-surface-variant": "#494454",
+                        "surface": "#fcf9f8",
+                        "inverse-surface": "#313030",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary": "#9d4300",
+                        "surface-bright": "#fcf9f8",
+                        "outline-variant": "#cbc3d7",
+                        "primary-container": "#8455ef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcf9f8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24; }
+        
+        .hero-floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+
+        .faded-text {
+            -webkit-text-stroke: 1px rgba(0,0,0,0.05);
+            color: transparent;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .carousel-container::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0;
+            width: 80px;
+            background: linear-gradient(to right, transparent, #fcf9f8);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .product-card:hover .hover-action { transform: translateY(0); opacity: 1; }
+        .product-card .hover-action { transform: translateY(10px); opacity: 0; transition: all 0.3s ease; }
+    </style>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<link href="/css/micro-interactions.css" rel="stylesheet">
+<link href="/css/buttons.css" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden" data-category="sports">
+<!-- HERO SECTION -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
+<div class="absolute inset-0 z-0 overflow-hidden" data-alt="A vibrant, stylized illustration of various athletes (football, basketball, soccer, baseball, tennis) in action, separated by diagonal lines on a dark background." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDWIOrjnytkmWJBOUws8Q_-asgNLfqS89b5PayUniow75jTF5Nom1xjwflPBi8y4KF-iqHD5oADvYNt6FFVVa1aMQMOqDSLq6UedsN87qzpxFncF5grKCwZy-l26sL9Gc8SLzVqjTJUhxva4ayPmjE-Y61Ub7rfwfp12aTL5GSFROQjIcZ7XbLWsD4XpmmHoT0rhh8jKhPyXuCOOEUR0ELqY9U0BjP_cwiLpEflGWDPZJM5S_xUTyLKir8z4npeShI0qv_AruB_hQo&quot;); background-size: cover; background-position: center center; image-rendering: auto; filter: brightness(1.05) contrast(1.05);">
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80 backdrop-blur-[2px]"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop">
+<h1 class="font-display-lg text-white mb-4 animate-pulse">Sports</h1>
+<p class="font-body-lg text-white/80 max-w-2xl mx-auto mb-10">Everything you need to play, compete and perform.</p>
+<button class="bg-primary text-white px-10 py-4 rounded-xl font-label-md hover:scale-105 transition-transform duration-300 shadow-xl shadow-primary/20">
+                Explore Sports
+            </button>
+</div>
+<!-- Floating Elements Container -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[20%] left-[15%] hero-floating opacity-40 mix-blend-screen" style="animation-delay: 0s;">
+<span class="material-symbols-outlined text-[80px] text-white">sports_football</span>
+</div>
+<div class="absolute top-[60%] left-[10%] hero-floating opacity-40 mix-blend-screen" style="animation-delay: 1s;">
+<span class="material-symbols-outlined text-[100px] text-white">sports_basketball</span>
+</div>
+<div class="absolute top-[15%] right-[15%] hero-floating opacity-40 mix-blend-screen" style="animation-delay: 2s;">
+<span class="material-symbols-outlined text-[90px] text-white">sports_cricket</span>
+</div>
+<div class="absolute top-[70%] right-[12%] hero-floating opacity-40 mix-blend-screen" style="animation-delay: 1.5s;">
+<span class="material-symbols-outlined text-[70px] text-white">sports_volleyball</span>
+</div>
+</div>
+</section>
+<!-- CONTENT WRAPPER -->
+<main class="max-w-max-width mx-auto py-20 px-margin-mobile md:px-margin-desktop space-y-32">
+<!-- CATEGORY FACTORY FUNCTION: Football -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">PLAY</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">sports_soccer</span>
+<h data-subcategory-slug="football"2 class="font-headline-lg text-on-surface">Football</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Where Every Match Begins</p>
+<div class="w-16 h-[2px] bg-primary animate-width-expand"></div>
+</div>
+<!-- Carousel Wrapper -->
+<div class="relative group">
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<!-- Product Card 1 -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="group/card relative bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card">
+<div class="aspect-[4/3] bg-surface-card overflow-hidden relative">
+<img class="w-full h-full object-contain group-hover/card:scale-110 transition-transform duration-700" data-alt="A pristine, professional-grade football with geometric gold and black patterns, centered in a high-key studio setting with soft contact shadows. Minimalist white background, crisp details, 4k resolution, premium sports photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFaX0_K7dZeVjQFHIWK40s1B1mmym1crUnVDo221A44zPSiEkEjut7ldUnRB24-cKZdayft-rzAjkqSqBd39JBi8Tc5EHQhIncpLB3f2Ew9Fw5VD7cWmqXB7Tb-izZ3PrC6Vy4XsoxK7qlY8Rba8GY-gbJf_yTX3SgP8pnsQaE7vbMEEr9H3UdmPo4nYtuB6rJbdlVDkpKzVItLZddKGUDX5qMplFjL3uSBg9YqT7MYNCnLyeyqHSiJRJu_vEhSMeQKbiLLv30ydM">
+<button class="absolute top-4 right-4 p-2 bg-white/80 backdrop-blur rounded-full opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-on-surface text-xl">favorite</span>
+</button>
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-lg mb-1 truncate">Elite Match Pro Ball</h3>
+<p class="font-body-md font-bold text-primary">PKR 8,500</p>
+</div>
+</div>
+</div>
+<!-- Repeated Cards for Carousel simulation -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="group/card relative bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card">
+<div class="aspect-[4/3] bg-surface-card overflow-hidden relative">
+<img class="w-full h-full object-contain group-hover/card:scale-110 transition-transform duration-700" data-alt="Premium professional football cleats in electric purple and white, floating in mid-air against a clean grey background. High-key studio lighting highlights the intricate texture of the synthetic upper. Luxury product photography, sharp focus, vibrant colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjQp4uXN5PKaVkPidHbCpkJpv5sdCJbg0SCRnN6HJjdHiZJfR7ccNeDU2PotXjkJ90G2Tqt7JK2zCneWo0LllVAXPDdbEwECZja9JkLAMgO7nXD3MlVyfDEiVPu_iuj6y0UNDb7UDVdz5qXjARtBACI2ZxG__F0SsoaZPOkV1fIYqMfdu_jU51yAFGhdeP_9hYR_PJpi9ByMcLD9u5xygFQUnCO5hVHS-GKARfOeEgyCHv8bT0old1NxlfnpmeBhtX6BhazIxGN7I">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-lg mb-1 truncate">Velocity Strike Cleats</h3>
+<p class="font-body-md font-bold text-primary">PKR 14,900</p>
+</div>
+</div>
+</div>
+<!-- Repeat logic continues for more items... -->
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="group/card relative bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card">
+<div class="aspect-[4/3] bg-surface-card overflow-hidden relative">
+<img class="w-full h-full object-contain group-hover/card:scale-110 transition-transform duration-700" data-alt="Modern breathable compression football jersey in deep navy and silver. Studio lighting, product suspended in space, minimalist aesthetic, focus on fabric technology and mesh texture. 8k resolution, premium lifestyle brand feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnmB46917Hnm78saNuWNiCTn27gyJh6UH81kW3cnhmRTWDyA15yqrPQMidNshyi2InTPXexKHWdWf-POxaPRdTPOZkKSltqymMxE92ZFdO_HS3bqXfss2OG0anz66retbA2ZCZ3_xOshhlYxwufn9SY1hTIngjOVtJzR0f_y6hw5mDK61FmqNj41X5pOhNcfMVO6CkofMbiVb4PTfi_yr0qgd8-aI4wzUHE1D89DpoxWS-2AHR3g5fPt7nFZAcj2ZqQVHR-wPHkeo">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-lg mb-1 truncate">AeroFit Pro Jersey</h3>
+<p class="font-body-md font-bold text-primary">PKR 5,400</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="mt-8 flex justify-center space-x-2">
+<div class="h-1 w-12 bg-primary rounded-full"></div>
+<div class="h-1 w-4 bg-outline-variant rounded-full"></div>
+<div class="h-1 w-4 bg-outline-variant rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Basketball -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">SCORE</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">sports_basketball</span>
+<h data-subcategory-slug="basketball"2 class="font-headline-lg text-on-surface">Basketball</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Own the Court</p>
+<div class="w-16 h-[2px] bg-primary"></div>
+</div>
+<!-- Carousel (Simplified for brevity but identical structure) -->
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card p-4">
+<div class="aspect-[4/3] bg-surface-card rounded-lg overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A classic orange leather basketball with black grooves, professionally lit in a studio against a neutral background. Sharp details on the pebbled texture, soft ambient shadow, high-end toy collector aesthetic, minimalist frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVg89U5tLtgNKKSR6sfvWOEmTw5Y9-MSG1tao7NC9IrujUAC2sO500z1CTsBCdJpLwa9KHdoiIWmn42vOblyNeTdDqDvFuSXRBJk4pazxPjz50oiH7v2w-G0qvZTq5e_BZur0j2c9osSSRmeR1mmtJY8J1sq966OhxoUNOWJNx691x3B5HOzrcnAyW0vx0x_w2gQqbhuFUU_pfJpQFBNO8bfE97vcoelMtHYlcsTgsC9Sm0pYGMkE61JsIvNhQofmZh0CU6uBfq6w">
+</div>
+<div class="pt-6">
+<h3 class="font-headline-md text-lg mb-1">Official Grip Basketball</h3>
+<p class="font-body-md font-bold text-primary">PKR 6,200</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cricket -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">COMPETE</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">sports_cricket</span>
+<h data-subcategory-slug="cricket"2 class="font-headline-lg text-on-surface">Cricket</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Built for Every Innings</p>
+<div class="w-16 h-[2px] bg-primary"></div>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card p-4">
+<div class="aspect-[4/3] bg-surface-card rounded-lg overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A handcrafted English Willow cricket bat with premium grain details. White handle grip, minimalist DISCOVERY branding in silver. Studio high-key lighting on a white background, floating horizontally with soft shadows. Precision engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7lmZ2G-jOAwPvUMtbtunAjRxSscWZyKf_VCOq0miUqUYVxR9xSJw_1RiLkeU8Kv4IwW6Z6fyQ4HsJrG7nmCZdoomDDuR0JhXzupTn7DwRUNuoOo1ALaHQwJYBZrEWSm4cp1GEObBQjeOuirc1UhhUudEX5wxEk5TW3AXalnkfOMzjt55EZZS65x5nXTI8ZcD8Znd4MU44EKrnIVLeCT826eu-xGIWAgtfqKj3NCxp1NHYJuEWuUn3pQBqbV5zoIx2eEzyfzjb2LY">
+</div>
+<div class="pt-6">
+<h3 class="font-headline-md text-lg mb-1">Willow Master Bat</h3>
+<p class="font-body-md font-bold text-primary">PKR 22,000</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Volleyball -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">SPIKE</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">sports_volleyball</span>
+<h data-subcategory-slug="volleyball"2 class="font-headline-lg text-on-surface">Volleyball</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Rise Above the Net</p>
+<div class="w-16 h-[2px] bg-primary"></div>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card p-4">
+<div class="aspect-[4/3] bg-surface-card rounded-lg overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A professional volleyball with vibrant blue and yellow panels, studio lighting on a crisp white background. Minimalist composition, high-end consumer electronics style clarity, soft shadows, 4k detail of the synthetic leather surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoiTscqXUCOztSjEY_nFgSnOu9wuvk6PznFvGfSXDgBHxOtegNSaQ8n97qMz4BSr15stx6eB6CiRDu1-nvX9yt6k4spzVVT4hQEZkRQwJFH1GNPQExBnku5kK2PwxQbc_6Ij8KH_g_PDvVVzkjk1m89uS4JLUq_B_b-B5F5GArlRUbbt--woUoBPeKY9euvcSzmIo86QmTvJ0M2NAi7bxBjb9wK1VWdi5rBwGP9M2x8zw8mixNAzDC9NfPscTWrWwFEn0QE78sgZI">
+</div>
+<div class="pt-6">
+<h3 class="font-headline-md text-lg mb-1">Pro League Volleyball</h3>
+<p class="font-body-md font-bold text-primary">PKR 4,800</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Badminton -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">SMASH</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">sports_tennis</span>
+<h data-subcategory-slug="badminton"2 class="font-headline-lg text-on-surface">Badminton</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Speed, Precision and Control</p>
+<div class="w-16 h-[2px] bg-primary"></div>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card p-4">
+<div class="aspect-[4/3] bg-surface-card rounded-lg overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A sleek carbon fiber badminton racket with vibrant purple strings. Studio lighting highlights the aerodynamic frame against a pure white background. Minimalist, technical, high-performance sports equipment photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEyzlR9tLWNi4kVEVbwK7g4w8_ZSLDUKAqTFQ1h30QaTdmawI6F4NOckooV-KBs9qIbrZeKzsjLhcdwo_59RFNY-kvp6oQikdrPdCdfKAIy0Q6Qq8LCKZ5x8WDSg7KSE2wJd26UIgNOAgFH3Jfjd9Bj_ROSAW6kLxJxQ_wGe_JBRZE38HDFlJk8VNugPkWqaxW15PwNvWEAYF50F19PoCPpaHFuM2dLb18YWGN8bdRPL4MECJHOfWP1c7SnpVt8NCwQ40oaq90pXI">
+</div>
+<div class="pt-6">
+<h3 class="font-headline-md text-lg mb-1">Carbon Speed Racket</h3>
+<p class="font-body-md font-bold text-primary">PKR 12,500</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Table Tennis -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">SPIN</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">sports_tennis</span>
+<h data-subcategory-slug="table-tennis"2 class="font-headline-lg text-on-surface">Table Tennis</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Fast Reflexes. Sharp Accuracy.</p>
+<div class="w-16 h-[2px] bg-primary"></div>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card p-4">
+<div class="aspect-[4/3] bg-surface-card rounded-lg overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="High-end professional table tennis paddle with red and black rubber surfaces, light wood handle. Centered in frame, studio lighting, floating effect with soft contact shadows. Minimalist, crisp, premium toy collector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ2vwvg6Tj3-w98UHlDKuIiGdLPTQh4H3xfwfGC5VxFsZA7N-ftPe5-CyypDkXl4gXcnVE84LYzuMx__jqqjqQEq2AlB55iUDZwvVe5RjzyozmuWoFtrEZMBbEhsbpuCQtT3p3VfbapC8B-5HH8GGoMgMt8dFm8Bkog4MgGcBXRsG7bODoWfqpS9dcnpE-wOCip7uwVUTGDYNcYBRadIxN9Dc7lbK2ooYVSAejSNJTSbWjHxvAg0U-TBe_gYI-hHOoZHOV2ramPqI">
+</div>
+<div class="pt-6">
+<h3 class="font-headline-md text-lg mb-1">Elite Spin Paddle</h3>
+<p class="font-body-md font-bold text-primary">PKR 5,100</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Swimming -->
+<section class="scroll-reveal active">
+<div class="relative mb-16">
+<span class="absolute -top-16 -left-4 font-display-lg faded-text text-[120px] md:text-[200px] leading-none uppercase">DIVE</span>
+<div class="relative z-10 flex items-center space-x-4 mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">pool</span>
+<h data-subcategory-slug="swimming"2 class="font-headline-lg text-on-surface">Swimming</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant mb-6">Made for Every Splash</p>
+<div class="w-16 h-[2px] bg-primary"></div>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory space-x-gutter pb-8 carousel-container relative">
+<div class="flex-none w-[280px] md:w-[320px] snap-start">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 product-card p-4">
+<div class="aspect-[4/3] bg-surface-card rounded-lg overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="Futuristic mirrored swimming goggles with a sleek ergonomic strap. The lenses reflect a soft blue light. High-key studio photography, minimalist white background, focus on clarity and high-end materials. Premium lifestyle vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9rzLXG5A7lkAmG6sKI43vpMdYwokHJSqNhBRSlRwRvD9xgBYC8k2r0rOTU2sKU0ll_kO6txKOM4Kw8fynUgEfUcRETobZaY2kwDGxQHpI6uwTKMkMpHavtRbdBNL_gZ5d-nC0JzA_SZrdZoWboQdnA2NACSEas6AwCpKVMR6bVWP46KiW-PbtLGTo-LqdoZ2Gx2MctxORNuUTCkomQ1eNXp3Nfo8X6wl2ZdS0va8AVEZ41uNgTmu3sF5ICxbVHt5PB9dyedTr9M8">
+</div>
+<div class="pt-6">
+<h3 class="font-headline-md text-lg mb-1">Hydro View Goggles</h3>
+<p class="font-body-md font-bold text-primary">PKR 3,500</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BOTTOM CTA -->
+<section class="py-20 text-center scroll-reveal active">
+<h2 class="font-display-lg text-on-surface mb-8">Ready to Play?</h2>
+<button class="bg-primary text-white px-12 py-5 rounded-xl font-label-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                Explore All Sports
+            </button>
+</section>
+</main>
+<script>
+        // Scroll Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Horizontal Carousel Interaction (Arrows logic can be added here)
+        // For this mobile-first swipeable version, we use native snapping.
+
+        // Call bindCardEvents() so wishlist heart clicks on static product cards work.
+        if (window.DiscoveryProductCard && typeof window.DiscoveryProductCard.bindCardEvents === 'function') {
+            window.DiscoveryProductCard.bindCardEvents();
+        }
+    </script>
+
+
+
+
+
+
+
+
+<script src="../js/category-subcategories.js" defer></script>
+<script src="../js/product-card.js" defer></script>
+<script src="../js/category-products.js" defer></script>
+<script src="../js/wishlist-utils.js" defer></script>
+<script src="../js/site-config.js"></script>
+<script src="../js/trust-strip.js" defer></script>
+<script src="../js/site-shell.js" defer></script>
+</body></html>

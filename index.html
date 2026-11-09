@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DISCOVERY — Explore. Build. Play.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+try {
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "primary-fixed-dim": "#d0bcff",
+                    "on-background": "#1c1b1b",
+                    "text-secondary": "#757575",
+                    "inverse-surface": "#313030",
+                    "secondary": "#9d4300",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary-fixed": "#23005c",
+                    "on-tertiary-fixed": "#2c1700",
+                    "surface-container-high": "#eae7e7",
+                    "surface-container-low": "#f6f3f2",
+                    "on-surface": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#6d3bd7",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface-variant": "#494454",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline": "#7b7486",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed": "#e9ddff",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "surface-container": "#f0eded",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "surface-card": "#F2F2F2",
+                    "on-secondary-container": "#5c2400",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#341100",
+                    "background": "#fcf9f8",
+                    "tertiary": "#855000",
+                    "primary-container": "#8455ef",
+                    "tertiary-fixed": "#ffdcbb",
+                    "secondary-fixed": "#ffdbca",
+                    "secondary-fixed-dim": "#ffb690",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fd761a",
+                    "tertiary-container": "#a76500",
+                    "inverse-primary": "#d0bcff",
+                    "surface-container-highest": "#e5e2e1",
+                    "bg-primary": "#FFFFFF",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#5516be",
+                    "bg-secondary": "#F9F8F6",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#6b38d4",
+                    "surface": "#fcf9f8",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#cbc3d7",
+                    "on-secondary-fixed-variant": "#783200",
+                    "error": "#ba1a1a"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+                "spacing": {
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "max-width": "1440px",
+                    "margin-mobile": "16px"
+                },
+                "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+                },
+                "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                },
+                "keyframes": {
+                    "marquee": {
+                        "0%": { "transform": "translateX(0%)" },
+                        "100%": { "transform": "translateX(-50%)" }
+                    }
+                },
+                "animation": {
+                    "marquee": "marquee 30s linear infinite"
+                }
+            },
+        },
+    }
+} catch (_e) {}
+</script>
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #fcf9f8; color: #1c1b1b; }
+    .pause-on-hover:hover .animate-marquee { animation-play-state: paused; }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-on-scroll { opacity: 0; }
+    .reveal-on-scroll.active { animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(1deg); }
+    }
+    @keyframes drift {
+        0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+        50% { transform: translate(15px, -10px); opacity: 0.6; }
+    }
+    @keyframes purpleGlow {
+        0%, 100% { filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.2)); }
+        50% { filter: drop-shadow(0 0 35px rgba(139, 92, 246, 0.5)); }
+    }
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-drift { animation: drift 12s ease-in-out infinite; }
+    .animate-glow { animation: purpleGlow 4s ease-in-out infinite; }
+    .animate-marquee {
+        animation: marquee 30s linear infinite;
+        display: flex;
+        width: fit-content;
+    }
+    .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(229, 229, 229, 0.5); }
+    .cubic-bezier-transition { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    .perspective-lg { perspective: 2000px; }
+
+    /* Mobile horizontal scroll snapping */
+    @media (max-width: 768px) {
+        .mobile-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            gap: 16px;
+            padding-bottom: 24px;
+            scrollbar-width: none;
+        }
+        .mobile-carousel::-webkit-scrollbar { display: none; }
+        .mobile-carousel > div {
+            scroll-snap-align: center;
+            min-width: 85%;
+        }
+    }
+
+    .glass-nav { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease; }
+    .glass-nav.header-hide { transform: translateY(-110%); }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Interactive Micro-interaction: Mouse following glow effect on cards */
+    .group:hover::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(107, 56, 212, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+    }
+</style>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<link href="css/micro-interactions.css" rel="stylesheet">
+<link href="css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary/30 overflow-x-hidden">
+
+<!-- Announcement Bar -->
+<div class="w-full bg-black text-white py-2 overflow-hidden relative z-[60] pause-on-hover">
+<div class="flex whitespace-nowrap animate-marquee w-max will-change-transform">
+<div class="flex items-center space-x-12 px-6">
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• 🚚 Free Shipping on Orders Above Rs. 5,000</span>
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• 🎁 Free Mystery Gift on Orders Above Rs. 6,000</span>
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• ⚡ Limited Stock Available</span>
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• 🔄 Easy 3-Day Returns</span>
+</div>
+<div class="flex items-center space-x-12 px-6">
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• 🚚 Free Shipping on Orders Above Rs. 5,000</span>
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• 🎁 Free Mystery Gift on Orders Above Rs. 6,000</span>
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• ⚡ Limited Stock Available</span>
+<span class="font-label-md text-label-sm uppercase tracking-widest flex items-center gap-2">• 🔄 Easy 3-Day Returns</span>
+</div>
+</div>
+</div>
+
+<!-- TopNavBar -->
+<header class="fixed w-full z-50 glass-nav bg-white/80 dark:bg-black/80 shadow-sm border-b border-outline-variant/10 top-[36px]">
+<nav class="flex justify-between items-center max-w-max-width mx-auto px-margin-desktop h-20">
+<!-- Brand Logo -->
+<a href="/index.html" class="discovery-logo"><img id="discovery-logo-base" class="logo-base" src="/logo-header/discovery-logo.png" alt="Discovery"></a>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center space-x-gutter h-full">
+<a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors duration-300" href="new-arrivals.html">New Arrivals</a>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors duration-300" href="categories/build-it.html">Build It</a>
+<!-- Explore with Mega Menu -->
+<div class="group h-full flex items-center">
+<button class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors duration-300 flex items-center gap-1">
+                    Explore
+                    <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:rotate-180">expand_more</span>
+</button>
+<!-- Grid Menu Dropdown -->
+<div class="absolute left-0 top-[80px] w-full bg-white/95 backdrop-blur-xl border-b border-outline-variant/20 shadow-2xl z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+    <div class="max-w-max-width mx-auto grid grid-cols-5 gap-y-10 gap-x-8 py-12 px-margin-desktop" id="explore-grid">
+        <!-- Populated by JS from Supabase -->
+    </div>
+</div>
+</div><a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors duration-300" href="categories/collectors-vault.html">Collector's Vault</a>
+
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center space-x-6">
+<a href="wishlist.html" class="hover:opacity-80 transition-all active:scale-95 group relative">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary">favorite</span>
+<span class="wishlist-header-badge absolute -top-1 -right-1 w-4 h-4 bg-primary text-on-primary text-[10px] flex items-center justify-center rounded-full">0</span>
+</a>
+<a href="search.html" class="hover:opacity-80 transition-all active:scale-95 group relative">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary">search</span>
+</a>
+<a href="cart.html" id="cart-icon" data-open-cart aria-label="Open cart" class="hover:opacity-80 transition-all active:scale-95 group relative">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-on-primary text-[10px] flex items-center justify-center rounded-full" id="cart-count">0</span>
+</a>
+</div>
+</nav>
+</header>
+
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center overflow-hidden bg-surface pt-[116px]">
+<div class="relative w-full max-w-max-width mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Content Area (Left) -->
+<div class="lg:col-span-6 z-10 space-y-unit*6">
+<div class="animate-fade-in-up space-y-4">
+<h1 class="font-display-lg text-display-lg leading-[1.1] tracking-tighter text-on-surface">
+                    Explore.<br/>Build.<br/><span class="text-primary">Play.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    Curated wonder for the discerning collector. Discover precision-engineered masterpieces that elevate your shelf and unbox the infinite.
+                </p>
+</div>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap gap-4 pt-6 animate-fade-in-up delay-100">
+<a href="new-arrivals.html" class="px-8 py-4 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:bg-primary-container transition-all duration-300 shadow-lg hover:shadow-primary/25 active:scale-95 inline-block">
+                    Shop Now
+                </a>
+<a href="#categories" class="px-8 py-4 border-2 border-primary text-primary font-label-md text-label-md rounded-xl hover:bg-primary/5 transition-all duration-300 active:scale-95 inline-block">
+                    Explore Collections
+                </a>
+</div>
+<!-- Trust Indicators -->
+<div class="flex flex-wrap gap-8 pt-12 animate-fade-in-up delay-200">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary scale-110">local_shipping</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Only RWP/ISL Delivery</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary scale-110">payments</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Cash on Delivery</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary scale-110">verified</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Premium Quality</span>
+</div>
+</div>
+</div>
+<!-- Product Area (Right) -->
+<div class="lg:col-span-6 relative flex justify-center items-center h-[600px] lg:h-[800px]">
+<!-- First/Main image: RC Car -->
+<div class="relative w-[80%] aspect-[4/5] bg-surface-card rounded-2xl overflow-hidden shadow-2xl z-20 group hero-card animate-float-main">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-[800ms]"></div>
+<img alt="High-performance RC Car scaling rugged terrain" class="w-full h-full object-cover transform scale-100 transition-transform duration-[800ms] group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD63J-OO0EtIN7JK3t1AR5KCQ5sEcvdGa2X5OSpRNSO_Tep8MkBlKs1uYanN9Je2eQxpbLyPre_zmijt_PJxMP8KiXIwThmbQOmaQj0IiUAGU4rEiXzR7vQ5piJBqnau09keM2I-9dcTEaBLCxzYxYbCJXmIWbAGfsH6sLCLTsMYE5GR2fovxo3J8U4WhXUT7yq_bBs0KleCYlPMkBgHBYN2lFuAdPsHVxYmrazf7KPTxmMpjeF4GGhggAGu4ZtpHoxxVKe9wdQqS4"/>
+</div>
+<!-- Second image: LEGO Castle -->
+<div class="absolute -left-10 top-1/4 w-48 aspect-[3/4] bg-white rounded-xl shadow-xl z-30 border border-outline-variant/30 hidden lg:block overflow-hidden hero-card animate-float-accent-1">
+<img alt="Intricate LEGO Castle at sunset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO6hv4TUp26DpjSKPuguJKfqW5vT9_6LMpWoaUC8bGEDD05xpAXPomc7Kl7xCis-pZ7khqLCaVfGBKp0lhozVpCxsEf6AYfkTyUspeaL1T7PpHjF_GhJVnZ_net25GAsVQf61tkVPOm7yfZgRcGnJs55U_-esQuhqmkSIT6YuQMF-irOeik-o9Xs4zTFWRRQKABo0YLk8nWsC5V9hPrmvMlFT5aas_zeLZX2W8aD40l08y-awcOnyclpaNcdqpMTTtVbnQdANHw1c"/>
+</div>
+<!-- Third image: Toy Collection -->
+<div class="absolute -right-4 bottom-1/4 w-56 aspect-[1/1] bg-white rounded-xl shadow-xl z-10 border border-outline-variant/30 hidden lg:block overflow-hidden hero-card animate-float-accent-2">
+<img alt="Premium designer toy collection display" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlpsImeftt6aznTYJr7JNXqEgj6hJb_R89R78XeCeV7V3innTtZAFA94UZHbTBJnGPjbOusre89rERGAcR3Afso7p2SGe_M1fBLwr7OMXXikDsmvzbeBQCzHfuVA1mkn_RYO7t-WvmDneBxF4DzyN28LFARd3XconHTF9BfIqciG6B03JGahJRM6gMl0BJw36QaO0mWPdZQQI7hg9SOrLC_4xNTuuyQRMbQI-zKUjP4WKMHx61AdpApNk1xIeaMcagBrxTxwYB35Y"/>
+</div>
+<!-- Depth Orbs -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full blur-[100px] -z-10"></div>
+</div>
+</div>
+<!-- Scroll Cue -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in-up delay-300">
+<span class="font-label-md text-label-md text-on-surface-variant tracking-widest uppercase opacity-60">Scroll to Discover</span>
+<div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+<span class="material-symbols-outlined text-primary animate-[scrollBounce_2s_ease_infinite]">expand_more</span>
+</div>
+</section>
+
+<!-- Featured Categories Section -->
+<section id="categories" class="py-20 md:py-32 bg-white overflow-hidden">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Section Header -->
+<div class="mb-16 md:mb-24 reveal-on-scroll active">
+<h2 class="font-headline-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6">
+                Enter New Worlds
+            </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Discover masterfully curated collections designed for the modern explorer.
+            </p>
+</div>
+<!-- Categories Grid -->
+<div class="mobile-carousel md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter" id="categoryGrid">
+<!-- 1. Build It -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A macro studio photograph of sleek, minimalist architectural blocks and brushed metal components arranged in a precise geometric composition." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvEzgLKdBdY9L6_kr9wCDKNS6I6gx-HDSet0aIQe0rQR4nUMVED4Rhl7DYUexDRYrdMzHB4w2_BjyKX0PDbAtxFvAOQDqohEG_luxpwatQOKpRfewsBDBtGTC6OHomY_vIIQHAVZ6bfnZmak-KUqRv9YxqUY0Z4GurKcn8YJd80nLw4f-qLT02uYlBHoA1zBfszEqYOMUzpvB0ltx7oKj6FW-HlL44xiCr0TQF7n0Z1BGqg61uepBAcUE5RaDXhHxdYqhKlX8t0ME');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Build It</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Creative building, engineering and STEM fun.</p>
+<a href="categories/build-it.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 2. Cars -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 lg:row-span-1 active" style="animation-delay: 0.1s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-start justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A high-performance model car's aerodynamic silhouette captured in a high-key studio environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRkf62PMj8FqFc6IhVUg0uirHcsIKiCjVVpSlVdI5_EhZeHcJDQFFMCrDwaHR4WbBiLXN29AfMF5B03Q0eGgDe98E43exXx71N2LHvHRow4kR80Yy59AnhMxXWpPc25ZWy87WDvA9iBAb7yc1DS7KtqszeLlAIoScrV-WteXzE4piuOP0ZKNMI_g80NiUZPzsjcRzNPQLhTtkwGaX5yH2lR8gU0l8t4vD_z1_U0pG8gOIR2KZuskHjn90J7OzCz6NzHIVKZF42PS0');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cars</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">RC cars, model cars and racing adventures.</p>
+<a href="categories/cars.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 3. Drones -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.15s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A futuristic, minimalist drone design with sleek white carbon-fiber casing and glowing purple LED indicators." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBB7dkvimbrHtF-kXmsoFfc5NFNYr9INuxPo15Gp0kNs14rwooXiUMp-aO0o6PrvDhj8QyRgxU8VK_m2h6e22IVjoxQ0walUESneV82t8t8R242hV0SVXnC25Ictzd1FS_rqvJpLawX_CNYuX7i-aQc51ZqLM-SQ7lkoxzklbqjUlelctHicsSfeMlqk3b5eJoN1XUZm8bJ6ZiUl546Y8uWl5LLbmRSsfKNDjGSg46r-Z3-yPr-ar7hHZGaoaxWEbOy_HOwkO11wrs');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Drones</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Fly higher with premium flying toys.</p>
+<a href="categories/drones.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 3. Sports -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.2s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Abstract sports equipment featuring high-tech textures like perforated leather and carbon fiber." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwvtr_IeoFMQbb-1YgbVzR6QIEduHZm4_kz-5sVfWev-vlKeYAh_OGm3gQLP-KR36_wc4VmVauFRLKYoKFbKCNjimujKnOk_sdEaFzu7lXmNltHT1suVeGc8zbN0_FGIS4YKkAZg51sUMOzcXoPIH4RSHnkviQLXq2EpaXNDu1Og2zMM-hQxob9Q-KfV_RZyUcGNlTrN9tX-eZhybDXBCTwyBO5hb6K44FZBhZN3v7GbTNLb87OSTiImQ9HHlokRjwcBjnDGlUyu4');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Sports</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Everything for active play and team sports.</p>
+<a href="categories/sports.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 4. Game Night -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.3s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-end justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Premium board game components including heavy-weight frosted glass pawns and tactile matte-finish cards." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAGeNRqsGncNaJ9DoDIJVGB6wozpw_TclDmQsn1Lk-PEOdf8S2H-cmghtffOvaHby4lheGrDszdKAnu6YG6LgvGuVHQ26Hd_azlgA6wCMv417__pbzrV36r70CYtq9gPKfnII72COrWkMb0kGEOza5txXDctU-dUcps0mBGLIuPilyxsXI2fo_DNC7I2AQuaGRT6XSn6r0g9Y_yS95_WRhlcoyz63B9uObylTGIF4W47-xM2b2dSzbvf3gjrwR_Fa5u8Yk4e7-ACXQ');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Game Night</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Board games and brain-teasing fun.</p>
+<a href="categories/game-night.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 5. Pretend Play -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.4s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Stylized wooden and eco-friendly miniature environments with soft rounded edges." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhg2JX8ag2N7dwgI54mXKpnBjNw-WwebaONqwhsn6eP6-67hcVUQSNXWXAnkS3LaFBjBVl8M1FQssaRLW3tHl0867P6E42EQKBHGTwGmnbuctggegpL_x8hU_M5fGoQGZBL-OXlMUBefLQCbc3rzclRLBQxh7m_fXLZq9mTJ5uj3n9UotLJ9oF4ZtARDj3L6LASPV1wlbddDiB0IZGMa0MWYNCpzwoSGU_yIvTBBrlto66SvpF1FT32J8Xt454rZa8bQ369MVj8PE');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Pretend Play</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Imagination comes to life.</p>
+<a href="categories/pretend-play.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 6. Action & Outdoor -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.5s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Sleek, rugged outdoor gear silhouette against a bright, sun-drenched minimalist backdrop." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCODhYrxsW-QMkOEKF8f6iWgkIP28TuT6oPzGv0bTycdSx2PSFMXFq8iuf5lf9N3L1yo1WhYfQ4gFhC7HcwrwOTSdWNRcXjE8qMGr6720Pc-a6H8QNOix3LLjMC8S_hEfiWkzxrJHbQlpdNWhSk8LsSZlka7lRZrEBfhGHsPXNv3zqP7rr8YWG9XgqIps_jM2AT5TEIqGyZBUEK9QIueOgaPp86xdIw1E_Phe0w2rHT3mTh9FXSBpaTyEwJlEoVAOP-AXnxquAYjUg');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Action &amp; Outdoor</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Exciting outdoor adventures and action toys.</p>
+<a href="categories/action-outdoor.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 7. Creative Corner -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.6s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Artistic arrangement of vibrant, high-pigment art supplies and premium craft materials." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCj0Qzt-kwHjzcYp3A9MQ5vNFDEJsm6r5LDDEFCBLTmjBgjU62e8poZrfcxfRnelW3VuJb1utfUMwGgEap-gyRAahcJTXQU8coTzK46LNdJjMAFUYG8XUr0zxm22L9FsDzMfXmV78CWM9ZU5YC1VKcnkgeiILyz3TJYv9amG2qPOPrELVEea-xUa_7BwnqU_gsQOQEWvFR_bjRZOkjBRx7QF6KoDdXj7Ia_CFYah0jIkErZiyBOC89AyLyKRK8rjPK8lGg2_bpgf28');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Creative Corner</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Art, crafts and endless creativity.</p>
+<a href="categories/creative-corner.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 8. Collector's Vault -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.8s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="An exclusive display of limited-edition collectibles under soft spotlighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBiQlo4_KvNSiiZHZXJXO3X0-PQQ_16XcJTIvQYoqMrBa0mid_OVY5Y6aU-EWmlrJreSd9CXo62VGXeXsaEcx7FyTSxE__Qbe9tGcR_9wa_N_qEBfQplx2cRcKE74W2_D8q6zTX_wfg-dmepZdwzy4e-o8sb0EpfOrkNoj3H3BHjU6USY3Dvp8rem4zlo3de0RrulaY4MWTRUAqkThNlG_yFO7_PfOrqu7yY6HfqdLf6gWv5yAUs1nHjvYg6znicIXW0WE6ihlgWfw');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Collector's Vault</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Exclusive collectibles for passionate fans.</p>
+<a href="categories/collectors-vault.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 9. Schools & Everyday -->
+<div class="reveal-on-scroll group bg-surface-container-lowest rounded-lg overflow-hidden border border-surface-variant transition-all duration-500 hover:shadow-xl hover:-translate-y-2 active" style="animation-delay: 0.9s;">
+<div class="aspect-square bg-surface-container overflow-hidden flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Modern, high-quality school essentials like ergonomic backpacks and minimalist stationery." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDeFqeqS2igsYEm3X4WJPqaMZXPXdUaAAux1s289v-Lhk3JpPdus1g6FHZunmVlBHifdPxOhkWVSeeEyfOgnq67z_1eIUhhzMiz8iq9Om4dT5ASrpf-GrAeIl6CSPKISwxHO81mKReyL8MgpyjWmap7lFYvwRiS0jLzN2S4Mx336qNlnhBbU9_Fyzj5Y7Pjg3uQYtVQ9H4h2K-RdK81KnOCgSwsffTO5loBoSzbTCke0Ju0jJQuUrv13Znqxx1aeOCUD8IPne9ldjE');">
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Schools &amp; Everyday</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Daily essentials made exciting.</p>
+<a href="categories/schools-everyday.html" class="flex items-center gap-2 text-primary font-label-md transition-all group-hover:gap-4">
+                    Explore <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Mystery Gift Promo Section -->
+<section class="min-h-screen relative overflow-hidden bg-surface">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<div class="w-full h-full bg-gradient-to-l from-primary/20 to-transparent"></div>
+</div>
+<section class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-20 flex flex-col items-center text-center">
+<!-- Hero Header -->
+<div class="z-10 mb-16 space-y-6">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md tracking-widest uppercase">
+        Limited Edition
+    </span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tighter leading-tight">
+        Unlock the <span class="text-primary italic">Unexpected</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Every order above <span class="font-bold text-on-surface">PKR 6,000</span> receives one FREE Mystery Box. A curated selection of high-end collectibles delivered to your door.
+    </p>
+</div>
+<!-- Central Visual Anchor -->
+<div class="relative w-full max-w-3xl flex justify-center items-center py-20">
+<!-- Glowing background behind the box -->
+<div class="absolute inset-0 flex items-center justify-center opacity-30">
+<div class="w-96 h-96 bg-primary blur-[120px] rounded-full"></div>
+</div>
+<div class="relative z-10 animate-float animate-glow perspective-lg">
+<div class="w-64 h-64 md:w-80 md:h-80 relative">
+<img class="w-full h-full object-contain drop-shadow-2xl" data-alt="A premium, minimalist black matte mystery box with a sleek metallic purple ribbon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxanY3ToQascFTLuiAFrmdL7YTdan-Uut8AYX0mpvafeAtUhT-W7w9Q2IhLaxRkVLEZK8mgn5M2Nrn_rEc1frSKUeowHsSTrzVBChWBeEGuJ2rFGX2TmmwTE_asfIcuZono5ElrljICXzP7Ue1O_NFkQABE98aeHdL0spTAdaZ_DyY0N2vFWn5uMHWBF-uoVs6ysFb_zyy9xto7qno7ffhqYCwn-aBA1W4ij0CL40lAWx38GkmJFCcvYD8ey21LJqo6NrHHJRHd3A">
+</div>
+</div>
+<!-- Drifting Background Silhouettes -->
+<div class="absolute top-10 left-[10%] animate-drift opacity-40">
+<span class="material-symbols-outlined text-8xl text-outline-variant" style="font-variation-settings: 'wght' 100;">sports_basketball</span>
+</div>
+<div class="absolute bottom-10 right-[15%] animate-drift opacity-30 delay-1000">
+<span class="material-symbols-outlined text-9xl text-outline-variant" style="font-variation-settings: 'wght' 100;">toys</span>
+</div>
+</div>
+<!-- CTA Cluster -->
+<div class="flex flex-col md:flex-row gap-6 mt-12 z-20">
+<a href="categories/collectors-vault.html" class="cubic-bezier-transition px-10 py-5 bg-primary text-on-primary rounded-xl font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container hover:scale-105 shadow-xl shadow-primary/20">
+            Explore Mystery Boxes
+        </a>
+<a href="new-arrivals.html" class="cubic-bezier-transition px-10 py-5 border-2 border-primary text-primary rounded-xl font-label-md text-label-md uppercase tracking-widest hover:bg-primary/5">
+            Learn More
+        </a>
+</div>
+</section>
+
+<!-- Promo Banner -->
+<section class="w-full bg-on-surface py-12 overflow-hidden">
+<div class="flex whitespace-nowrap animate-marquee">
+<div class="flex items-center gap-12 text-surface-container-lowest font-headline-lg text-headline-lg uppercase tracking-tighter shrink-0 px-6">
+<span>Spend PKR 6,000 ↓ Receive 1 FREE Mystery Box</span>
+<span class="text-primary">✦</span>
+<span>Spend PKR 6,000 ↓ Receive 1 FREE Mystery Box</span>
+<span class="text-primary">✦</span>
+<span>Spend PKR 6,000 ↓ Receive 1 FREE Mystery Box</span>
+<span class="text-primary">✦</span>
+<span>Spend PKR 6,000 ↓ Receive 1 FREE Mystery Box</span>
+<span class="text-primary">✦</span>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/30 pt-24 pb-12">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-24">
+<!-- Brand & Tagline -->
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md tracking-tighter uppercase">Discovery</h2>
+<p class="text-on-surface-variant font-body-md max-w-xs italic">
+      "Discover more. Play more. Explore more."
+    </p>
+<div class="flex gap-4">
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">brand_family</span></a>
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">video_library</span></a>
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined">chat</span></a>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h3 class="font-label-md text-label-md uppercase tracking-widest mb-8">Quick Links</h3>
+<ul class="space-y-4 text-on-surface-variant font-body-md">
+<li><a class="hover:text-primary transition-colors" href="new-arrivals.html">New Arrivals</a></li>
+<li><a class="hover:text-primary transition-colors" href="categories/build-it.html">Build It</a></li>
+<li><a class="hover:text-primary transition-colors" href="#categories">Explore</a></li>
+<li><a class="hover:text-primary transition-colors" href="categories/collectors-vault.html">Collector's Vault</a></li>
+<li><a class="hover:text-primary transition-colors" href="categories/schools-everyday.html">Schools &amp; Everyday</a></li>
+</ul>
+</div>
+<!-- Customer Support -->
+<div>
+<h3 class="font-label-md text-label-md uppercase tracking-widest mb-8">Customer Support</h3>
+<ul class="space-y-4 text-on-surface-variant font-body-md">
+<li><a class="hover:text-primary transition-colors" href="contact.html">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="faq.html">FAQs</a></li>
+<li><a class="hover:text-primary transition-colors" href="track-order.html">Track Your Order</a></li>
+<li><a class="hover:text-primary transition-colors" href="about.html">About Us</a></li>
+<li class="">Return policy</li>
+</ul>
+</div>
+<!-- Contact Details -->
+<div>
+<h3 class="font-label-md text-label-md uppercase tracking-widest mb-8">Contact Details</h3>
+<ul class="space-y-4 text-on-surface-variant font-body-md">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-body-lg">call</span>
+<span>+92 306 0880880</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-body-lg">mail</span>
+<span class="break-all">discovery085@gmail.com</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-body-lg">location_on</span>
+<span class="opacity-50 italic">Business address coming soon</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-12 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-6 opacity-60 grayscale hover:grayscale-0 transition-all">
+<span class="text-label-md font-label-md uppercase tracking-widest">Payments:</span>
+<span class="material-symbols-outlined" title="Cash on Delivery">payments</span>
+<span class="material-symbols-outlined" title="JazzCash">account_balance_wallet</span>
+<span class="material-symbols-outlined" title="EasyPaisa">send_to_mobile</span>
+<span class="material-symbols-outlined" title="Bank Transfer">account_balance</span>
+</div>
+<p class="text-label-md text-on-surface-variant font-label-md uppercase tracking-widest">
+    © 2024 DISCOVERY. All Rights Reserved.
+  </p>
+</div>
+</div>
+</footer>
+
+<script>
+    // Cursor tracking 3D tilt effect for hero cards
+    document.querySelectorAll('.hero-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -10;
+            const rotateY = ((x - centerX) / centerX) * 10;
+            card.style.transform = `perspective(1000px) scale(1.05) translateY(-20px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            card.style.transition = 'transform 0.1s ease-out';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+            card.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        });
+    });
+
+    // Intersection Observer for reveal animations
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        observer.observe(el);
+    });
+
+    // Staggered delay for grid items
+    document.querySelectorAll('#categoryGrid > div').forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.1}s`;
+    });
+
+    // Card hover interaction for light tracking
+    document.querySelectorAll('.group').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / card.clientWidth) * 100;
+            const y = ((e.clientY - rect.top) / card.clientHeight) * 100;
+            card.style.setProperty('--x', `${x}%`);
+            card.style.setProperty('--y', `${y}%`);
+        });
+    });
+
+    // Header scroll behavior
+    const headerEl = document.querySelector('header.glass-nav');
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > lastScrollY && window.scrollY > 120) {
+            headerEl.classList.add('header-hide');
+        } else {
+            headerEl.classList.remove('header-hide');
+        }
+        lastScrollY = window.scrollY;
+    }, { passive: true });
+
+    // Call bindCardEvents() so wishlist heart clicks on static product cards work.
+    if (window.DiscoveryProductCard && typeof window.DiscoveryProductCard.bindCardEvents === 'function') {
+        window.DiscoveryProductCard.bindCardEvents();
+    }
+</script>
+
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="js/wishlist-utils.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+</body>
+</html>

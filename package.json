@@ -1,0 +1,18 @@
+{
+  "name": "discovery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Discovery site — Phase 1 Supabase foundation. No build step; this file only enables `npm run test:supabase`.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test:supabase": "node --env-file=.env test/supabase-test.mjs",
+    "import:products": "node --env-file=.env scripts/import-products.mjs",
+    "import:products:dry": "node --env-file=.env scripts/import-products.mjs --dry-run",
+    "generate:csv-drafts": "node scripts/generate-csv-drafts.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.111.0"
+  }
+}

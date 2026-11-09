@@ -1,0 +1,35 @@
+/* ============================================================================
+ * DISCOVERY — Header Logo (two-layer image + pupil tracking)
+ * ----------------------------------------------------------------------------
+ * See HEADER-LOGO.md for the full spec.
+ *
+ * Structure:
+ *   <a class="discovery-logo">
+ *     <img id="discovery-logo-base">      (static layer, 900x231)
+ *     <img id="discovery-logo-pupil">     (moving layer, absolutely positioned)
+ *   </a>
+ *
+ * The pupil sits at its natural resting offset (x=371, y=59) inside the base
+ * and moves via transform: translate() from js/header-logo.js.
+ * ==========================================================================*/
+
+.discovery-logo {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.discovery-logo img {
+  display: block;
+}
+
+/* Static layer — scales down proportionally in the header */
+.discovery-logo .logo-base {
+  height: 40px;
+  width: auto;
+}
+
+/* Hidden layer — pupil tracking disabled */
+.discovery-logo .logo-pupil {
+  display: none;
+}

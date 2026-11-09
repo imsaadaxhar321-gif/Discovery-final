@@ -1,0 +1,395 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Order Confirmation | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#151c27",
+                    "tertiary-container": "#757474",
+                    "secondary": "#5f5e5e",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-container-low": "#f0f3ff",
+                    "surface": "#FFFFFF",
+                    "inverse-surface": "#121212",
+                    "primary-container": "#8455ef",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#656464",
+                    "outline": "#7b7486",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "background": "#f9f9ff",
+                    "secondary-container": "#e5e2e1",
+                    "surface-container-high": "#e2e8f8",
+                    "surface-container": "#e7eefe",
+                    "on-surface-variant": "#494454",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#23005c",
+                    "on-error-container": "#93000a",
+                    "accent-purple-light": "#C4B5FD",
+                    "surface-dim": "#F5F2F0",
+                    "inverse-primary": "#d0bcff",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#e4e2e1",
+                    "primary": "#6b38d4",
+                    "surface-bright": "#f9f9ff",
+                    "surface-tint": "#6d3bd7",
+                    "primary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#fffcfb",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#ebf1ff",
+                    "primary-fixed-dim": "#d0bcff",
+                    "surface-container-highest": "#dce2f3",
+                    "tertiary": "#5c5c5b",
+                    "on-tertiary-fixed": "#1b1c1b",
+                    "on-background": "#151c27",
+                    "outline-variant": "#cbc3d7",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#dce2f3",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#474646",
+                    "tertiary-fixed-dim": "#c8c6c5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "component-gap": "32px",
+                    "section-gap": "120px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "utility-badge": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-hero": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .stagger-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.02);
+        }
+        .magnetic-btn:active {
+            transform: scale(0.96);
+        }
+
+        .success-check-animation {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: dash 1s ease-in-out forwards;
+            animation-delay: 0.5s;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .product-card-hover:hover .quick-add {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary selection:text-white">
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- Section 1: Success Hero -->
+<section class="stagger-up flex flex-col items-center text-center mb-section-gap">
+<div class="relative w-24 h-24 mb-8">
+<svg class="w-full h-full text-primary" viewBox="0 0 100 100">
+<circle class="opacity-10" cx="50" cy="50" fill="none" r="48" stroke="currentColor" stroke-width="2"></circle>
+<path class="success-check-animation" d="M30 50L45 65L70 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-xl scale-125 -z-10"></div>
+</div>
+<h1 class="font-display-hero text-display-hero mb-6">Thank You!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Your Order Has Been Placed Successfully. We've received your order and will begin preparing it shortly.
+            </p>
+</section>
+<!-- Section 2 & 3: Order Info & Timeline -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-section-gap">
+<!-- Order Info Panel -->
+<section class="lg:col-span-12 stagger-up delay-1">
+<div class="bg-surface rounded-xl p-8 md:p-12 shadow-sm border border-outline-variant/30">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Order Number</span>
+<span class="font-headline-md text-headline-md">#DS-88219</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Date</span>
+<span class="font-headline-md text-headline-md">October 24, 2024</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Estimated Delivery</span>
+<span class="font-headline-md text-headline-md">Oct 28 - 30, 2024</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Payment Method</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-headline-md text-headline-md">Visa •••• 4242</span>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-12 border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row gap-12">
+<div class="flex-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-4">Shipping Address</span>
+<p class="text-body-lg font-body-lg leading-relaxed text-on-surface">
+                                    Jonathan Reeves<br>
+                                    142 High Street, Flat 4B<br>
+                                    Chelsea, London SW3 4RB<br>
+                                    United Kingdom
+                                </p>
+</div>
+<!-- Premium Timeline -->
+<div class="flex-[2]">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-8">Status Tracker</span>
+<div class="relative flex items-center justify-between w-full">
+<!-- Progress Line Background -->
+<div class="absolute left-0 top-4 w-full h-[2px] bg-surface-container-high -z-0"></div>
+<!-- Active Progress Line -->
+<div class="absolute left-0 top-4 w-1/4 h-[2px] bg-primary -z-0"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-3 relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-4 ring-white">
+<span class="material-symbols-outlined text-[16px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-caps text-[10px] text-primary whitespace-nowrap">Order Confirmed</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-3 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center ring-4 ring-white">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant whitespace-nowrap">Preparing</span>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-3 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center ring-4 ring-white">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant whitespace-nowrap">Shipped</span>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center gap-3 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center ring-4 ring-white">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant whitespace-nowrap">Out for Delivery</span>
+</div>
+<!-- Step 5 -->
+<div class="flex flex-col items-center gap-3 relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center ring-4 ring-white">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant whitespace-nowrap">Delivered</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Section 4: Primary Actions -->
+<section class="stagger-up delay-2 flex flex-col sm:flex-row items-center justify-center gap-6 mb-section-gap">
+<button class="magnetic-btn w-full sm:w-auto px-12 py-5 bg-primary text-on-primary rounded-xl font-headline-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">
+                Track My Order
+            </button>
+<button class="magnetic-btn w-full sm:w-auto px-12 py-5 border-2 border-outline-variant text-on-surface rounded-xl font-headline-md hover:bg-surface-container-low transition-all">
+                Continue Shopping
+            </button>
+</section>
+<!-- Section 5: Next Steps Grid -->
+<section class="stagger-up delay-3 mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="p-6 rounded-xl border border-outline-variant/20 bg-surface text-center hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" style="font-variation-settings: 'FILL' 0;">mail</span>
+<h3 class="font-headline-md text-body-md mb-2">Order Confirmation Email</h3>
+<p class="text-on-surface-variant text-sm">We've sent a detailed receipt to your registered email address.</p>
+</div>
+<div class="p-6 rounded-xl border border-outline-variant/20 bg-surface text-center hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" style="font-variation-settings: 'FILL' 0;">package_2</span>
+<h3 class="font-headline-md text-body-md mb-2">Preparing Your Package</h3>
+<p class="text-on-surface-variant text-sm">Our logistics team is hand-picking and carefully packing your items.</p>
+</div>
+<div class="p-6 rounded-xl border border-outline-variant/20 bg-surface text-center hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" style="font-variation-settings: 'FILL' 0;">notifications_active</span>
+<h3 class="font-headline-md text-body-md mb-2">Delivery Updates</h3>
+<p class="text-on-surface-variant text-sm">You'll receive SMS notifications as your package moves through our network.</p>
+</div>
+<div class="p-6 rounded-xl border border-outline-variant/20 bg-surface text-center hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" style="font-variation-settings: 'FILL' 0;">support_agent</span>
+<h3 class="font-headline-md text-body-md mb-2">Customer Support</h3>
+<p class="text-on-surface-variant text-sm">Need help? Our 24/7 concierge is available for any order inquiries.</p>
+</div>
+</div>
+</section>
+<!-- Section 6: Continue Exploring Carousel -->
+<section class="stagger-up delay-4 relative">
+<div class="absolute -top-16 left-0 w-full text-center pointer-events-none opacity-[0.03] select-none">
+<span class="text-[180px] font-extrabold tracking-widest text-on-surface">DISCOVER</span>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-end mb-12">
+<div>
+<span class="font-label-caps text-label-caps text-primary mb-2 block">RECOMMENDED FOR YOU</span>
+<h2 class="font-headline-lg text-headline-lg">Continue Exploring</h2>
+</div>
+<div class="hidden md:flex gap-4 mt-6 md:mt-0">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter overflow-hidden">
+<!-- Product Card 1 -->
+<div class="group product-card-hover cursor-pointer stagger-up delay-5">
+<div class="relative aspect-[4/5] bg-surface-dim rounded-lg overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A premium collector-grade action figure displayed in a luxury glass case, cinematic lighting emphasizing its intricate details and matte metallic finish. The overall aesthetic is high-end retail with soft shadows and a pristine white and electric purple color palette. The background is a clean, minimalist studio setting with subtle lens flares." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALlzVG4wAC2Fn4XU_5KKM9lzpQpmemhaKv10fz7pE0iFOFimbeRAIwBjAchEaTexVi6vNh7BHLlP3Hh26CIy1wGovoxneikutZYKi6qfWruNKk_9SiMZHKT3BHPaRTE52Ikc90AcLgZEYKGzTedlNUp_-oLKKzI5bFEgrgLyVcncl49ZMI8pOHg4OJNmYVIQ7FRZiRLD9z6oEy8r3xoKQT6-cHmyA_6ApOBsavhTN2v9Lvwkg_6e4jMYFM9lSscQAwZdC49nAfdMQ">
+<div class="quick-add absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300">
+<button class="w-full py-3 bg-glass-bg backdrop-blur-md text-on-surface font-label-caps text-xs border border-white/20 rounded shadow-lg">QUICK ADD</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full text-utility-badge font-utility-badge">THE VAULT</span>
+</div>
+</div>
+<h3 class="font-headline-md text-body-md group-hover:text-primary transition-colors">Sentinels of Earth: Edition V</h3>
+<p class="font-body-md text-on-surface-variant">PKR 45,000</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group product-card-hover cursor-pointer stagger-up delay-5" style="animation-delay: 0.6s;">
+<div class="relative aspect-[4/5] bg-surface-dim rounded-lg overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist architectural designer toy in translucent resin, glowing subtly from within. The lighting is cold and atmospheric, with sharp highlights reflecting off the crystal-like surface. Styled in a luxury editorial fashion for high-energy collectors, utilizing a palette of deep violet and stark whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWwtcBkZU-ueiAd1ZmvCFFtUYKOmhbdVkwE_xHBhLtPVIK_BWd7F1QeC720pmfcDWpuVyUwpvfHj4dzvV1CaCfUmSgg4cR5q3qoRNNgmXHMRFl9vKMem9TQ8ZsZCylGi2Z1KSkcoiXJ-Ld-E7prcI38gp_GlUVFizv_Y6VA6QXZyJHBkFbIzNwAvX5cmkUHdhaY3dJo3RmPEhIbsxQi7juJEyELu0GYSTAsMRbrJbgnhma6WiY8MZYUpEocFvT_5-BRzfrx1RCVzE">
+<div class="quick-add absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300">
+<button class="w-full py-3 bg-glass-bg backdrop-blur-md text-on-surface font-label-caps text-xs border border-white/20 rounded shadow-lg">QUICK ADD</button>
+</div>
+</div>
+<h3 class="font-headline-md text-body-md group-hover:text-primary transition-colors">Translucent Prism Construct</h3>
+<p class="font-body-md text-on-surface-variant">PKR 32,500</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group product-card-hover cursor-pointer stagger-up delay-5" style="animation-delay: 0.7s;">
+<div class="relative aspect-[4/5] bg-surface-dim rounded-lg overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close-up shot of a luxury limited edition vinyl collectible, showcasing vibrant purple gradients and high-gloss textures. The lighting is dramatic and cinematic, creating a sense of exclusivity and prestige. The environment is a professional product photography studio with extreme clarity and rhythmic whitespace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4DAV2mQvpVlWXuxbtjlHtAvJ0XdPXHnX5QBmO8pINlWLYHW-faXMXp4Ca-bSNoIKSz7V3YfQlUrwqfuxj8UTLmPJgSNSbbVuemp-jc6DhaUzG-WOPDOagmDM9MS-VVxZs-y5mQteAqNg3ClJmZMfHbEm1IsKTKAgkvKQFa_cCXH6idFVmlilJHalJKuSNkvwRgLn2vler0Yt9BRCN2JONXDe5hL8P_TkhwJokC3Yf4U9TcMIBb452a56Xwm791bEBAVFt1V3YY5Y">
+<div class="quick-add absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300">
+<button class="w-full py-3 bg-glass-bg backdrop-blur-md text-on-surface font-label-caps text-xs border border-white/20 rounded shadow-lg">QUICK ADD</button>
+</div>
+</div>
+<h3 class="font-headline-md text-body-md group-hover:text-primary transition-colors">Nebula Voyager Vinyl</h3>
+<p class="font-body-md text-on-surface-variant">PKR 28,000</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group product-card-hover cursor-pointer stagger-up delay-5" style="animation-delay: 0.8s;">
+<div class="relative aspect-[4/5] bg-surface-dim rounded-lg overflow-hidden mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sleek black and purple mechanical keyboard designed for high-performance collectors, featuring glowing RGB underglow and custom artisanal keycaps. The photography is sharp and focused, emphasizing the tactile quality and premium build. The mood is sophisticated and exclusive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpFSOWjvaJKu0D55NMte5fvfqbXNbwhzrKano4HK7YPFMEar4wNw51jx_cdSPuPFBfxvHhzVcDPt5l0c0L6kZy6AQ0boQ0sCV4GXpOEaonDEDaLT4-r4iQVeApKID3F3xyWjUDYpSD8jsf-NUlF-4KTuHgVooyyrevopxRwrNovawu2zY7947ZTs_O6fTBB4Z9WAHm9VOPpOC1noZnqUl4bzdfyi1M2QJTA08CpXygFWqHKx0puTwzPI3dcn_FkJh5reg4nBW_p3c">
+<div class="quick-add absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-300">
+<button class="w-full py-3 bg-glass-bg backdrop-blur-md text-on-surface font-label-caps text-xs border border-white/20 rounded shadow-lg">QUICK ADD</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary text-white px-3 py-1 rounded-full text-utility-badge font-utility-badge">LIMITED</span>
+</div>
+</div>
+<h3 class="font-headline-md text-body-md group-hover:text-primary transition-colors">Discovery Custom Mech V1</h3>
+<p class="font-body-md text-on-surface-variant">PKR 85,000</p>
+</div>
+</div>
+</section>
+<!-- Footer Note -->
+<footer class="mt-section-gap pt-12 border-t border-outline-variant/30 text-center text-on-surface-variant opacity-50 text-sm">
+            © 2024 DISCOVERY. COLLECTOR GRADE RETAIL. ALL RIGHTS RESERVED.
+        </footer>
+</main>
+<script>
+        // Magnetic button micro-interaction
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.02)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0px, 0px) scale(1)`;
+            });
+        });
+
+        // Simple smooth scroll reveal observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stagger-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+</body></html>

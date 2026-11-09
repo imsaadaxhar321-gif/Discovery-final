@@ -1,0 +1,436 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Creative Corner | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#494454",
+                        "surface-dim": "#dcd9d9",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#855000",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-secondary": "#ffffff",
+                        "bg-primary": "#FFFFFF",
+                        "inverse-primary": "#d0bcff",
+                        "surface-card": "#F2F2F2",
+                        "on-secondary-fixed": "#341100",
+                        "bg-secondary": "#F9F8F6",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-container": "#fd761a",
+                        "primary": "#6b38d4",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "primary-fixed": "#e9ddff",
+                        "on-background": "#1c1b1b",
+                        "on-primary-fixed": "#23005c",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-container": "#5c2400",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#a76500",
+                        "outline": "#7b7486",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "on-tertiary-fixed": "#2c1700",
+                        "surface": "#fcf9f8",
+                        "secondary": "#9d4300",
+                        "on-secondary-fixed-variant": "#783200",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container-high": "#eae7e7",
+                        "primary-fixed-dim": "#d0bcff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdcbb",
+                        "secondary-fixed-dim": "#ffb690",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#ffdbca",
+                        "primary-container": "#8455ef",
+                        "text-secondary": "#757575",
+                        "on-primary-container": "#fffbff",
+                        "inverse-surface": "#313030",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#cbc3d7",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#6d3bd7",
+                        "surface-container": "#f0eded"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .divider-grow { width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); transition-delay: 0.3s; }
+        .divider-grow.active { width: 100%; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .product-card:hover .quick-add { transform: translateY(0); opacity: 1; }
+        .product-card .quick-add { transform: translateY(10px); opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fade-edge { mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+    </style>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<link href="/css/micro-interactions.css" rel="stylesheet">
+<link href="/css/buttons.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden" data-category="creative-corner">
+<!-- Hero Banner -->
+<section class="relative w-full h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU8_hz5GhJCG-d-jY3O9uv_8S6HVjq6WGQYF8dQbJ4dEGVT1jy_xVEfBRXfTJHb_qBaDGXAUKAkwVGJrwQNRlI0J16lkgtDLNc6UtPcEsx0Ue2gVtsQDAiRWlhIp9IiJGKy72rQxz02IkVZEqRxUIFP6ud2jsCSUt6ocEdHhecsGoMXAmvHdOOU7f24LpDJWliJGdfYEH6-Gw4Z8mBz2gHs2hTcHLxRmTYcw7l1rSK_kEW_6T82mRNlXz2mtKS1ma0Ip9Lh87i0R4" alt="Art supplies on studio work" class="w-full h-full object-cover">
+<div class="absolute inset-0 bg-gradient-to-r from-background/80 via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop w-full">
+<div class="max-w-2xl reveal active">
+<span class="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-4 block">Editorial Collection</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-on-surface leading-none">Creative Corner</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">Everything you need to create, draw, paint and imagine. Curated tools for the modern visionary.</p>
+<button class="px-10 py-5 bg-primary text-on-primary rounded-xl font-label-md text-label-md uppercase tracking-widest hover:scale-105 transition-transform duration-500 shadow-xl shadow-primary/20">
+                    Explore Creative Corner
+                </button>
+</div>
+</div>
+</section>
+<!-- Content Area -->
+<main class="max-w-max-width mx-auto pb-40">
+<!-- Section 1: Art Supplies -->
+<section class="mt-40 px-margin-mobile md:px-margin-desktop reveal active" id="section-1">
+<div class="relative mb-16">
+<span class="absolute -top-16 left-0 font-display-lg text-[120px] md:text-[200px] text-surface-container-high/40 uppercase pointer-events-none select-none tracking-tighter leading-none z-0">DRAW</span>
+<div class="relative z-10 pt-10">
+<div class="flex items-center gap-4 mb-2">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant font-light" data-icon="brush">brush</span>
+<h data-subcategory-slug="art-supplies"2 class="font-headline-lg text-headline-lg">Art Supplies</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Tools for Every Artist</p>
+<div class="h-[1px] bg-outline-variant/30 mt-8 mb-4 overflow-hidden">
+<div class="h-full bg-primary divider-grow active"></div>
+</div>
+</div>
+</div>
+<!-- Carousel -->
+<div class="relative group">
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-10 fade-edge snap-x" id="carousel-1">
+<!-- Product Card 1 -->
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A set of professional-grade watercolor brushes with dark mahogany handles and golden ferrules, centered on a pristine white background. High-key studio lighting with soft contact shadows. Minimalist and premium aesthetic.">
+</div>
+<!-- Overlays -->
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<div class="absolute bottom-4 inset-x-4 flex space-x-2 hover-action opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="flex-1 bg-on-surface text-white py-2 rounded-lg font-label-sm">Add to Cart</button>
+<button class="p-2 bg-white border border-outline-variant rounded-lg" aria-label="Add to Wishlist"><span class="material-symbols-outlined text-sm text-on-surface">favorite</span></button>
+</div>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Elite Watercolor Set</h3>
+<p class="font-label-md text-primary">PKR 12,500</p>
+</div>
+<!-- Product Card 2 -->
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.1s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A minimalist linen-bound charcoal sketchbook resting on a clean white surface. Soft studio lighting emphasizing the texture of the grey cover. Professional creative equipment aesthetic.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Archival Sketchpad</h3>
+<p class="font-label-md text-primary">PKR 4,200</p>
+</div>
+<!-- Product Card 3 -->
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.2s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="Technical drawing pens in a minimalist arrangement. Sleek black bodies with varying tip sizes. Floating in a bright, white studio space with subtle ambient occlusion.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Precision Liners</h3>
+<p class="font-label-md text-primary">PKR 8,900</p>
+</div>
+<!-- Product Card 4 -->
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.3s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="High-quality graphite pencils of different hardness levels displayed in a sleek metal tin. The arrangement is geometrically perfect on a light grey background.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Graphite Master Kit</h3>
+<p class="font-label-md text-primary">PKR 6,500</p>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex items-center justify-between mt-6">
+<div class="w-full h-[2px] bg-outline-variant/20 rounded-full relative overflow-hidden max-w-xs">
+<div class="absolute left-0 top-0 h-full bg-primary w-1/4 rounded-full" id="progress-1"></div>
+</div>
+<div class="flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-12 h-12 rounded-full border border-outline/30 flex items-center justify-center hover:bg-surface-variant" onclick="scrollCarousel('carousel-1', -1)">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline/30 flex items-center justify-center hover:bg-surface-variant" onclick="scrollCarousel('carousel-1', 1)">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Coloring Kits -->
+<section class="mt-60 px-margin-mobile md:px-margin-desktop reveal active" id="section-2">
+<div class="relative mb-16">
+<span class="absolute -top-16 left-0 font-display-lg text-[120px] md:text-[200px] text-surface-container-high/40 uppercase pointer-events-none select-none tracking-tighter leading-none z-0">COLOR</span>
+<div class="relative z-10 pt-10">
+<div class="flex items-center gap-4 mb-2">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant font-light" data-icon="palette">palette</span>
+<h data-subcategory-slug="coloring-kits"2 class="font-headline-lg text-headline-lg">Coloring Kits</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Bring Every Page to Life</p>
+<div class="h-[1px] bg-outline-variant/30 mt-8 mb-4 overflow-hidden">
+<div class="h-full bg-primary divider-grow active"></div>
+</div>
+</div>
+</div>
+<!-- Carousel -->
+<div class="relative group">
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-10 fade-edge snap-x" id="carousel-2">
+<!-- Product Cards for Coloring -->
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A spectrum of high-end dual-tip markers arranged in a rainbow gradient on a pure white studio surface. Clean, vibrant, and minimalist presentation with soft ambient shadows.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Vivid Dual Markers</h3>
+<p class="font-label-md text-primary">PKR 15,800</p>
+</div>
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.1s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A luxury botanical coloring book for adults with thick, cream-colored pages. Open to a detailed illustration of an exotic flower. Soft, warm lighting consistent with a high-end boutique aesthetic.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Botanical Zen Book</h3>
+<p class="font-label-md text-primary">PKR 3,500</p>
+</div>
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.2s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A set of 72 professional colored pencils in a leather roll-up case. Displayed on a minimalist grey background with high-key lighting. Each pencil is perfectly sharpened.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Spectrum 72 Pencils</h3>
+<p class="font-label-md text-primary">PKR 18,900</p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-6">
+<div class="w-full h-[2px] bg-outline-variant/20 rounded-full relative overflow-hidden max-w-xs">
+<div class="absolute left-0 top-0 h-full bg-primary w-1/3 rounded-full" id="progress-2"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Craft Kits -->
+<section class="mt-60 px-margin-mobile md:px-margin-desktop reveal active" id="section-3">
+<div class="relative mb-16">
+<span class="absolute -top-16 left-0 font-display-lg text-[120px] md:text-[200px] text-surface-container-high/40 uppercase pointer-events-none select-none tracking-tighter leading-none z-0">CREATE</span>
+<div class="relative z-10 pt-10">
+<div class="flex items-center gap-4 mb-2">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant font-light" data-icon="handyman">handyman</span>
+<h data-subcategory-slug="diy-crafts"2 class="font-headline-lg text-headline-lg">Craft Kits</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Hands-On Creativity Begins Here</p>
+<div class="h-[1px] bg-outline-variant/30 mt-8 mb-4 overflow-hidden">
+<div class="h-full bg-primary divider-grow active"></div>
+</div>
+</div>
+</div>
+<!-- Carousel -->
+<div class="relative group">
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-10 fade-edge snap-x" id="carousel-3">
+<!-- Product Cards for Crafts -->
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.3s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A premium DIY pottery kit featuring natural grey clay, professional sculpting tools, and a minimalist instruction manual. Photographed in a clean studio environment with soft neutral tones.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Studio Pottery Kit</h3>
+<p class="font-label-md text-primary">PKR 9,200</p>
+</div>
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A high-end origami paper collection with intricate metallic patterns. Arranged in a fanned-out display on a dark grey surface. Precise, geometrical, and luxurious aesthetic.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Metallic Origami Set</h3>
+<p class="font-label-md text-primary">PKR 4,800</p>
+</div>
+<div class="min-w-[280px] md:min-w-[340px] snap-start product-card" style="transition-delay: 0.1s;">
+<div class="relative aspect-[4/3] bg-surface-card rounded-xl overflow-hidden group/img mb-6">
+<div class="w-full h-full transform transition-transform duration-700 group-hover/img:scale-110" data-alt="A professional screen printing kit for textiles, including a wooden frame, squeegee, and pots of high-pigment ink. Clean studio photography on a white background with sharp details.">
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-hover/img:opacity-100 transition-opacity">
+<button class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+</div>
+
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Textile Print Studio</h3>
+<p class="font-label-md text-primary">PKR 21,000</p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-6">
+<div class="w-full h-[2px] bg-outline-variant/20 rounded-full relative overflow-hidden max-w-xs">
+<div class="absolute left-0 top-0 h-full bg-primary w-1/3 rounded-full" id="progress-3"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const divider = entry.target.querySelector('.divider-grow');
+                    if (divider) divider.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Carousel Scroll Function
+        function scrollCarousel(id, direction) {
+            const el = document.getElementById(id);
+            const scrollAmount = el.offsetWidth * 0.8;
+            el.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Progress Bar Update Logic
+        document.querySelectorAll('[id^="carousel-"]').forEach((carousel, index) => {
+            carousel.addEventListener('scroll', () => {
+                const progressId = `progress-${index + 1}`;
+                const progressBar = document.getElementById(progressId);
+                if (progressBar) {
+                    const scrollPercentage = (carousel.scrollLeft / (carousel.scrollWidth - carousel.clientWidth)) * 100;
+                    progressBar.style.width = Math.max(10, scrollPercentage) + '%';
+                }
+            });
+        });
+
+        // Micro-interaction for smooth card entry staggering
+        document.querySelectorAll('.product-card').forEach((card, index) => {
+            card.style.transitionDelay = `${(index % 4) * 0.1}s`;
+        });
+    </script>
+
+
+<script src="../js/category-subcategories.js" defer></script>
+<script src="../js/product-card.js" defer></script>
+<script src="../js/category-products.js" defer></script>
+<script src="../js/wishlist-utils.js" defer></script>
+<script src="../js/site-config.js"></script>
+<script src="../js/trust-strip.js" defer></script>
+<script src="../js/site-shell.js" defer></script>
+</body></html>

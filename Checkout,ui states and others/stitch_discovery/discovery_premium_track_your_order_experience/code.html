@@ -1,0 +1,354 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Track Your Order | THE VAULT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#8455ef",
+                        "surface-tint": "#6d3bd7",
+                        "surface-dim": "#d3daea",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#FFFFFF",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#656464",
+                        "on-background": "#151c27",
+                        "on-secondary-fixed-variant": "#474646",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2a313d",
+                        "surface-bright": "#f9f9ff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "secondary-container": "#e5e2e1",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#d0bcff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "surface-container-highest": "#dce2f3",
+                        "inverse-primary": "#d0bcff",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary": "#6b38d4",
+                        "on-surface": "#151c27",
+                        "on-error": "#ffffff",
+                        "outline": "#7b7486",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-fixed": "#23005c",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#cbc3d7",
+                        "on-primary-container": "#fffbff",
+                        "surface-container": "#e7eefe",
+                        "tertiary": "#5c5c5b",
+                        "background": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e9ddff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#5f5e5e",
+                        "on-tertiary-container": "#fffcfb",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-container": "#757474",
+                        "on-surface-variant": "#494454",
+                        "accent-purple-light": "#C4B5FD"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "component-gap": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "utility-badge": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-hero": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "utility-badge": ["11px", { "lineHeight": "1.0", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+        .magnetic-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 10px 20px -5px rgba(107, 56, 212, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(211, 218, 234, 0.5);
+        }
+        .tracking-dot-active {
+            box-shadow: 0 0 0 4px rgba(132, 85, 239, 0.2);
+        }
+        .cinematic-fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<!-- HERO SECTION -->
+<section class="max-w-3xl mx-auto text-center cinematic-fade-in" style="animation-delay: 0.1s;">
+<h1 class="font-headline-lg text-headline-lg mb-4 tracking-tight">Track Your Order</h1>
+<p class="font-body-lg text-body-lg text-secondary mb-12">Enter your Order Number and Phone Number to check your order status instantly.</p>
+<form class="glass-card p-8 md:p-10 rounded-xl space-y-6 mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="text-left">
+<label class="font-label-caps text-label-caps mb-2 block text-on-surface-variant">Order Number</label>
+<input class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg py-4 px-5 transition-all outline-none text-body-md" placeholder="e.g. DS-9921" type="text">
+</div>
+<div class="text-left">
+<label class="font-label-caps text-label-caps mb-2 block text-on-surface-variant">Phone Number</label>
+<input class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg py-4 px-5 transition-all outline-none text-body-md" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+</div>
+<button class="magnetic-btn w-full py-5 bg-primary text-on-primary font-headline-md text-headline-md rounded-lg flex items-center justify-center gap-2" type="submit">
+                    Track Order
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+</section>
+<!-- ORDER STATUS CARD -->
+<section class="max-w-5xl mx-auto mb-section-gap cinematic-fade-in" style="animation-delay: 0.3s;">
+<div class="glass-card rounded-xl overflow-hidden shadow-sm">
+<!-- Header Info -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter p-8 border-b border-surface-dim/30">
+<div>
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-1">Order Number</p>
+<p class="font-headline-md text-headline-md">DS-9921</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-1">Order Date</p>
+<p class="font-headline-md text-headline-md">Oct 24, 2024</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-1">Estimated Delivery</p>
+<p class="font-headline-md text-headline-md">Oct 28 - 30</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-1">Payment</p>
+<p class="font-headline-md text-headline-md">Credit Card</p>
+</div>
+</div>
+<!-- Tracking Timeline -->
+<div class="p-8 md:p-12">
+<div class="relative py-12">
+<!-- Connecting Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-surface-dim -translate-y-1/2"></div>
+<div class="absolute top-1/2 left-0 w-[50%] h-[2px] bg-primary -translate-y-1/2 transition-all duration-1000 ease-in-out"></div>
+<!-- Steps -->
+<div class="relative flex justify-between items-center w-full">
+<!-- Confirmed -->
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Confirmed</span>
+</div>
+<!-- Preparing -->
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface">Preparing</span>
+</div>
+<!-- Shipped (Active) -->
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center relative z-10 tracking-dot-active border-4 border-surface shadow-lg scale-110">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+<span class="font-headline-md text-[14px] text-primary">Shipped</span>
+</div>
+<!-- Out for Delivery -->
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-surface-dim text-secondary flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-[20px]">package_2</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary">Out for Delivery</span>
+</div>
+<!-- Delivered -->
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-surface-dim text-secondary flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-[20px]">home_pin</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary">Delivered</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ORDER SUMMARY -->
+<section class="max-w-5xl mx-auto mb-section-gap cinematic-fade-in" style="animation-delay: 0.5s;">
+<div class="flex items-center justify-between mb-8 border-b border-surface-dim/30 pb-4">
+<h2 class="font-headline-md text-headline-md">Order Summary</h2>
+<span class="font-label-caps text-label-caps bg-surface-container-high px-4 py-1.5 rounded-full">3 Items</span>
+</div>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="flex items-center gap-gutter p-4 hover:bg-surface-bright transition-colors rounded-xl">
+<div class="w-24 h-30 flex-shrink-0 bg-surface-container rounded-lg overflow-hidden border border-surface-dim/20">
+<img class="w-full h-full object-cover" data-alt="A premium high-fidelity product shot of a limited edition sleek black mechanical kinetic art piece with polished chrome finishes. The lighting is editorial and dramatic with soft highlights reflecting off the metallic surfaces. The background is a clean, neutral architectural grey, emphasizing the product's exclusive collector's appeal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQnt2yNQ6o5Jj2FzdxiBUuNiVPGcWgzKszhjSTYPf2XwKf6Jw2sr9YpgqcfQImUIazyG7Y1bWpxltv20qz17mYu2nd4_uYCwwA9Xti431FxJJq2jRqZr-Kbo8O9N5BdBgPuhZ30v11GfytU7dLTNGzdMv5Ijx0S86SfH48wDi_d37pv9XstLs-xFdr7-US4v_X-ObRD_apPB1jjvgQFMxy4GWrQxZO8D9UuDDlLbUJtJb0niEcLOkm_w_bFX4cosJsNJru56xYx_Q">
+</div>
+<div class="flex-grow grid grid-cols-1 md:grid-cols-3 items-center gap-4">
+<div class="md:col-span-1">
+<p class="font-headline-md text-body-lg">Kinetic Chrono-Collector Unit</p>
+<p class="text-secondary text-sm">SKU: VAULT-001</p>
+</div>
+<div class="text-left md:text-center">
+<p class="text-secondary font-label-caps text-label-caps mb-1">Quantity</p>
+<p class="font-body-lg">1</p>
+</div>
+<div class="text-left md:text-right">
+<p class="text-secondary font-label-caps text-label-caps mb-1">Price</p>
+<p class="font-headline-md">$2,450.00</p>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-gutter p-4 hover:bg-surface-bright transition-colors rounded-xl">
+<div class="w-24 h-30 flex-shrink-0 bg-surface-container rounded-lg overflow-hidden border border-surface-dim/20">
+<img class="w-full h-full object-cover" data-alt="A luxury leather minimalist accessory set featuring a high-grain Italian leather wallet and matching keychain in deep obsidian black. The pieces are arranged artistically on a textured concrete surface with sharp, modern shadows. The visual aesthetic is sophisticated and masculine, aligning with a high-end editorial gallery style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3oPV5EhnYXiZ2grdrKa4QfUB1-vHZ83Zu0P3EUUvgTjTO_4XOmPTDqBxPu4Z2f1C_TItEbNoDLuY2-_0kxl1r3TN_YFvZPB9flilttoH9ePOwIX4vgmzbAW3jHJZu18m_6Ld8ZxBEqmCzDSL3Mlq33novcTB9bUN8pfEF-3bzebhtnQNCq_0u3S6VhrExdmOq0fruScQgcSFo49hu-jDtDHlNIAJjVeptONGj9ys8jw8pA-rg9UhmI4f1fuE4g3Zv-H3qWuiAuNo">
+</div>
+<div class="flex-grow grid grid-cols-1 md:grid-cols-3 items-center gap-4">
+<div class="md:col-span-1">
+<p class="font-headline-md text-body-lg">Obsidian Leather Series: Essentials</p>
+<p class="text-secondary text-sm">SKU: VAULT-084</p>
+</div>
+<div class="text-left md:text-center">
+<p class="text-secondary font-label-caps text-label-caps mb-1">Quantity</p>
+<p class="font-body-lg">2</p>
+</div>
+<div class="text-left md:text-right">
+<p class="text-secondary font-label-caps text-label-caps mb-1">Price</p>
+<p class="font-headline-md">$890.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Totals -->
+<div class="mt-12 ml-auto max-w-sm space-y-3 p-8 border-t border-surface-dim/30">
+<div class="flex justify-between text-secondary">
+<span>Subtotal</span>
+<span>$3,340.00</span>
+</div>
+<div class="flex justify-between text-secondary">
+<span>Shipping</span>
+<span class="text-primary font-bold">Complimentary</span>
+</div>
+<div class="flex justify-between font-headline-md text-headline-md pt-4 border-t border-surface-dim/10">
+<span>Total</span>
+<span>$3,340.00</span>
+</div>
+</div>
+</section>
+<!-- SUPPORT SECTION -->
+<section class="max-w-5xl mx-auto cinematic-fade-in" style="animation-delay: 0.7s;">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md mb-2">Need Assistance?</h2>
+<p class="text-secondary">Our concierge team is available 24/7 to help you with your order.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- WhatsApp -->
+<a class="magnetic-btn glass-card p-8 rounded-xl flex flex-col items-center text-center group" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[32px]">chat</span>
+</div>
+<h3 class="font-headline-md text-body-lg mb-2">WhatsApp Support</h3>
+<p class="text-secondary text-sm mb-4">Chat instantly with our global specialists.</p>
+<span class="text-primary font-label-caps text-label-caps">Connect Now</span>
+</a>
+<!-- Phone -->
+<a class="magnetic-btn glass-card p-8 rounded-xl flex flex-col items-center text-center group" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[32px]">call</span>
+</div>
+<h3 class="font-headline-md text-body-lg mb-2">Phone Support</h3>
+<p class="text-secondary text-sm mb-4">Speak directly with a concierge associate.</p>
+<span class="text-primary font-label-caps text-label-caps">1-800-VAULT</span>
+</a>
+<!-- Email -->
+<a class="magnetic-btn glass-card p-8 rounded-xl flex flex-col items-center text-center group" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-6 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[32px]">mail</span>
+</div>
+<h3 class="font-headline-md text-body-lg mb-2">Email Support</h3>
+<p class="text-secondary text-sm mb-4">Detailed inquiries for complex requests.</p>
+<span class="text-primary font-label-caps text-label-caps">Send Message</span>
+</a>
+</div>
+</section>
+</main>
+<script>
+        // Micro-interactions for inputs
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').style.color = '#6b38d4';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').style.color = '';
+            });
+        });
+
+        // Magnetic effect logic
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Wishlist | DISCOVERY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#494454",
+                    "surface": "#FFFFFF",
+                    "surface-variant": "#dce2f3",
+                    "on-tertiary-fixed": "#1b1c1b",
+                    "error": "#ba1a1a",
+                    "tertiary": "#5c5c5b",
+                    "surface-dim": "#d3daea",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#e7eefe",
+                    "on-primary-fixed": "#23005c",
+                    "on-secondary-container": "#656464",
+                    "surface-container-low": "#f0f3ff",
+                    "accent-purple-light": "#C4B5FD",
+                    "primary-container": "#8455ef",
+                    "outline-variant": "#cbc3d7",
+                    "surface-bright": "#f9f9ff",
+                    "secondary": "#5f5e5e",
+                    "inverse-surface": "#121212",
+                    "on-tertiary-container": "#fffcfb",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#5516be",
+                    "outline": "#7b7486",
+                    "secondary-container": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#474646",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e9ddff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#e4e2e1",
+                    "tertiary-container": "#757474",
+                    "surface-container-highest": "#dce2f3",
+                    "on-background": "#151c27",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-tint": "#6d3bd7",
+                    "on-primary-container": "#fffbff",
+                    "primary-fixed-dim": "#d0bcff",
+                    "on-surface": "#151c27",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "inverse-primary": "#d0bcff",
+                    "secondary-fixed": "#e5e2e1",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "background": "#f9f9ff",
+                    "surface-container-high": "#e2e8f8",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "primary": "#6b38d4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "section-gap": "120px",
+                    "gutter": "24px",
+                    "component-gap": "32px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "display-hero": ["Inter"],
+                    "utility-badge": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; transition: all 0.3s ease; }
+        .premium-reveal { transition: all 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+        .wishlist-card:hover .add-to-cart-btn { opacity: 1; transform: translateY(0); }
+        .wishlist-card:hover .product-img { transform: scale(1.08); }
+        .wishlist-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        
+        .custom-scrollbar::-webkit-scrollbar { height: 2px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #6b38d4; }
+
+        @keyframes toast-in {
+            0% { transform: translateY(100px) scale(0.9); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .toast-animate { animation: toast-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        
+        .faded-text {
+            -webkit-text-stroke: 1px rgba(107, 56, 212, 0.05);
+            color: transparent;
+            font-size: 12vw;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+<link href="css/micro-interactions.css" rel="stylesheet">
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden">
+<!-- Wishlist Header -->
+<header class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="max-w-4xl">
+<h1 class="font-display-hero text-display-hero mb-6 text-on-surface">Wishlist</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-xl">
+                Your saved favorites, ready whenever you are. A curated gallery of your most-desired discoveries.
+            </p>
+</div>
+<div class="mt-12 h-px w-full bg-surface-dim"></div>
+</header>
+<!-- Wishlist Grid -->
+<main class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap">
+<div id="wishlist-items-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+</div>
+</main>
+<!-- Recommendations Section -->
+<section class="relative pt-section-gap pb-section-gap overflow-hidden bg-surface-container-lowest">
+<div class="absolute top-0 left-0 w-full flex justify-center pointer-events-none select-none overflow-hidden">
+<span class="faded-text font-display-hero uppercase tracking-tighter opacity-30 mt-[-2vw]">DISCOVER</span>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">You May Also Like</h2>
+<p class="font-body-lg text-body-lg text-secondary">Discover your next favorite piece for the collection.</p>
+</div>
+<div class="flex gap-4 mt-8 md:mt-0">
+<button class="w-12 h-12 flex items-center justify-center border border-outline rounded-full hover:bg-on-surface hover:text-surface premium-reveal" id="carousel-prev">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center border border-outline rounded-full hover:bg-on-surface hover:text-surface premium-reveal" id="carousel-next">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Recommendation Carousel -->
+<div class="flex gap-gutter overflow-x-auto pb-8 custom-scrollbar scroll-smooth snap-x" id="recommendation-carousel">
+<!-- Rec Item 1 -->
+<div class="min-w-[300px] md:min-w-[380px] snap-start group bg-surface border border-surface-dim rounded-xl overflow-hidden premium-reveal hover:shadow-lg">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 premium-reveal" data-alt="A modern, abstract sculpture in deep emerald green obsidian, resting on a museum-style pedestal. The lighting is dramatic, high-contrast, and luxurious, emphasizing the sharp geometric edges and premium material. The overall scene is serene, exclusive, and representative of high-end collector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF9uRKHmrToZuMCB8vFIriEoKboedfq7mHkHvn1ven9ArMYfpdFBT0qhPg9ndGVFzjcyFHMbgtVfq1uCkWqyJhqUQNioV1aBc56VL4yi0blwUSfPPWc90ABbMZysi-kNO1yIRh877Ij1lyWWu6qa4fCc4S9wtTYONAbiEdEAUpn4J8Ca1sfwmWAAhltZa-58NVVed6rotRWllGq850Sow8-jP7NikiHQfSPYI75Jwk_ejTBm8tjrlo_dCGUEXXsmCzn19JKt0XJWs">
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md mb-1">Obsidian Geometric I</h4>
+<p class="font-body-md text-body-md text-secondary">PKR 45,000</p>
+</div>
+</div>
+<!-- Rec Item 2 -->
+<div class="min-w-[300px] md:min-w-[380px] snap-start group bg-surface border border-surface-dim rounded-xl overflow-hidden premium-reveal hover:shadow-lg">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 premium-reveal" data-alt="A luxurious metallic silver fountain pen with intricate laser-etched patterns, presented on a piece of thick, handmade paper. The studio lighting creates crisp highlights and soft gradients, portraying the item as a prestigious, high-end writing instrument for a refined collector." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBArLCgRBT7-VgHOwzheMTwbY452YQgRgmUd6rKdsJMHjwSVDw6CzZL4dvd3KVDdjo1JCnf4_JK-D_scEh1VhpPmWqN4_EwoGTMmegEuvPcMxeMNrwRl-FT2bzxAXxE7sXr8aCAjOYQH312pPwpyu-nTbxc5jRpyV3hA7c8DOZNZDfUFFaA8FNXSLt7HXSW2buzuRnalXwnOXdxtbBY9fOfcbO-ez22_3X__ProbnP6zyIgscQqILhIQrbJaBZ2fbSENWOjWaSQRPw">
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md mb-1">Titanium Scribe</h4>
+<p class="font-body-md text-body-md text-secondary">PKR 15,800</p>
+</div>
+</div>
+<!-- Rec Item 3 -->
+<div class="min-w-[300px] md:min-w-[380px] snap-start group bg-surface border border-surface-dim rounded-xl overflow-hidden premium-reveal hover:shadow-lg">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 premium-reveal" data-alt="A minimalist mechanical watch with a skeletal face, showing the intricate golden gears and movements. The watch has a matte black leather strap and is presented in a high-key, bright lighting environment that feels clean, modern, and extremely high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAkuPWIFHILDBxMuoDSPctT9cN45l1bXiUNnkUb5988tyL-wYGwyZu1MfCb363M6LGhyUpd-dpsq89ClkCckOCftqEZx-B-XoICGP_LbVaANwYxT04DGlrJTPDqzvmQvoLBwaDN4Yt-T3EKBgakluRfLY02uhIIboAsiAzK1AN0-Vz1NK9SedtFoFeTfNKeqJPkdDWwL5WNBSTroITCBYMmeBXoKIZfheLrw13ZqKWsOQ_dFoRHpVv9dE1g2ku7RdyeWcnsfuI5U4">
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md mb-1">Vantablack Chrono</h4>
+<p class="font-body-md text-body-md text-secondary">PKR 89,000</p>
+</div>
+</div>
+<!-- Rec Item 4 -->
+<div class="min-w-[300px] md:min-w-[380px] snap-start group bg-surface border border-surface-dim rounded-xl overflow-hidden premium-reveal hover:shadow-lg">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 premium-reveal" data-alt="A handcrafted designer leather messenger bag in a deep oxblood color, featuring brushed gunmetal hardware. The bag is placed in a minimalist, light-filled loft setting, evoking a sense of everyday luxury and timeless design quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFyHdiZJvnkW09rmnRn50nMRUHLu8TzmsVdnLkomST2pQTpThrdZnyS72s6vz56agZJwDA-zVudq8w9y6DBSjBn_QSlH96Pi23VeN8fofzw38vPWTZQbX8fY86J9R4vTIVi0Hzo9ZAZ7JlwkOkUllhxxgb2xjbwEBQW_-Px1glY8wZzMGzzKoL0Jl1jTV8abEIqy0XHH_l0t5oim31r0vNwXSZV-yUGF0z1gFMhCWtp66f2ymm0GE0UFssBpT9BGFMHoJ7CF-PU3g">
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md mb-1">Nomad Satchel</h4>
+<p class="font-body-md text-body-md text-secondary">PKR 34,200</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Toast Notification -->
+<div class="fixed bottom-10 right-10 z-[100] pointer-events-none" id="toast-container"></div>
+<script>
+        function showToast(productName) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-animate flex items-center gap-4 bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-xl shadow-2xl pointer-events-auto mb-4';
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-accent-purple-light" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                <div class="flex flex-col">
+                    <span class="font-label-caps text-label-caps tracking-widest text-surface-dim">ADDED TO CART</span>
+                    <span class="font-body-md font-medium">${productName}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="ml-4 opacity-50 hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => toast.remove(), 500);
+            }, 4000);
+        }
+
+        const carousel = document.getElementById('recommendation-carousel');
+        const nextBtn = document.getElementById('carousel-next');
+        const prevBtn = document.getElementById('carousel-prev');
+
+        nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: 400, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: -400, behavior: 'smooth' });
+        });
+
+        // Magnetic effect for buttons
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0, 0) scale(1)`;
+            });
+        });
+    </script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/product-card.js" defer></script>
+<script src="js/wishlist-utils.js" defer></script>
+<script>
+  var GRID_CLASSES = 'w-full cat-fade-in'; // matches new-arrivals.js grid usage
+
+  function renderEmptyState(container) {
+    container.innerHTML = '<div class="col-span-full flex flex-col items-center justify-center text-center py-20">' +
+                          '<div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-6">' +
+                          '<span class="material-symbols-outlined text-[48px] text-surface-dim">favorite</span>' +
+                          '</div>' +
+                          '<h2 class="font-headline-md text-headline-md mb-2">Your Wishlist is Empty</h2>' +
+                          '<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-sm">Save your favorite items here to easily find them later.</p>' +
+                          '<a href="categories/build-it.html" class="px-8 py-4 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps tracking-widest uppercase magnetic-button">Start Exploring</a>' +
+                          '</div>';
+  }
+
+  function renderWishlist() {
+    console.log('[DEBUG] renderWishlist called');
+    var container = document.getElementById('wishlist-items-container');
+    if (!container) return;
+
+    var wishlistItems = window.DiscoveryWishlist.getWishlist();
+    console.log('[DEBUG] wishlistItems from localStorage:', wishlistItems);
+    
+    if (wishlistItems.length === 0) {
+      console.log('[DEBUG] wishlistItems is empty, rendering empty state');
+      renderEmptyState(container);
+      return;
+    }
+
+    var client = window.discoverySupabase;
+    if (!client || typeof client.from !== 'function') {
+      console.warn('[wishlist] Supabase client not initialized — showing empty state');
+      renderEmptyState(container);
+      return;
+    }
+
+    var skus = wishlistItems.map(function (item) { return item.sku; });
+    console.log('[DEBUG] Fetching products for SKUs:', skus);
+
+    client.from('products')
+      .select('sku, name, price, is_active, product_images(image_url, display_order)')
+      .in('sku', skus)
+      .eq('is_active', true)
+      .then(function (response) {
+        var products = response.data || [];
+        console.log('[DEBUG] Products fetched:', products);
+        var foundSkus = products.map(function (p) { return p.sku; });
+
+        var stale = wishlistItems.filter(function (item) {
+          return foundSkus.indexOf(item.sku) === -1;
+        });
+        if (stale.length > 0) {
+          console.log('[wishlist] Pruning ' + stale.length + ' stale SKU(s):', stale.map(function (s) { return s.sku; }));
+          stale.forEach(function (item) {
+            window.DiscoveryWishlist.toggleWishlist({ sku: item.sku });
+          });
+        }
+
+        if (products.length === 0) {
+          console.log('[DEBUG] No products found after fetch, rendering empty state');
+          renderEmptyState(container);
+          return;
+        }
+
+        container.innerHTML = '';
+        console.log('[DEBUG] Rendering ' + products.length + ' products');
+        products.forEach(function (p, idx) {
+          var primaryImage = null;
+          var cinematicImage = null;
+          if (p.product_images && p.product_images.length) {
+            primaryImage = p.product_images.find(function (img) {
+              return img.display_order === 1;
+            });
+            cinematicImage = p.product_images.find(function (img) {
+              return img.display_order === 3;
+            });
+          }
+          if (window.DiscoveryProductCard && typeof window.DiscoveryProductCard.createCard === 'function') {
+            container.appendChild(
+              window.DiscoveryProductCard.createCard(p, primaryImage, cinematicImage, idx, '', GRID_CLASSES)
+            );
+          }
+        });
+      })
+      .catch(function (err) {
+        console.warn('[wishlist] Initialization error:', err && err.message ? err.message : err);
+        renderEmptyState(container);
+      });
+  }
+
+  function whenReady(timeoutMs) {
+    var TIMEOUT = typeof timeoutMs === 'number' ? timeoutMs : 10000;
+    return new Promise(function (resolve, reject) {
+      var startedAt = Date.now();
+
+      function check() {
+        if (window.DiscoveryWishlist &&
+            typeof window.DiscoveryWishlist.getWishlist === 'function' &&
+            window.discoverySupabase &&
+            typeof window.discoverySupabase.from === 'function' &&
+            window.DiscoveryWishlist.getWishlist && // Ensure wishlist has been loaded from localStorage (indicating init completed)
+            Array.isArray(window.DiscoveryWishlist.getWishlist())) {
+          resolve();
+          return;
+        }
+        if (Date.now() - startedAt >= TIMEOUT) {
+          reject(new Error(
+            '[wishlist] Dependencies not ready after ' + TIMEOUT + 'ms — ' +
+            'DiscoveryWishlist=' + typeof window.DiscoveryWishlist + ', ' +
+            'discoverySupabase=' + typeof window.discoverySupabase
+          ));
+          return;
+        }
+        setTimeout(check, 50);
+      }
+      check();
+    });
+    };
+
+  // Initial render on page load: wait until BOTH deferred globals exist,
+  // then render once. The same renderWishlist() is reused by the
+  // 'wishlistUpdated' event so remove/add actions stay consistent.
+  document.addEventListener('DOMContentLoaded', function () {
+    // Call bindCardEvents() once so wishlist heart clicks on wishlist.html
+    // page are intercepted and don’t navigate away.
+    if (window.DiscoveryProductCard && typeof window.DiscoveryProductCard.bindCardEvents === 'function') {
+      window.DiscoveryProductCard.bindCardEvents();
+    }
+
+    function bootWishlistPage() {
+      console.log('[DEBUG] bootWishlistPage called');
+      renderWishlist();
+      window.addEventListener('wishlistUpdated', renderWishlist);
+    }
+
+    whenReady(10000).then(bootWishlistPage).catch(function(err) {
+      console.error(err.message);
+      renderEmptyState(document.getElementById('wishlist-items-container'));
+    });
+  });
+</script>
+<script src="js/site-config.js"></script>
+<script src="js/trust-strip.js" defer></script>
+<script src="js/wishlist-utils.js" defer></script>
+<script src="js/site-shell.js" defer></script>
+</body></html>

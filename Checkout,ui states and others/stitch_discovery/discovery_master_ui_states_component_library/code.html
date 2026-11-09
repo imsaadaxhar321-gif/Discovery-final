@@ -1,0 +1,410 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DISCOVERY | UI States &amp; Component Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .shimmer {
+            background: linear-gradient(
+                90deg,
+                rgba(220, 226, 243, 0.3) 0%,
+                rgba(220, 226, 243, 0.7) 50%,
+                rgba(220, 226, 243, 0.3) 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dce2f3;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#dce2f3",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "surface-container": "#e7eefe",
+                        "on-tertiary-container": "#fffcfb",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "accent-purple-light": "#C4B5FD",
+                        "on-secondary-fixed-variant": "#474646",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-dim": "#d3daea",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dce2f3",
+                        "primary-fixed": "#e9ddff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "on-secondary-container": "#656464",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-on-surface": "#ebf1ff",
+                        "background": "#f9f9ff",
+                        "outline-variant": "#cbc3d7",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#151c27",
+                        "tertiary": "#5c5c5b",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#5f5e5e",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-high": "#e2e8f8",
+                        "tertiary-fixed": "#e4e2e1",
+                        "outline": "#7b7486",
+                        "on-surface": "#151c27",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2a313d",
+                        "on-primary-fixed": "#23005c",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "inverse-primary": "#d0bcff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#494454",
+                        "error-container": "#ffdad6",
+                        "surface": "#FFFFFF",
+                        "primary-fixed-dim": "#d0bcff",
+                        "surface-tint": "#6d3bd7",
+                        "primary": "#6b38d4",
+                        "tertiary-container": "#757474",
+                        "secondary-container": "#e5e2e1",
+                        "primary-container": "#8455ef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "component-gap": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "utility-badge": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-hero": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "utility-badge": ["11px", {"lineHeight": "1.0", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Design System Header -->
+<header class="sticky top-0 z-[100] w-full bg-glass-bg backdrop-blur-xl border-b border-outline-variant/10 px-margin-desktop py-6">
+<div class="max-w-container-max mx-auto flex justify-between items-center">
+<h1 class="font-display-hero text-headline-md tracking-tighter text-primary">DISCOVERY STATES</h1>
+<div class="flex items-center gap-6">
+<span class="font-label-caps text-on-surface-variant">System Version 2.4</span>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<!-- SECTION 1 & 2: SKELETON LOADERS -->
+<section class="mb-section-gap">
+<div class="mb-12">
+<h2 class="font-label-caps text-on-surface-variant mb-2">01. LOADING ECOSYSTEM</h2>
+<p class="font-headline-lg text-headline-lg">Skeleton States</p>
+</div>
+<!-- Product Skeleton Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-20">
+<div class="space-y-4">
+<div class="aspect-[4/5] w-full shimmer rounded-lg"></div>
+<div class="h-6 w-3/4 shimmer rounded"></div>
+<div class="h-4 w-1/4 shimmer rounded"></div>
+</div>
+<div class="space-y-4">
+<div class="aspect-[4/5] w-full shimmer rounded-lg"></div>
+<div class="h-6 w-1/2 shimmer rounded"></div>
+<div class="h-4 w-1/3 shimmer rounded"></div>
+</div>
+<div class="space-y-4">
+<div class="aspect-[4/5] w-full shimmer rounded-lg"></div>
+<div class="h-6 w-5/6 shimmer rounded"></div>
+<div class="h-4 w-1/4 shimmer rounded"></div>
+</div>
+<div class="space-y-4">
+<div class="aspect-[4/5] w-full shimmer rounded-lg"></div>
+<div class="h-6 w-2/3 shimmer rounded"></div>
+<div class="h-4 w-1/2 shimmer rounded"></div>
+</div>
+</div>
+<!-- PDP Skeleton -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start p-8 border border-outline-variant/20 rounded-xl">
+<div class="lg:col-span-7 aspect-[4/5] shimmer rounded-lg"></div>
+<div class="lg:col-span-5 space-y-8 pl-8">
+<div class="space-y-4">
+<div class="h-4 w-24 shimmer rounded"></div>
+<div class="h-12 w-full shimmer rounded"></div>
+<div class="h-8 w-32 shimmer rounded"></div>
+</div>
+<div class="space-y-2">
+<div class="h-4 w-full shimmer rounded"></div>
+<div class="h-4 w-full shimmer rounded"></div>
+<div class="h-4 w-2/3 shimmer rounded"></div>
+</div>
+<div class="h-14 w-full shimmer rounded-full"></div>
+<div class="flex gap-4">
+<div class="h-4 w-20 shimmer rounded"></div>
+<div class="h-4 w-20 shimmer rounded"></div>
+</div>
+</div>
+</div>
+</section>
+<div class="w-full h-px bg-outline-variant/20 my-section-gap"></div>
+<!-- SECTION 3, 4, 5: EMPTY STATES -->
+<section class="mb-section-gap">
+<div class="mb-12">
+<h2 class="font-label-caps text-on-surface-variant mb-2">02. EMPTY &amp; NULL STATES</h2>
+<p class="font-headline-lg text-headline-lg">UX Fail-safes</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Empty Cart -->
+<div class="flex flex-col items-center text-center p-10 bg-surface-container-lowest rounded-xl">
+<div class="w-24 h-24 mb-6 text-on-surface-variant/20">
+<span class="material-symbols-outlined !text-[80px]">shopping_bag</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Your Cart is Empty</h3>
+<p class="font-body-md text-on-surface-variant mb-8 max-w-[240px]">Collectors don't let vaults stay empty. Start your curation today.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps magnetic-btn">START EXPLORING</button>
+</div>
+<!-- Empty Wishlist -->
+<div class="flex flex-col items-center text-center p-10 bg-surface-container-lowest rounded-xl">
+<div class="w-24 h-24 mb-6 text-on-surface-variant/20">
+<span class="material-symbols-outlined !text-[80px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Quiet in the Vault</h3>
+<p class="font-body-md text-on-surface-variant mb-8 max-w-[240px]">Your wishlist is currently a blank canvas. Discover something rare.</p>
+<button class="border border-outline text-on-surface px-8 py-3 rounded-full font-label-caps magnetic-btn hover:bg-surface-variant transition-colors">BROWSE PRODUCTS</button>
+</div>
+<!-- No Search Results -->
+<div class="flex flex-col items-center text-center p-10 bg-surface-container-lowest rounded-xl">
+<div class="w-24 h-24 mb-6 text-on-surface-variant/20">
+<span class="material-symbols-outlined !text-[80px]">search_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">No Results Found</h3>
+<p class="font-body-md text-on-surface-variant mb-8 max-w-[240px]">We couldn't find a match. Try broadening your search or exploring collections.</p>
+<div class="flex gap-4">
+<button class="text-primary font-label-caps hover:underline">EDITORIAL</button>
+<span class="text-outline-variant">|</span>
+<button class="text-primary font-label-caps hover:underline">NEW ARRIVALS</button>
+</div>
+</div>
+</div>
+</section>
+<div class="w-full h-px bg-outline-variant/20 my-section-gap"></div>
+<!-- SECTION 6: EMPTY CATEGORY (EDITORIAL) -->
+<section class="mb-section-gap">
+<div class="mb-12">
+<h2 class="font-label-caps text-on-surface-variant mb-2">03. CURATED NULL STATES</h2>
+<p class="font-headline-lg text-headline-lg">Category Editorial</p>
+</div>
+<div class="relative w-full h-[500px] rounded-2xl overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="A sophisticated luxury minimalist room with dramatic soft lighting and empty designer plinths. The aesthetic is high-end editorial gallery style, utilizing a monochromatic palette of whites and soft greys with high contrast shadows. The mood is expectant and exclusive, like a vault waiting for its next treasure." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvSyxs166MJYY7KvuUpZHX36ghS2IrWRnVFAaSsGpIJ1BcCYBT063Gkqr5M5P9hI0RuIDzSTKEMdLJaBWtRCn6TXCGpOFgpwe_AkB-xNcURHB-OE0n9DtyPK8kt-eD8IsXxzkBQdizkkB9P2LncVIoPVQZOfMi_w8tf-UTL6jW0ob-FTEl3afrAUeHrgl2NERt2Q-q6uXX3sS7CS2mcfABeR2WkATXRN-1ZYP8J_PtQz5UUQ0fhxHt0pL7wGmXyGTbM2BDnXGKUW8')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-16">
+<h3 class="font-display-hero text-headline-lg text-white mb-4">Nothing Here Yet</h3>
+<p class="font-body-lg text-white/80 max-w-xl mb-8">This collection is currently undergoing curation. Our curators are hand-selecting the next generation of masterpieces for the vault.</p>
+<div class="flex gap-4">
+<button class="bg-white text-on-surface px-8 py-3 rounded-full font-label-caps magnetic-btn">NOTIFY ME ON RELEASE</button>
+</div>
+</div>
+</div>
+</section>
+<div class="w-full h-px bg-outline-variant/20 my-section-gap"></div>
+<!-- SECTION 7 & 8: ERROR & MAINTENANCE -->
+<section class="mb-section-gap">
+<div class="mb-12">
+<h2 class="font-label-caps text-on-surface-variant mb-2">04. SYSTEM STATES</h2>
+<p class="font-headline-lg text-headline-lg">Interruptions</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Network Error -->
+<div class="p-12 border border-outline-variant/30 rounded-2xl bg-white flex flex-col items-center text-center">
+<div class="mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-error-container text-on-error-container">
+<span class="material-symbols-outlined">wifi_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Connection Lost</h3>
+<p class="text-on-surface-variant mb-8 max-w-sm">The digital vault requires an active link. Please check your connection and try again.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps">TRY AGAIN</button>
+<button class="bg-surface-container text-on-surface-variant px-8 py-3 rounded-full font-label-caps">HOMEPAGE</button>
+</div>
+</div>
+<!-- Maintenance Mode -->
+<div class="p-12 border border-outline-variant/30 rounded-2xl bg-inverse-surface text-inverse-on-surface flex flex-col items-center text-center">
+<div class="mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-primary/20 text-primary-fixed-dim">
+<span class="material-symbols-outlined">manufacturing</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">We'll Be Back Soon</h3>
+<p class="text-on-surface-variant/80 mb-8 max-w-sm">DISCOVERY is currently updating the Vault experience. Anticipated completion in 15 minutes.</p>
+<div class="p-4 bg-white/10 rounded-lg backdrop-blur-sm border border-white/10 w-full max-w-xs">
+<p class="font-label-caps text-primary-fixed-dim">ESTIMATED UPTIME: 14:00 GMT</p>
+</div>
+</div>
+</div>
+</section>
+<div class="w-full h-px bg-outline-variant/20 my-section-gap"></div>
+<!-- SECTION 9 & 10: TOAST NOTIFICATIONS -->
+<section class="mb-section-gap">
+<div class="mb-12">
+<h2 class="font-label-caps text-on-surface-variant mb-2">05. MICRO-FEEDBACK</h2>
+<p class="font-headline-lg text-headline-lg">Notification Stack</p>
+</div>
+<div class="relative min-h-[400px] w-full flex justify-center items-start pt-10 bg-surface-container-low rounded-3xl overflow-hidden">
+<!-- Success Toasts Stack -->
+<div class="flex flex-col gap-4 max-w-md w-full px-6 pointer-events-none">
+<!-- Success Toast 1 -->
+<div class="glass-panel p-4 rounded-xl shadow-lg border border-white/40 flex items-center gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined !text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-[10px] text-primary">CART UPDATED</p>
+<p class="text-body-md font-semibold">Masterpiece Edition added to cart</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer pointer-events-auto">close</span>
+</div>
+<!-- Success Toast 2 -->
+<div class="glass-panel p-4 rounded-xl shadow-lg border border-white/40 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined !text-[20px]">shopping_cart_checkout</span>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-[10px] text-primary">ORDER PLACED</p>
+<p class="text-body-md font-semibold">Success! Receipt sent to email.</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">close</span>
+</div>
+<!-- Error Toast -->
+<div class="glass-panel p-4 rounded-xl shadow-lg border border-error/10 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined !text-[20px]">error_outline</span>
+</div>
+<div class="flex-1">
+<p class="font-label-caps text-[10px] text-error">ACTION DENIED</p>
+<p class="text-body-md font-semibold">Maximum quantity reached</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">close</span>
+</div>
+</div>
+<div class="absolute bottom-10 flex flex-col items-center">
+<p class="font-label-caps text-on-surface-variant text-[11px] mb-4">TOAST INTERACTION TEST</p>
+<div class="flex gap-4">
+<button class="h-10 px-6 rounded-full bg-primary text-on-primary font-label-caps text-[10px]" id="trigger-success">SUCCESS TOAST</button>
+<button class="h-10 px-6 rounded-full border border-outline text-on-surface font-label-caps text-[10px]" id="trigger-error">ERROR TOAST</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Success Feedback Overlay (Visual Only) -->
+<div class="fixed bottom-10 right-10 z-[100] flex flex-col gap-4 w-80" id="toast-container"></div>
+<script>
+        // Simple Interaction Logic for the Library
+        const successBtn = document.getElementById('trigger-success');
+        const errorBtn = document.getElementById('trigger-error');
+        const toastContainer = document.getElementById('toast-container');
+
+        const createToast = (type, message, title) => {
+            const toast = document.createElement('div');
+            const isSuccess = type === 'success';
+            
+            toast.className = `glass-panel p-4 rounded-xl shadow-xl border ${isSuccess ? 'border-primary/20' : 'border-error/20'} flex items-center gap-4 animate-in slide-in-from-right-10 duration-300 transition-all cursor-pointer overflow-hidden`;
+            
+            toast.innerHTML = `
+                <div class="w-10 h-10 rounded-full ${isSuccess ? 'bg-primary/10 text-primary' : 'bg-error/10 text-error'} flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined !text-[20px]">${isSuccess ? 'check_circle' : 'warning'}</span>
+                </div>
+                <div class="flex-1">
+                    <p class="font-label-caps text-[10px] ${isSuccess ? 'text-primary' : 'text-error'}">${title}</p>
+                    <p class="text-body-md font-semibold">${message}</p>
+                </div>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-10');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+
+            toast.onclick = () => toast.remove();
+        };
+
+        successBtn.onclick = () => createToast('success', 'Library item favorited', 'VAULT UPDATE');
+        errorBtn.onclick = () => createToast('error', 'Authentication failure', 'SECURITY ERROR');
+
+        // Magnetic Button Effect Implementation
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.02)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0, 0) scale(1)`;
+            });
+        });
+    </script>
+</body></html>
