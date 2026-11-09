@@ -1,1 +1,1 @@
-2026-11-09 | Final Git commit and gitignore update | done | .gitignore | Verify commit in git log. | Added .claude/settings.local.json to .gitignore and committed all button redesign changes.
+2026-11-09 | Buttons: checkout and order confirmation | done | checkout.html, order-confirmation.html | Test pill shape on place-order and confirmation actions. | Updated place-order button to primary pill and confirmation buttons to primary/secondary pills. WhatsApp button kept green but received pill shape.

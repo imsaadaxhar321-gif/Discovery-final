@@ -147,13 +147,28 @@
         }
     </style>
 <script src="../js/config.js"></script>
+<script src="../js/site-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase-client.js"></script>
 <link href="/css/micro-interactions.css" rel="stylesheet">
 <link href="/css/buttons.css" rel="stylesheet">
 </head>
 <body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed" data-category="pretend-play">
+<script>
+    (function() {
+        var config = window.DiscoveryConfig || {};
+        if (config.PRETEND_PLAY_COMING_SOON) {
+            document.documentElement.classList.add('pretend-play-coming-soon');
+        }
+    })();
+</script>
 <main class="max-w-[1440px] mx-auto overflow-x-hidden">
+<div id="coming-soon-section" class="hidden flex-col items-center justify-center text-center py-32 px-margin-mobile md:px-margin-desktop">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6">Coming Soon</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">Our most imaginative collection is currently being curated. We'll notify you the moment it arrives.</p>
+    <a id="notify-wa-btn" class="discovery-btn discovery-btn-primary font-label-md uppercase tracking-widest hidden">Notify me on WhatsApp</a>
+</div>
+<div id="main-content-wrapper">
 <!-- Hero Section -->
 <section class="relative h-[921px] flex items-center justify-center overflow-hidden bg-on-background is-animated">
 <div class="absolute inset-0 z-0">
@@ -438,6 +453,7 @@
                 </button>
 </div>
 </section>
+</div>
 </main>
 <script>
         // Intersection Observer for scroll animations
@@ -479,6 +495,33 @@
     </script>
 
 
+<script>
+    (function() {
+        var config = window.DiscoveryConfig || {};
+        var isComingSoon = config.PRETEND_PLAY_COMING_SOON;
+        var comingSoonEl = document.getElementById('coming-soon-section');
+        var mainContentEl = document.getElementById('main-content-wrapper');
+        var waBtn = document.getElementById('notify-wa-btn');
+
+        if (isComingSoon) {
+            if (comingSoonEl) {
+                comingSoonEl.classList.remove('hidden');
+                comingSoonEl.classList.add('flex');
+            }
+            if (mainContentEl) mainContentEl.classList.add('hidden');
+
+            if (waBtn && config.isWhatsAppValid && config.isWhatsAppValid()) {
+                var text = encodeURIComponent("Hi Discovery, please notify me when Pretend Play launches");
+                waBtn.href = "https://wa.me/" + encodeURIComponent(config.WHATSAPP_NUMBER) + "?text=" + text;
+                waBtn.classList.remove('hidden');
+                waBtn.classList.add('inline-block');
+            }
+        } else {
+            if (comingSoonEl) comingSoonEl.classList.add('hidden');
+            if (mainContentEl) mainContentEl.classList.remove('hidden');
+        }
+    })();
+</script>
 <script src="../js/category-subcategories.js" defer></script>
 <script src="../js/product-card.js" defer></script>
 <script src="../js/category-products.js" defer></script>

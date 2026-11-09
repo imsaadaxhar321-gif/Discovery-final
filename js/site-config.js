@@ -3,6 +3,7 @@
 
   var config = {
     WHATSAPP_NUMBER: "923135438881", // TEMPORARY test number - replace with the real business number before launch
+    PRETEND_PLAY_COMING_SOON: true, // set to false to launch the category
     DELIVERY_RANGE_TEXT: "3-5 working days", // TODO owner confirms
     RETURN_POLICY_SUMMARY: "TODO owner writes one short sentence", // TODO owner writes one short sentence
     RETURN_POLICY_URL: "#", // Existing returns/policy page if one exists, otherwise "#" (reported missing)
