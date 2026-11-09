@@ -1,28 +1,26 @@
-1. Git Status:
-- Last commit 817fdf5 "Product page: layout, honesty fixes, out-of-stock notify" was successful.
-- css/product-page.css exists (length: 1545 bytes).
+### Image Frame Stretch Diagnosis
+- Gallery wrapper: <div class="w-full md:w-[60%] flex flex-col md:flex-row-reverse gap-6 reveal-up" style="animation-delay: 0.1s;">
+- Parents: <div class="flex flex-col md:flex-row gap-16"> (Main Container)
+- Stretch Cause: The wrapper is a flex item in a row (desktop). The row has align-items: stretch (default). The main image frame (.product-main-frame) is a flex item within that wrapper. Because the wrapper itself is stretched to the height of the right column, and the frame is a child of a flex container that allows it to grow/stretch, the aspect-ratio 4/3 is ignored in favor of filling the available height.
 
-2. CSS Linking:
-- Tag: <link href="css/product-page.css" rel="stylesheet">
-- Position: Line 117, AFTER the Tailwind script (line 7) and other stylesheets.
-- Path: Correct for product.html at root.
+### Category Query 400 Diagnosis
+- Query: .from('products').select('*, product_images(*)').eq('subcategory_id', productData.subcategories.id).neq('sku', productData.sku).eq('is_active', true).limit(4);
+- Cause: productData.subcategories is a single object (fetched via .single() in loadProduct). The query uses productData.subcategories.id. If the join in loadProduct failed or returned null, this is undefined.
+- Select strings used:
+  1. '*, product_images(*), subcategories(name, slug, category_id)' (loadProduct)
+  2. '*, product_images(*)' (loadRelatedProducts)
+- Schema check: The product select uses 'subcategories(category_id)'. The related query uses 'subcategory_id'. If the table column is actually 'subcategory_id', the join alias 'subcategories' might not contain 'category_id'.
 
-3. Main Image Frame:
-- Element: <div class="relative w-full aspect-[4/3] group cursor-zoom-in overflow-hidden rounded-xl bg-surface shadow-[...]" onclick="openLightbox(0)">
-- Conflict: Tailwind utility class "aspect-[4/3]" is still present.
-- Image element: <img ... class="w-full h-full object-contain ...">
-- Conflict: Tailwind "object-contain" is on the image.
+### Supabase Client Probe
+- Probe: fetch(probeUrl) where probeUrl = .../rest/v1/__discovery_probe?select=id.
+- Behavior: It explicitly checks for HTTP 404. If the body contains "PGRST205", it considers the connection OK because it proves PostgREST is reachable even if the probe table doesn't exist.
+- Verdict: 404 is expected and intentional.
 
-4. CSS Selectors vs Elements:
-- .product-main-frame targets the image container. Element lacks this class.
-- .product-main-img targets the image. Element lacks this class.
-- .product-description targets <p> with class "product-description". Match found.
-- .product-specs targets <div> with class "product-specs". Match found.
-- .product-actions targets <div>. Element lacks this class.
-- .qty-stepper-btn targets buttons. Elements lack this class.
-- #product-trust-strip targets ID. Match found.
+### Price Label
+- Uses: 'PKR ' + ... (js/product-detail.js line 388, 331; js/site-shell.js line 424).
+- Parsing: No parsing of displayed price text found. All calculations use numeric product.price.
+- Action: Change 'PKR' to 'Rs.' in all display locations.
 
-5. Tailwind Load Order:
-- Tailwind script is at line 7.
-- product-page.css is at line 117.
-- Tailwind's JIT engine generates styles that often have higher specificity or are injected into the DOM after static CSS files, overriding them.
+### Delivery Text
+- Hardcoded: "Express Delivery: 3-5 Days" (product.html line 191).
+- Action: Replace with DiscoveryConfig.DELIVERY_RANGE_TEXT.

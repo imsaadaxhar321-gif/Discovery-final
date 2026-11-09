@@ -307,10 +307,16 @@
     if (!client) return;
 
     try {
+      var subCatId = productData.subcategories.id || productData.subcategory_id;
+      if (!subCatId) {
+        log('No subcategory ID found for related products');
+        return;
+      }
+
       var { data: related, error } = await client
         .from('products')
         .select('*, product_images(*)')
-        .eq('subcategory_id', productData.subcategories.id) // Using actual subcategory ID
+        .eq('subcategory_id', subCatId)
         .neq('sku', productData.sku)
         .eq('is_active', true)
         .limit(4);
@@ -328,7 +334,7 @@
                '<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>' +
                '</div>' +
                '<h3 class="font-headline-lg text-body-lg mb-1 group-hover:text-primary transition-colors">' + escapeHtml(prod.name) + '</h3>' +
-               '<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">PKR ' + (prod.price || 0).toLocaleString('en-PK') + '</p>' +
+               '<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Rs. ' + (prod.price || 0).toLocaleString('en-PK') + '</p>' +
                '</div>';
       }).join('');
 
@@ -385,7 +391,7 @@
       if (h1) h1.textContent = product.name;
 
       var priceEl = document.querySelector('.text-headline-lg.text-primary');
-      if (priceEl) priceEl.textContent = 'PKR ' + (product.price || 0).toLocaleString('en-PK');
+      if (priceEl) priceEl.textContent = 'Rs. ' + (product.price || 0).toLocaleString('en-PK');
 
       var descEl = document.querySelector('.text-body-lg.text-on-surface-variant.product-description');
       if (descEl) {
@@ -443,13 +449,29 @@
   };
 
   /* -----------------------------------------------------------------------
-   * 10. INIT
+   * 11. DELIVERY PROMISE RENDER
    * ----------------------------------------------------------------------- */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadProduct);
-  } else {
-    loadProduct();
+  function updateDeliveryPromise() {
+    var promiseEl = document.querySelector('.delivery-promise');
+    if (!promiseEl) return;
+
+    if (window.DiscoveryConfig && typeof window.DiscoveryConfig.isPlaceholder === 'function' && window.DiscoveryConfig.isPlaceholder('DELIVERY_RANGE_TEXT')) {
+      promiseEl.classList.add('hidden');
+      return;
+    }
+
+    var text = (window.DiscoveryConfig && window.DiscoveryConfig.DELIVERY_RANGE_TEXT) || 'Express Delivery: 3-5 Days';
+    var span = promiseEl.querySelector('span:last-child');
+    if (span) span.textContent = text;
   }
+
+  // Modify INIT to include delivery update
+  var originalInit = loadProduct;
+  window.ProductDetail.loadProduct = function() {
+    return originalInit().then(function() {
+      updateDeliveryPromise();
+    });
+  };
 
   /* -----------------------------------------------------------------------
    * UTILITIES
