@@ -4,7 +4,8 @@
       "Bash(git init *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(node *)"
+      "Bash(node *)",
+      "Bash(xargs -I {} node --check {})"
     ]
   }
 }
